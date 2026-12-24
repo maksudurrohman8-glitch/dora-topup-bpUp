@@ -26,6 +26,13 @@
 </head>
 <body class="max-w-md mx-auto bg-[#f4f5fa] min-h-screen relative shadow-xl">
 
+  <!-- Language -->
+  <div class="bg-white px-4 pt-2 flex items-center justify-end gap-1.5 text-[11px] font-bold">
+    <i class="fa-solid fa-globe text-gray-400"></i>
+    <button type="button" id="lang-bn" lang="bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-full">বাংলা</button>
+    <button type="button" id="lang-en" lang="en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full">English</button>
+  </div>
+
   <!-- Top Header -->
   <header class="bg-white sticky top-0 z-40 px-4 py-3 flex items-center justify-between shadow-sm">
     <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
@@ -327,6 +334,166 @@
       return id;
     }
 
+    // ---- Language ----
+    // Every text in both languages: [Bangla, English]. Text missing here is shown unchanged.
+    const TEXTS = [
+      ["নোটিশ", "NOTICE"],
+      ["ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়। শুধুমাত্র bKash (01767952819) এর মাধ্যমে পেমেন্ট করুন।", "We are not responsible for orders placed with a wrong Player ID. Please pay only by bKash (01767952819)."],
+      ["⚡ ২ সেকেন্ডে টপআপ সার্ভিস", "⚡ Top-up service in 2 seconds"],
+      ["২ সেকেন্ডে টপআপ", "Top-up in 2 seconds"],
+      ["কিভাবে অ্যাড মানি করে অর্ডার করবেন?", "How do you add money and order?"],
+      ["শুধু bKash-এ Send Money করে TrxID দিন।", "Just Send Money by bKash and enter the TrxID."],
+      ["অ্যাড মানি করুন", "Add money now"],
+      ["চ্যাট সাপোর্ট", "CHAT SUPPORT"],
+      ["টপআপ", "TOPUP"],
+      ["সাম্প্রতিক অর্ডার", "Recent Orders"],
+      ["লাইভ", "Live"],
+      ["আমাদের প্যাকেজ", "Our packages"],
+      ["কিনুন", "Buy"],
+      ["যোগাযোগ করুন", "Contact Us"],
+      ["WhatsApp হেল্পলাইন", "WhatsApp HelpLine"],
+      ["+880 1767-952819 (সকাল ৮টা থেকে রাত ১২টা)", "+880 1767-952819 (8 AM to 12 midnight)"],
+      ["© 2026 Diamond Shop BD • পেমেন্ট: শুধু bKash (01767952819)", "© 2026 Diamond Shop BD • Payment: bKash Only (01767952819)"],
+      ["হোমে ফিরে যান", "Back to home"],
+      ["রিচার্জ সিলেক্ট করুন", "Select Recharge"],
+      ["অ্যাকাউন্টের তথ্য", "Account Info"],
+      ["এখানে গেমের আইডি কোড দিন (Player ID)", "Enter your game ID (Player ID)"],
+      ["যেমন: 10746789199", "Example: 10746789199"],
+      ["আপনার গেম আইডির নাম চেক করুন", "Check your game ID"],
+      ["পেমেন্ট মেথড সিলেক্ট করুন (Wallet / bKash)", "Select one option (Wallet / bKash)"],
+      ["ওয়ালেট", "Wallet"],
+      ["ওয়ালেট থেকে পেমেন্ট", "Wallet Pay"],
+      ["bKash পেমেন্ট", "bKash Pay"],
+      ["সেন্ড মানি", "Send Money"],
+      ["শুধু বিকাশ Send Money: 01767952819", "bKash Send Money only: 01767952819"],
+      ["কপি", "Copy"],
+      ["আপনার bKash নম্বর (01XXXXXXXXX)", "Your bKash number (01XXXXXXXXX)"],
+      ["bKash ট্রানজেকশন আইডি (TrxID)", "bKash Transaction ID (TrxID)"],
+      ["আপনার অ্যাকাউন্ট ব্যালেন্স:", "Your account balance:"],
+      ["প্রোডাক্ট কিনতে প্রয়োজন:", "Needed for this order:"],
+      ["এখনই কিনুন", "Buy Now"],
+      ["আমার অর্ডার", "My Orders"],
+      ["অ্যাড মানি (শুধু bKash)", "Add Money (Only bKash)"],
+      ["বিকাশে টাকা অ্যাড করুন", "Add money by bKash"],
+      ["bKash পার্সোনাল নম্বর", "bKash Personal Number"],
+      ["টাকার পরিমাণ (যেমন: 500)", "Amount in taka (example: 500)"],
+      ["অ্যাড মানি রিকোয়েস্ট পাঠান", "Submit Add Money Request"],
+      ["ওয়ালেট রিকোয়েস্ট", "Wallet Requests"],
+      ["আমার কোড", "My Codes"],
+      ["এখনো কোনো রিডিম কোড নেই", "No redeem codes yet"],
+      ["Diamond Shop মেম্বার", "Diamond Shop Member"],
+      ["ভেরিফাইড", "Verified"],
+      ["সাপোর্ট পিন:", "Support PIN:"],
+      ["ওয়ালেট ব্যালেন্স", "Wallet Balance"],
+      ["অ্যাড মানি", "Add Money"],
+      ["অর্ডার সংখ্যা", "Orders"],
+      ["মোট খরচ", "Total Spend"],
+      ["র‍্যাংক জার্নি", "Rank Journey"],
+      ["হোম", "Home"],
+      ["আমার অ্যাকাউন্ট", "My Account"],
+      ["ইউ আইডি টপআপ", "UID Topup"],
+      ["উইকলি মান্থলি", "Weekly & Monthly"],
+      ["ডায়মন্ড প্যাক", "Diamond Pack"],
+      ["উইকলি লাইট", "Lite Pack"],
+      ["১০০ লাইক প্রতিদিন", "100 Likes a Day"],
+      ["ইন্দোনেশিয়া সার্ভার", "Indonesia"],
+      ["লেভেল আপ পাস", "Level Pass"],
+      ["✓ সম্পন্ন", "✓ Completed"],
+      ["প্রসেসিং", "Processing"],
+      ["✕ বাতিল", "✕ Rejected"],
+      ["● অপেক্ষমাণ", "● Pending"],
+      ["✓ বর্তমান", "✓ Current"],
+      ["✓ আনলক", "✓ Unlocked"],
+      ["🔒 লক", "🔒 Locked"],
+      ["অর্ডার", "Order"],
+      ["প্যাকেজ", "Package"],
+      ["মোট দাম", "Total Price"],
+      ["প্লেয়ার আইডি", "Player ID"],
+      ["পেমেন্ট", "Payment"],
+      ["মেম্বার", "Member"],
+      ["লোড হচ্ছে...", "Loading..."],
+      ["এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।", "There are no packages in this category."],
+      ["কোনো রিকোয়েস্ট নেই।", "No requests yet."],
+      ["এখনো কোনো অর্ডার নেই।", "No orders yet."],
+      ["কোনো অর্ডার পাওয়া যায়নি।", "No orders found."],
+      ["এইমাত্র", "Just now"],
+      ["{n} মিনিট আগে", "{n} min ago"],
+      ["{n} ঘণ্টা আগে", "{n} hr ago"],
+      ["{n} দিন আগে", "{n} days ago"],
+      ["কপি হয়েছে: {text}", "Copied: {text}"],
+      ["✓ Player ID ({id}) প্রস্তুত!", "✓ Player ID ({id}) is ready!"],
+      ["সঠিক Player ID দিন!", "Enter a valid Player ID!"],
+      ["সঠিক Player ID লিখুন!", "Please type a valid Player ID!"],
+      ["আগে একটি প্যাকেজ সিলেক্ট করুন!", "Select a package first!"],
+      ["অর্ডার সফলভাবে জমা হয়েছে!", "Your order has been placed!"],
+      ["সর্বনিম্ন ১০ টাকা দিন!", "The minimum is 10 taka!"],
+      ["bKash নম্বর ও TrxID দিন!", "Enter your bKash number and TrxID!"],
+      ["Add Money রিকোয়েস্ট পাঠানো হয়েছে!", "Add Money request sent!"],
+      ["রিকোয়েস্ট ব্যর্থ হয়েছে।", "The request failed."],
+      // Messages sent by the server
+      ["সঠিক তথ্য দিন।", "Enter valid details."],
+      ["সঠিক Client ID পাওয়া যায়নি।", "No valid Client ID was found."],
+      ["bKash নম্বর এবং Transaction ID দিন।", "Enter your bKash number and Transaction ID."],
+      ["সঠিক bKash Transaction ID দিন।", "Enter a valid bKash Transaction ID."],
+      ["এই Transaction ID আগে ব্যবহার করা হয়েছে।", "This Transaction ID has already been used."],
+      ["সঠিক Player ID দিন।", "Enter a valid Player ID."],
+      ["সঠিক পেমেন্ট মেথড দিন।", "Choose a valid payment method."],
+      ["প্যাকেজ পাওয়া যায়নি।", "Package not found."],
+      ["ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।", "Your wallet balance is too low."],
+      ["সর্বনিম্ন ১০ টাকা, পূর্ণ সংখ্যায় দিন।", "Enter at least 10 taka, as a whole number."],
+      ["সার্ভার সেটআপ সম্পূর্ণ হয়নি।", "The shop is not fully set up yet."],
+      ["সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।", "Something went wrong. Please try again."]
+    ];
+    const LANG_KEY = 'dsbd_lang';
+    let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bn';
+    // Bangla letters can be stored in two ways, so compare them in one normal form.
+    const textIndex = new Map(TEXTS.flatMap((pair) => pair.map((text) => [text.normalize('NFC'), pair])));
+
+    // Finds a text by either language and returns it in the chosen one.
+    function t(text, values = {}) {
+      const pair = textIndex.get(text.normalize('NFC'));
+      const result = pair ? pair[lang === 'en' ? 1 : 0] : text;
+      return result.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+    }
+
+    function translate(root) {
+      if (root.nodeType === Node.TEXT_NODE) {
+        const text = root.nodeValue.trim();
+        if (text && t(text) !== text) root.nodeValue = root.nodeValue.replace(text, () => t(text));
+        return;
+      }
+      if (root.nodeType !== Node.ELEMENT_NODE || root.tagName === 'SCRIPT') return;
+      if (root.placeholder) root.placeholder = t(root.placeholder);
+      root.childNodes.forEach(translate);
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      ['bn', 'en'].forEach((code) => {
+        const btn = document.getElementById('lang-' + code);
+        btn.classList.toggle('bg-purple-700', code === lang);
+        btn.classList.toggle('text-white', code === lang);
+        btn.classList.toggle('text-gray-500', code !== lang);
+        btn.setAttribute('aria-pressed', String(code === lang));
+      });
+      translate(document.body);
+    }
+
+    function setLanguage(code) {
+      lang = code;
+      localStorage.setItem(LANG_KEY, code);
+      applyLanguage();
+      // These include numbers or names inside the text, so draw them again.
+      loadOrdersAndRender();
+      loadRecentOrders();
+      if (!document.getElementById('playerCheckMsg').classList.contains('hidden')) checkPlayerId();
+    }
+
+    // Translate anything the page adds later: lists, messages and errors.
+    new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach(translate)))
+      .observe(document.body, { childList: true, subtree: true });
+    applyLanguage();
+
     const CATEGORIES = [
       { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ', icon: 'fa-gem', color: 'from-purple-600 to-indigo-600' },
       { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি', icon: 'fa-calendar-check', color: 'from-violet-600 to-purple-700' },
@@ -353,7 +520,7 @@
 
     function copyText(text) {
       navigator.clipboard?.writeText(text);
-      showToast('কপি হয়েছে: ' + text);
+      showToast(t('কপি হয়েছে: {text}', { text }));
     }
 
     function statusBadge(status) {
@@ -377,7 +544,7 @@
       const bal = Number(state.walletBalance || 0);
       document.getElementById('headerWalletBalance').textContent = bal + '৳';
       document.getElementById('orderWalletBal').textContent = '৳ ' + bal.toFixed(2);
-      document.getElementById('accountWalletBalance').textContent = 'Tk ' + bal;
+      document.getElementById('accountWalletBalance').textContent = '৳ ' + bal;
     }
 
     function switchTab(tab) {
@@ -462,7 +629,7 @@
         msg.textContent = 'সঠিক Player ID দিন!';
         msg.className = 'text-xs mt-2 font-semibold text-red-600';
       } else {
-        msg.textContent = `✓ Player ID (${pid}) প্রস্তুত!`;
+        msg.textContent = t('✓ Player ID ({id}) প্রস্তুত!', { id: pid });
         msg.className = 'text-xs mt-2 font-semibold text-emerald-600';
       }
       msg.classList.remove('hidden');
@@ -562,11 +729,11 @@
 
     function timeAgo(iso) {
       const minutes = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
-      const bn = (n) => n.toLocaleString('bn-BD');
-      if (minutes < 1) return 'এইমাত্র';
-      if (minutes < 60) return bn(minutes) + ' মিনিট আগে';
-      if (minutes < 1440) return bn(Math.floor(minutes / 60)) + ' ঘণ্টা আগে';
-      return bn(Math.floor(minutes / 1440)) + ' দিন আগে';
+      const ago = (text, n) => t(text, { n: n.toLocaleString(lang === 'en' ? 'en' : 'bn-BD') });
+      if (minutes < 1) return t('এইমাত্র');
+      if (minutes < 60) return ago('{n} মিনিট আগে', minutes);
+      if (minutes < 1440) return ago('{n} ঘণ্টা আগে', Math.floor(minutes / 60));
+      return ago('{n} দিন আগে', Math.floor(minutes / 1440));
     }
 
     // Real orders from all customers. The server hides most of each Player ID.
@@ -631,7 +798,7 @@
         ? state.orders.map((o) => `
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-2 text-xs">
               <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                <span class="font-extrabold text-gray-800 text-sm">Order #${escapeHtml(o.orderCode)}</span>
+                <span class="font-extrabold text-gray-800 text-sm">${t('Order')} #${escapeHtml(o.orderCode)}</span>
                 ${statusBadge(o.status)}
               </div>
               <div class="flex justify-between"><span class="text-gray-500">Package</span><span class="font-bold">${escapeHtml(o.packageName)}</span></div>
@@ -644,7 +811,7 @@
 
       const totalSpend = state.orders.filter((o) => o.status !== 'Rejected').reduce((s, o) => s + Number(o.price || 0), 0);
       document.getElementById('statOrdersCount').textContent = state.orders.length;
-      document.getElementById('statTotalSpend').textContent = totalSpend + ' Tk';
+      document.getElementById('statTotalSpend').textContent = '৳ ' + totalSpend;
 
       const ranks = [
         { name: 'Bronze', min: 0, max: 100 },
@@ -656,13 +823,13 @@
       ];
       let idx = 0;
       ranks.forEach((r, i) => { if (totalSpend >= r.min) idx = i; });
-      document.getElementById('accountRankBadge').textContent = ranks[idx].name + ' Member';
+      document.getElementById('accountRankBadge').textContent = ranks[idx].name + ' ' + t('Member');
       document.getElementById('rankProgressText').textContent = `${idx + 1}/${ranks.length}`;
       document.getElementById('rankJourneyList').innerHTML = ranks.map((r, i) => `
         <div class="flex items-center justify-between p-3 rounded-xl border ${i === idx ? 'border-purple-500 bg-purple-50' : 'border-gray-100 bg-white'}">
           <div>
             <div class="text-sm font-extrabold text-gray-800">${r.name}</div>
-            <div class="text-[11px] text-gray-500">${r.min} - ${r.max === 999999 ? '∞' : r.max} Tk</div>
+            <div class="text-[11px] text-gray-500">${r.min} - ${r.max === 999999 ? '∞' : r.max} ৳</div>
           </div>
           <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${i === idx ? 'bg-purple-600 text-white' : i < idx ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-400'}">
             ${i === idx ? '✓ Current' : i < idx ? '✓ Unlocked' : '🔒 Locked'}
