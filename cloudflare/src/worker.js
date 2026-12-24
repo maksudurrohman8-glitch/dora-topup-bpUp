@@ -156,6 +156,16 @@ async function listOrders({ request, env }) {
   return json(results);
 }
 
+// Public feed: only orders the admin has accepted, and never a full Player ID.
+async function recentOrders({ env }) {
+  const { results } = await env.DB.prepare(
+    `SELECT substr(player_id, 1, 4) || '****' AS playerId, package_name AS packageName, price, status,
+       created_at AS createdAt
+     FROM orders WHERE status IN ('Processing', 'Completed') ORDER BY created_at DESC LIMIT 5`
+  ).all();
+  return json(results);
+}
+
 async function createOrder({ request, env }) {
   const clientId = parseClientId(request.headers.get('x-client-id'));
   const body = await readBody(request);
@@ -374,6 +384,7 @@ const ROUTES = [
   ['GET', /^\/api\/packages$/, listPackages],
   ['GET', /^\/api\/orders$/, listOrders],
   ['POST', /^\/api\/orders$/, createOrder],
+  ['GET', /^\/api\/recent-orders$/, recentOrders],
   ['GET', /^\/api\/wallet$/, getWallet],
   ['POST', /^\/api\/wallet\/request$/, requestMoney],
   ['POST', /^\/api\/admin\/login$/, login],

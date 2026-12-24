@@ -95,6 +95,29 @@ test('rejecting a bKash order does not credit the wallet', async () => {
   assert.equal(await balance(c), 0);
 });
 
+test('recent orders show accepted orders only, without private details', async () => {
+  const c = newClient();
+  const player = String(Date.now());
+  const feed = async () => (await call('GET', '/api/recent-orders')).data;
+  const mine = async () => (await feed()).filter((o) => o.createdAt === o1.data.createdAt);
+  const o1 = await order(c, { ...bkash(newTrx()), playerId: player });
+  const set = (status) => admin('PATCH', `/orders/${o1.data._id}/status`, { status });
+  assert.equal((await mine()).length, 0);
+  await set('Completed');
+  assert.deepEqual(await mine(), [
+    {
+      playerId: player.slice(0, 4) + '****',
+      packageName: pkg.name,
+      price: pkg.price,
+      status: 'Completed',
+      createdAt: o1.data.createdAt
+    }
+  ]);
+  assert.ok((await feed()).length <= 5);
+  await set('Rejected');
+  assert.equal((await mine()).length, 0);
+});
+
 test('missing or shared client IDs are refused', async () => {
   assert.equal((await call('GET', '/api/wallet')).status, 400);
   assert.equal((await call('GET', '/api/wallet', null, as('guest_default'))).status, 400);

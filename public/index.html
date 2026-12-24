@@ -102,16 +102,20 @@
             </div>
             <div>
               <h3 class="font-bold text-gray-800 text-sm leading-none">Recent Orders</h3>
-              <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-1">
+              <span id="recentLiveBadge" class="hidden text-[11px] text-emerald-600 font-semibold items-center gap-1 mt-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live
               </span>
             </div>
           </div>
-          <button type="button" onclick="loadOrdersAndRender()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs">
+          <button type="button" onclick="loadRecentOrders()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs">
             <i class="fa-solid fa-rotate-right"></i>
           </button>
         </div>
         <div id="recentOrdersList" class="space-y-2.5"></div>
+        <div id="starterPackages" class="hidden mt-3 pt-3 border-t border-gray-100">
+          <div class="text-xs font-bold text-gray-800 mb-2">আমাদের প্যাকেজ</div>
+          <div id="starterPackagesList" class="space-y-2"></div>
+        </div>
       </div>
 
       <!-- Contact Us -->
@@ -391,6 +395,7 @@
         active.classList.remove('text-gray-400', 'font-semibold');
         active.classList.add('text-purple-700', 'font-bold');
       }
+      if (tab === 'home') loadRecentOrders();
       if (tab === 'home' || tab === 'orders' || tab === 'account') loadOrdersAndRender();
       if (tab === 'addmoney') loadWallet();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -555,29 +560,72 @@
         : '<div class="text-gray-400 text-center py-2">কোনো রিকোয়েস্ট নেই।</div>';
     }
 
+    function timeAgo(iso) {
+      const minutes = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      const bn = (n) => n.toLocaleString('bn-BD');
+      if (minutes < 1) return 'এইমাত্র';
+      if (minutes < 60) return bn(minutes) + ' মিনিট আগে';
+      if (minutes < 1440) return bn(Math.floor(minutes / 60)) + ' ঘণ্টা আগে';
+      return bn(Math.floor(minutes / 1440)) + ' দিন আগে';
+    }
+
+    // Real orders from all customers. The server hides most of each Player ID.
+    async function loadRecentOrders() {
+      let recent = [];
+      try {
+        recent = await apiFetch('/api/recent-orders');
+      } catch {
+        // Leave the list empty if the feed cannot be loaded.
+      }
+      const badge = document.getElementById('recentLiveBadge');
+      badge.classList.toggle('hidden', !recent.length);
+      badge.classList.toggle('flex', recent.length > 0);
+      document.getElementById('recentOrdersList').innerHTML = recent.length
+        ? recent.map((o) => `
+            <div class="flex items-center justify-between border-b border-gray-50 pb-2.5 last:border-0">
+              <div>
+                <div class="text-xs font-bold text-gray-800">ID: ${escapeHtml(o.playerId)}</div>
+                <div class="text-[11px] text-gray-500">${escapeHtml(o.packageName)} - ৳${Number(o.price)} • ${timeAgo(o.createdAt)}</div>
+              </div>
+              ${statusBadge(o.status)}
+            </div>
+          `).join('')
+        : '<div class="text-xs text-gray-400 text-center py-3">এখনো কোনো অর্ডার নেই।</div>';
+      showStarterPackages(recent.length < 3);
+    }
+
+    // While there are few orders, offer some packages in the same box.
+    async function showStarterPackages(show) {
+      const box = document.getElementById('starterPackages');
+      let packages = [];
+      if (show) {
+        try {
+          packages = (await apiFetch('/api/packages?category=diamond')).slice(0, 3);
+        } catch {
+          // Hide the box if packages cannot be loaded.
+        }
+      }
+      box.classList.toggle('hidden', !packages.length);
+      document.getElementById('starterPackagesList').innerHTML = packages.map((p) => `
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-bold text-gray-800">${escapeHtml(p.name)} <span class="text-purple-700">৳${Number(p.price)}</span></div>
+          <button type="button" onclick="buyPackage('${escapeHtml(p._id)}')" class="brand-gradient text-white text-[11px] font-bold px-3 py-1 rounded-full">Buy</button>
+        </div>
+      `).join('');
+    }
+
+    async function buyPackage(id) {
+      await openCategory('diamond');
+      const index = state.packages.findIndex((p) => String(p._id) === String(id));
+      if (index >= 0) selectPackage(id, document.querySelectorAll('.pkg-btn')[index]);
+    }
+
     async function loadOrdersAndRender() {
       try {
         state.orders = await apiFetch('/api/orders');
       } catch {
         state.orders = [];
       }
-
-      const recent = state.orders.slice(0, 5);
-      document.getElementById('recentOrdersList').innerHTML = recent.length
-        ? recent.map((o) => {
-            const pid = String(o.playerId || '');
-            const masked = pid.length > 4 ? pid.slice(0, 4) + '****' : pid;
-            return `
-              <div class="flex items-center justify-between border-b border-gray-50 pb-2.5 last:border-0">
-                <div>
-                  <div class="text-xs font-bold text-gray-800">ID: ${escapeHtml(masked)}</div>
-                  <div class="text-[11px] text-gray-500">${escapeHtml(o.packageName)} - ৳${Number(o.price)}</div>
-                </div>
-                ${statusBadge(o.status)}
-              </div>
-            `;
-          }).join('')
-        : '<div class="text-xs text-gray-400 text-center py-3">এখনো কোনো অর্ডার নেই।</div>';
 
       document.getElementById('myOrdersList').innerHTML = state.orders.length
         ? state.orders.map((o) => `
@@ -626,6 +674,11 @@
     renderCategories();
     loadWallet();
     loadOrdersAndRender();
+    loadRecentOrders();
+    setInterval(() => {
+      const homeVisible = !document.getElementById('tab-home').classList.contains('hidden');
+      if (!document.hidden && homeVisible) loadRecentOrders();
+    }, 60000);
   </script>
 </body>
 </html>
