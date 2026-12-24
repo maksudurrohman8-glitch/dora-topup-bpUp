@@ -199,7 +199,7 @@
           <div class="flex justify-between"><span>প্রোডাক্ট কিনতে প্রয়োজন:</span><span class="font-bold text-purple-700" id="orderNeedAmount">৳ 0</span></div>
         </div>
 
-        <button type="button" onclick="placeOrder()" class="w-full brand-gradient text-white py-3 rounded-xl font-extrabold text-sm shadow-md">Buy Now</button>
+        <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-xl font-extrabold text-sm shadow-md">Buy Now</button>
       </div>
     </section>
 
@@ -228,7 +228,7 @@
         <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
         <input id="addMoneySender" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
         <input id="addMoneyTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
-        <button type="button" onclick="submitAddMoney()" class="w-full bkash-pink text-white py-3 rounded-xl font-bold text-sm shadow-md">Submit Add Money Request</button>
+        <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full bkash-pink text-white py-3 rounded-xl font-bold text-sm shadow-md">Submit Add Money Request</button>
       </div>
 
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
@@ -317,7 +317,7 @@
     function getClientId() {
       let id = localStorage.getItem(CLIENT_KEY);
       if (!id) {
-        id = 'dsbd_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        id = 'dsbd_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
         localStorage.setItem(CLIENT_KEY, id);
       }
       return id;
@@ -492,6 +492,8 @@
         trxId: document.getElementById('orderTrxId').value.trim()
       };
 
+      const btn = document.getElementById('placeOrderBtn');
+      btn.disabled = true;
       try {
         await apiFetch('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
         document.getElementById('playerIdInput').value = '';
@@ -502,6 +504,8 @@
         switchTab('orders');
       } catch (err) {
         showToast(err.message);
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -512,6 +516,8 @@
       if (!amount || amount < 10) return showToast('সর্বনিম্ন ১০ টাকা দিন!');
       if (!senderNumber || !trxId) return showToast('bKash নম্বর ও TrxID দিন!');
 
+      const btn = document.getElementById('addMoneyBtn');
+      btn.disabled = true;
       try {
         await apiFetch('/api/wallet/request', { method: 'POST', body: JSON.stringify({ amount, senderNumber, trxId }) });
         document.getElementById('addMoneyAmount').value = '';
@@ -521,6 +527,8 @@
         showToast('Add Money রিকোয়েস্ট পাঠানো হয়েছে!');
       } catch (err) {
         showToast(err.message);
+      } finally {
+        btn.disabled = false;
       }
     }
 

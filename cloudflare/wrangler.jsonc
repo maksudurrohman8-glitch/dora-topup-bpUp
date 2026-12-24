@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "diamond-shop-bd",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "../public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diamond-shop-bd",
+      // Printed by: npx wrangler d1 create diamond-shop-bd (this ID is not a password)
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

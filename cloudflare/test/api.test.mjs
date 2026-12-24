@@ -1,0 +1,143 @@
+// Runs against a local server only: `npm run db:local`, `npm run dev`, then `npm test`.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const BASE = `http://127.0.0.1:${process.env.PORT || 8787}`;
+const vars = Object.fromEntries(
+  readFileSync(new URL('../.dev.vars', import.meta.url), 'utf8')
+    .split(/\r?\n/)
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)])
+);
+
+const newClient = () => 'test_' + crypto.randomUUID();
+const newTrx = () => crypto.randomUUID().replaceAll('-', '').slice(0, 10).toUpperCase();
+
+async function call(method, path, body, headers = {}) {
+  const res = await fetch(BASE + path, {
+    method,
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: body && JSON.stringify(body)
+  });
+  return { status: res.status, data: await res.json() };
+}
+const as = (client) => ({ 'x-client-id': client });
+const login = (password, ip) =>
+  call('POST', '/api/admin/login', { username: vars.ADMIN_USER, password }, ip ? { 'CF-Connecting-IP': ip } : {});
+
+const token = (await login(vars.ADMIN_PASS)).data.token;
+const admin = (method, path, body) => call(method, '/api/admin' + path, body, { Authorization: `Bearer ${token}` });
+const balance = async (client) => (await call('GET', '/api/wallet', null, as(client))).data.balance;
+const pkg = (await call('GET', '/api/packages?category=uid')).data[0];
+
+async function fund(client, amount) {
+  const req = await call('POST', '/api/wallet/request', { amount, senderNumber: '01700000000', trxId: newTrx() }, as(client));
+  assert.equal(req.status, 201);
+  assert.equal((await admin('POST', `/wallet/${req.data._id}/review`, { action: 'approve' })).status, 200);
+  return req.data._id;
+}
+const order = (client, extra) =>
+  call('POST', '/api/orders', { packageId: pkg._id, playerId: '1234567', paymentMethod: 'Wallet', ...extra }, as(client));
+const bkash = (trxId) => ({ paymentMethod: 'bKash', senderNumber: '01700000000', trxId });
+
+test('default packages load, cheapest first', () => {
+  assert.equal(pkg.price, 22);
+});
+
+test('wallet order charges once; rejecting refunds exactly once and is final', async () => {
+  const c = newClient();
+  await fund(c, 100);
+  const o = await order(c);
+  assert.equal(o.status, 201);
+  assert.equal(await balance(c), 100 - pkg.price);
+  const reject = () => admin('PATCH', `/orders/${o.data._id}/status`, { status: 'Rejected' });
+  const codes = (await Promise.all([reject(), reject(), reject()])).map((r) => r.status).sort();
+  assert.deepEqual(codes, [200, 409, 409]);
+  assert.equal(await balance(c), 100);
+  assert.equal((await admin('PATCH', `/orders/${o.data._id}/status`, { status: 'Pending' })).status, 409);
+});
+
+test('parallel orders cannot overspend, and refused orders are not saved', async () => {
+  const c = newClient();
+  await fund(c, pkg.price * 2);
+  const codes = (await Promise.all(Array.from({ length: 6 }, () => order(c)))).map((r) => r.status);
+  assert.equal(codes.filter((s) => s === 201).length, 2);
+  assert.equal(codes.filter((s) => s === 400).length, 4);
+  assert.equal(await balance(c), 0);
+  assert.equal((await call('GET', '/api/orders', null, as(c))).data.length, 2);
+});
+
+test('approving a top-up twice pays once; rejecting pays nothing', async () => {
+  const c = newClient();
+  const id = await fund(c, 50);
+  assert.equal((await admin('POST', `/wallet/${id}/review`, { action: 'approve' })).status, 404);
+  const other = await call('POST', '/api/wallet/request', { amount: 70, senderNumber: '017', trxId: newTrx() }, as(c));
+  await admin('POST', `/wallet/${other.data._id}/review`, { action: 'reject' });
+  assert.equal(await balance(c), 50);
+});
+
+test('a TrxID works once across orders and top-ups, in any letter case', async () => {
+  const c = newClient();
+  const trx = newTrx() + 'A';
+  assert.equal((await order(c, bkash(trx))).status, 201);
+  assert.equal((await order(newClient(), bkash(trx.toLowerCase()))).status, 409);
+  const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '017', trxId: trx }, as(c));
+  assert.equal(topUp.status, 409);
+  // The refused order must have been rolled back.
+  assert.equal((await call('GET', '/api/orders', null, as(c))).data.length, 1);
+});
+
+test('rejecting a bKash order does not credit the wallet', async () => {
+  const c = newClient();
+  const o = await order(c, bkash(newTrx()));
+  assert.equal((await admin('PATCH', `/orders/${o.data._id}/status`, { status: 'Rejected' })).status, 200);
+  assert.equal(await balance(c), 0);
+});
+
+test('missing or shared client IDs are refused', async () => {
+  assert.equal((await call('GET', '/api/wallet')).status, 400);
+  assert.equal((await call('GET', '/api/wallet', null, as('guest_default'))).status, 400);
+  assert.equal((await admin('POST', '/wallet/add-money', { amount: 50 })).status, 400);
+  assert.equal((await admin('POST', '/wallet/add-money', { clientId: newClient(), amount: 50 })).status, 404);
+});
+
+test('admin can add money to a known customer', async () => {
+  const c = newClient();
+  await fund(c, 10);
+  assert.equal((await admin('POST', '/wallet/add-money', { clientId: c, amount: 40 })).data.balance, 50);
+});
+
+test('bad amounts, packages and players are refused', async () => {
+  const c = newClient();
+  for (const amount of [-50, 0, 9, 10.5, 'abc', 1e12]) {
+    const r = await call('POST', '/api/wallet/request', { amount, senderNumber: '017', trxId: newTrx() }, as(c));
+    assert.equal(r.status, 400, String(amount));
+  }
+  assert.equal((await order(c, { packageId: 'nope' })).status, 404);
+  assert.equal((await order(c, { playerId: '12' })).status, 400);
+});
+
+test('admin can add, reprice and delete a package', async () => {
+  const p = await admin('POST', '/packages', { category: 'test', name: 'T', price: 5 });
+  assert.equal(p.status, 201);
+  assert.equal((await admin('PATCH', `/packages/${p.data._id}`, { price: 7 })).data.price, 7);
+  assert.equal((await admin('DELETE', `/packages/${p.data._id}`)).status, 200);
+});
+
+test('admin routes need a valid token', async () => {
+  const [payload, sig] = token.split('.');
+  const forged = Buffer.from(JSON.stringify({ role: 'admin', exp: 9999999999 })).toString('base64url');
+  for (const t of ['', 'x', 'x.y', `${forged}.${sig}`, `${payload}.`]) {
+    const r = await call('GET', '/api/admin/overview', null, { Authorization: `Bearer ${t}` });
+    assert.equal(r.status, 401, t);
+  }
+  assert.equal((await admin('GET', '/overview')).status, 200);
+});
+
+test('login locks after five wrong passwords', async () => {
+  const ip = `test-${crypto.randomUUID()}`;
+  for (let i = 0; i < 5; i++) assert.equal((await login('wrong', ip)).status, 401);
+  assert.equal((await login('wrong', ip)).status, 429);
+  assert.equal((await login(vars.ADMIN_PASS, ip)).status, 429);
+});
