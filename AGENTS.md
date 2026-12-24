@@ -262,8 +262,8 @@ npx wrangler rollback VERSION_ID -m "Why you went back"
 ```
 
 This brings back the old code only. It does not undo database changes. The version
-`40eeff71-3893-413c-af75-78cb741569ac` was working when this guide was written. Do not go back to
-anything older than that, because the first versions had no secrets and the shop did not work.
+`664fcd1f-f2b0-42cd-a961-cddc90ad83ef` (25 December 2026) was the first one with customer accounts.
+Do not go back to anything older than that: customers could not log in or reach their wallets.
 
 Then fix the code on GitHub too. Otherwise the next deploy puts the problem back.
 
