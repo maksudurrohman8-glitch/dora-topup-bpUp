@@ -210,6 +210,7 @@
           <div class="flex justify-between"><span>প্রোডাক্ট কিনতে প্রয়োজন:</span><span class="font-bold text-purple-700" id="orderNeedAmount">৳ 0</span></div>
         </div>
 
+        <p id="walletLoginNote" class="hidden text-xs font-bold text-purple-700 mb-3">ওয়ালেট দিয়ে কিনতে লগইন লাগবে। bKash দিয়ে লগইন ছাড়াই কিনতে পারবেন।</p>
         <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-xl font-extrabold text-sm shadow-md">Buy Now</button>
       </div>
     </section>
@@ -217,6 +218,10 @@
     <!-- MY ORDERS TAB -->
     <section id="tab-orders" class="hidden space-y-3">
       <h2 class="font-extrabold text-gray-800 text-lg"><i class="fa-solid fa-list text-purple-700 mr-1"></i> My Orders</h2>
+      <div id="ordersLoginHint" class="hidden bg-purple-50 border border-purple-100 rounded-xl p-3 text-xs text-gray-700">
+        <span>লগইন করলে যেকোনো ফোন থেকে আপনার অর্ডার দেখতে পারবেন।</span>
+        <button type="button" onclick="askLogin('orders')" class="font-bold text-purple-700 underline">লগইন</button>
+      </div>
       <div id="myOrdersList" class="space-y-3"></div>
     </section>
 
@@ -227,7 +232,13 @@
         <div class="text-2xl font-extrabold mt-0.5">বিকাশে টাকা অ্যাড করুন</div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100 space-y-3">
+      <div id="moneyLoginBox" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-purple-100 text-center space-y-3">
+        <p class="text-sm font-bold text-gray-700">ওয়ালেটে টাকা রাখতে লগইন করুন।</p>
+        <p class="text-xs text-gray-500">লগইন ছাড়াও bKash দিয়ে সরাসরি কিনতে পারবেন।</p>
+        <button type="button" onclick="askLogin('addmoney')" class="w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm">লগইন / অ্যাকাউন্ট খুলুন</button>
+      </div>
+
+      <div id="moneyForm" class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100 space-y-3">
         <div class="flex items-center justify-between bg-pink-50 border border-pink-200 rounded-xl p-3">
           <div>
             <div class="text-[11px] text-pink-600 font-bold">bKash Personal Number</div>
@@ -259,9 +270,27 @@
 
     <!-- MY ACCOUNT TAB -->
     <section id="tab-account" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center">
+      <!-- Shown to guests. The texts are set by setAuthMode(). -->
+      <form id="authCard" onsubmit="event.preventDefault(); submitAuth()" class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 space-y-3">
+        <h2 id="authTitle" class="font-extrabold text-gray-800 text-lg"></h2>
+        <p id="authHint" class="text-xs text-gray-500"></p>
+        <a id="authWhatsApp" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-emerald-600"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp-এ কোড চান</span></a>
+        <input id="authPhone" type="tel" autocomplete="username" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
+        <input id="authCode" type="text" autocomplete="one-time-code" placeholder="রিসেট কোড" class="hidden w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
+        <input id="authPassword" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
+        <label class="flex items-center gap-2 text-xs text-gray-600"><input id="authShow" type="checkbox" onchange="document.getElementById('authPassword').type = this.checked ? 'text' : 'password'" /> <span>পাসওয়ার্ড দেখান</span></label>
+        <p id="authError" role="alert" class="hidden text-xs font-bold text-red-600"></p>
+        <button id="authBtn" type="submit" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm"></button>
+        <div class="flex items-center justify-between text-xs font-bold text-purple-700">
+          <button id="authSwitch" type="button" onclick="setAuthMode(authMode === 'login' ? 'signup' : 'login')"></button>
+          <button id="authForgot" type="button" onclick="setAuthMode('reset')">পাসওয়ার্ড ভুলে গেছেন?</button>
+        </div>
+      </form>
+
+      <div id="memberCard" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center">
         <div class="w-20 h-20 rounded-full brand-gradient text-white mx-auto flex items-center justify-center text-3xl font-extrabold">D</div>
         <h2 class="font-extrabold text-gray-800 text-lg mt-2.5">Diamond Shop Member <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Verified</span></h2>
+        <div id="accountPhone" class="text-sm font-bold text-gray-700 mt-0.5"></div>
         <div class="text-xs text-gray-500 mt-0.5">Support PIN: <span class="font-bold text-gray-700">384651</span></div>
         <div class="mt-3 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 px-4 py-1.5 rounded-xl">
           <i class="fa-solid fa-crown text-amber-500"></i>
@@ -272,6 +301,7 @@
           <div class="text-2xl font-extrabold text-gray-800" id="accountWalletBalance">Tk 0</div>
           <button type="button" onclick="switchTab('addmoney')" class="mt-2.5 w-full brand-gradient text-white py-2.5 rounded-xl text-xs font-bold">Add Money</button>
         </div>
+        <button type="button" onclick="logout()" class="mt-3 text-xs font-bold text-red-600">লগআউট</button>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
@@ -430,7 +460,36 @@
       ["bKash নম্বর ও TrxID দিন!", "Enter your bKash number and TrxID!"],
       ["Add Money রিকোয়েস্ট পাঠানো হয়েছে!", "Add Money request sent!"],
       ["রিকোয়েস্ট ব্যর্থ হয়েছে।", "The request failed."],
+      ["লগইন", "Log in"],
+      ["লগআউট", "Log out"],
+      ["লগইন / অ্যাকাউন্ট খুলুন", "Log in / Create account"],
+      ["অ্যাকাউন্ট খুলুন", "Create account"],
+      ["নতুন পাসওয়ার্ড দিন", "Set a new password"],
+      ["পাসওয়ার্ড সেভ করুন", "Save password"],
+      ["লগইন ঐচ্ছিক। ওয়ালেট ব্যবহার করতে ও যেকোনো ফোনে অর্ডার দেখতে লগইন করুন।", "Login is optional. Log in to use the wallet and see your orders on any phone."],
+      ["এই ফোনের আগের অর্ডার ও ওয়ালেট আপনার অ্যাকাউন্টে যোগ হবে।", "Your earlier orders and wallet on this phone will move into your account."],
+      ["আপনার অ্যাকাউন্টের নম্বর থেকে WhatsApp-এ মেসেজ দিন। আমরা একটি কোড পাঠাব।", "Message us on WhatsApp from your account's number. We will send you a code."],
+      ["WhatsApp-এ কোড চান", "Ask for a code on WhatsApp"],
+      ["মোবাইল নম্বর (01XXXXXXXXX)", "Mobile number (01XXXXXXXXX)"],
+      ["রিসেট কোড", "Reset code"],
+      ["পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)", "Password (at least 8 characters)"],
+      ["পাসওয়ার্ড দেখান", "Show password"],
+      ["পাসওয়ার্ড ভুলে গেছেন?", "Forgot password?"],
+      ["নতুন অ্যাকাউন্ট খুলুন", "Create a new account"],
+      ["লগইনে ফিরে যান", "Back to log in"],
+      ["পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।", "Use a password of at least 8 characters."],
+      ["আপনি লগইন করেছেন!", "You are logged in!"],
+      ["লগইন করলে যেকোনো ফোন থেকে আপনার অর্ডার দেখতে পারবেন।", "Log in to see your orders on any phone."],
+      ["ওয়ালেটে টাকা রাখতে লগইন করুন।", "Log in to keep money in your wallet."],
+      ["লগইন ছাড়াও bKash দিয়ে সরাসরি কিনতে পারবেন।", "You can also buy directly with bKash, without logging in."],
+      ["ওয়ালেট দিয়ে কিনতে লগইন লাগবে। bKash দিয়ে লগইন ছাড়াই কিনতে পারবেন।", "Paying by wallet needs a login. You can pay by bKash without one."],
       // Messages sent by the server
+      ["ওয়ালেট ব্যবহার করতে লগইন করুন।", "Log in to use the wallet."],
+      ["সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।", "Enter a valid mobile number (01XXXXXXXXX)."],
+      ["এই নম্বরে আগেই অ্যাকাউন্ট আছে। লগইন করুন।", "This number already has an account. Please log in."],
+      ["মোবাইল নম্বর বা পাসওয়ার্ড ভুল।", "Wrong mobile number or password."],
+      ["রিসেট কোড ভুল অথবা মেয়াদ শেষ।", "The reset code is wrong or has expired."],
+      ["অনেকবার ভুল চেষ্টা হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।", "Too many wrong attempts. Try again in 15 minutes."],
       ["সঠিক তথ্য দিন।", "Enter valid details."],
       ["সঠিক Client ID পাওয়া যায়নি।", "No valid Client ID was found."],
       ["bKash নম্বর এবং Transaction ID দিন।", "Enter your bKash number and Transaction ID."],
@@ -504,7 +563,7 @@
       { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস', icon: 'fa-arrow-trend-up', color: 'from-amber-500 to-purple-700' }
     ];
 
-    let state = { packages: [], selectedPackage: null, payMethod: 'wallet', walletBalance: 0, walletRequests: [], orders: [] };
+    let state = { packages: [], selectedPackage: null, payMethod: 'wallet', account: null, walletBalance: 0, walletRequests: [], orders: [] };
 
     function escapeHtml(v) {
       return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -536,8 +595,113 @@
         headers: { 'Content-Type': 'application/json', 'x-client-id': getClientId(), ...(options.headers || {}) }
       });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && state.account) setAccount(null); // The login has expired.
       if (!res.ok) throw new Error(data.error || 'রিকোয়েস্ট ব্যর্থ হয়েছে।');
       return data;
+    }
+
+    // ---- Optional customer account ----
+    let authMode = 'login';
+    let afterLogin = 'account'; // The screen to return to after logging in.
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const [title, hint, button, other] = {
+        login: ['লগইন', 'লগইন ঐচ্ছিক। ওয়ালেট ব্যবহার করতে ও যেকোনো ফোনে অর্ডার দেখতে লগইন করুন।', 'লগইন', 'নতুন অ্যাকাউন্ট খুলুন'],
+        signup: ['অ্যাকাউন্ট খুলুন', 'এই ফোনের আগের অর্ডার ও ওয়ালেট আপনার অ্যাকাউন্টে যোগ হবে।', 'অ্যাকাউন্ট খুলুন', 'লগইনে ফিরে যান'],
+        reset: ['নতুন পাসওয়ার্ড দিন', 'আপনার অ্যাকাউন্টের নম্বর থেকে WhatsApp-এ মেসেজ দিন। আমরা একটি কোড পাঠাব।', 'পাসওয়ার্ড সেভ করুন', 'লগইনে ফিরে যান']
+      }[mode];
+      document.getElementById('authTitle').textContent = title;
+      document.getElementById('authHint').textContent = hint;
+      document.getElementById('authBtn').textContent = button;
+      document.getElementById('authSwitch').textContent = other;
+      document.getElementById('authCode').classList.toggle('hidden', mode !== 'reset');
+      document.getElementById('authWhatsApp').classList.toggle('hidden', mode !== 'reset');
+      document.getElementById('authForgot').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('authPassword').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+      document.getElementById('authError').classList.add('hidden');
+    }
+
+    function askLogin(returnTo) {
+      setAuthMode('login');
+      switchTab('account');
+      afterLogin = returnTo;
+    }
+
+    function setAccount(account) {
+      state.account = account;
+      const guest = !account;
+      document.getElementById('authCard').classList.toggle('hidden', !guest);
+      document.getElementById('memberCard').classList.toggle('hidden', guest);
+      document.getElementById('accountPhone').textContent = account ? account.phone : '';
+      document.getElementById('ordersLoginHint').classList.toggle('hidden', !guest);
+      document.getElementById('moneyLoginBox').classList.toggle('hidden', !guest);
+      document.getElementById('moneyForm').classList.toggle('hidden', guest);
+      selectPayMethod(guest ? 'bkash' : 'wallet');
+    }
+
+    // Accepts +880, spaces, dashes and Bangla digits.
+    function cleanPhone(value) {
+      return value.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g, '').replace(/^\+?88(?=01)/, '');
+    }
+
+    // Slow hashing happens here because the free server plan has too little CPU time for it.
+    // Changing any value below locks every customer out of their account.
+    async function derivePasskey(phone, password) {
+      const encode = (text) => new TextEncoder().encode(text);
+      const key = await crypto.subtle.importKey('raw', encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: encode('dsbd-account:' + phone), iterations: 600000 }, key, 256);
+      return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function submitAuth() {
+      const phone = cleanPhone(document.getElementById('authPhone').value);
+      const password = document.getElementById('authPassword').value;
+      const error = document.getElementById('authError');
+      const btn = document.getElementById('authBtn');
+      error.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        if (!/^01[3-9]\d{8}$/.test(phone)) throw new Error('সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।');
+        if (password.length < 8) throw new Error('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।');
+        const { account } = await apiFetch('/api/account/' + authMode, {
+          method: 'POST',
+          body: JSON.stringify({ phone, passkey: await derivePasskey(phone, password), code: document.getElementById('authCode').value.trim() })
+        });
+        document.getElementById('authCard').reset();
+        document.getElementById('authPassword').type = 'password';
+        setAuthMode('login');
+        setAccount(account);
+        await loadWallet();
+        const next = afterLogin;
+        switchTab(next);
+        showToast('আপনি লগইন করেছেন!');
+      } catch (err) {
+        error.textContent = err.message;
+        error.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function logout() {
+      try {
+        await apiFetch('/api/account/logout', { method: 'POST' });
+      } catch (err) {
+        return showToast(err.message);
+      }
+      setAccount(null);
+      loadWallet();
+      loadOrdersAndRender();
+    }
+
+    async function loadAccount() {
+      try {
+        setAccount((await apiFetch('/api/account')).account);
+      } catch {
+        setAccount(null);
+      }
     }
 
     function updateBalanceUI() {
@@ -548,6 +712,7 @@
     }
 
     function switchTab(tab) {
+      afterLogin = 'account';
       ['home', 'product', 'orders', 'addmoney', 'codes', 'account'].forEach((t) => {
         document.getElementById('tab-' + t).classList.add('hidden');
         const nav = document.getElementById('nav-' + t);
@@ -649,12 +814,14 @@
         wBtn.className = 'border-2 border-gray-200 bg-white rounded-xl p-3 text-left';
         bBox.classList.remove('hidden');
       }
+      document.getElementById('walletLoginNote').classList.toggle('hidden', method !== 'wallet' || !!state.account);
     }
 
     async function placeOrder() {
       if (!state.selectedPackage) return showToast('আগে একটি প্যাকেজ সিলেক্ট করুন!');
       const playerId = document.getElementById('playerIdInput').value.trim();
       if (playerId.length < 5) return showToast('সঠিক Player ID লিখুন!');
+      if (state.payMethod === 'wallet' && !state.account) return askLogin('product');
 
       const payload = {
         packageId: state.selectedPackage._id,
@@ -839,6 +1006,9 @@
     }
 
     renderCategories();
+    setAuthMode('login');
+    setAccount(null);
+    loadAccount();
     loadWallet();
     loadOrdersAndRender();
     loadRecentOrders();

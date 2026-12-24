@@ -11,7 +11,16 @@ const vars = Object.fromEntries(
     .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)])
 );
 
-const newClient = () => 'test_' + crypto.randomUUID();
+const randomIp = () => `test-${crypto.randomUUID()}`;
+const newKey = () => Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('hex');
+const newPhone = () => '017' + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e8).padStart(8, '0');
+const newGuest = () => ({ 'x-client-id': 'test_' + crypto.randomUUID() });
+// Signs up or logs in, and returns the reply plus the headers of the logged-in customer.
+async function auth(path, body, headers = {}) {
+  const r = await call('POST', '/api/account/' + path, body, { 'CF-Connecting-IP': randomIp(), ...headers });
+  return { ...r, as: { Cookie: (r.cookie || '').split(';')[0] } };
+}
+const newClient = async () => (await auth('signup', { phone: newPhone(), passkey: newKey() })).as;
 const newTrx = () => crypto.randomUUID().replaceAll('-', '').slice(0, 10).toUpperCase();
 
 async function call(method, path, body, headers = {}) {
@@ -20,9 +29,9 @@ async function call(method, path, body, headers = {}) {
     headers: { 'Content-Type': 'application/json', ...headers },
     body: body && JSON.stringify(body)
   });
-  return { status: res.status, data: await res.json() };
+  return { status: res.status, data: await res.json(), cookie: res.headers.get('set-cookie') };
 }
-const as = (client) => ({ 'x-client-id': client });
+const as = (client) => client;
 const login = (password, ip) =>
   call('POST', '/api/admin/login', { username: vars.ADMIN_USER, password }, ip ? { 'CF-Connecting-IP': ip } : {});
 
@@ -46,7 +55,7 @@ test('default packages load, cheapest first', () => {
 });
 
 test('wallet order charges once; rejecting refunds exactly once and is final', async () => {
-  const c = newClient();
+  const c = await newClient();
   await fund(c, 100);
   const o = await order(c);
   assert.equal(o.status, 201);
@@ -59,7 +68,7 @@ test('wallet order charges once; rejecting refunds exactly once and is final', a
 });
 
 test('parallel orders cannot overspend, and refused orders are not saved', async () => {
-  const c = newClient();
+  const c = await newClient();
   await fund(c, pkg.price * 2);
   const codes = (await Promise.all(Array.from({ length: 6 }, () => order(c)))).map((r) => r.status);
   assert.equal(codes.filter((s) => s === 201).length, 2);
@@ -69,7 +78,7 @@ test('parallel orders cannot overspend, and refused orders are not saved', async
 });
 
 test('approving a top-up twice pays once; rejecting pays nothing', async () => {
-  const c = newClient();
+  const c = await newClient();
   const id = await fund(c, 50);
   assert.equal((await admin('POST', `/wallet/${id}/review`, { action: 'approve' })).status, 404);
   const other = await call('POST', '/api/wallet/request', { amount: 70, senderNumber: '017', trxId: newTrx() }, as(c));
@@ -78,10 +87,10 @@ test('approving a top-up twice pays once; rejecting pays nothing', async () => {
 });
 
 test('a TrxID works once across orders and top-ups, in any letter case', async () => {
-  const c = newClient();
+  const c = await newClient();
   const trx = newTrx() + 'A';
   assert.equal((await order(c, bkash(trx))).status, 201);
-  assert.equal((await order(newClient(), bkash(trx.toLowerCase()))).status, 409);
+  assert.equal((await order(newGuest(), bkash(trx.toLowerCase()))).status, 409);
   const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '017', trxId: trx }, as(c));
   assert.equal(topUp.status, 409);
   // The refused order must have been rolled back.
@@ -89,14 +98,14 @@ test('a TrxID works once across orders and top-ups, in any letter case', async (
 });
 
 test('rejecting a bKash order does not credit the wallet', async () => {
-  const c = newClient();
+  const c = await newClient();
   const o = await order(c, bkash(newTrx()));
   assert.equal((await admin('PATCH', `/orders/${o.data._id}/status`, { status: 'Rejected' })).status, 200);
   assert.equal(await balance(c), 0);
 });
 
 test('recent orders show accepted orders only, without private details', async () => {
-  const c = newClient();
+  const c = await newClient();
   const player = String(Date.now());
   const feed = async () => (await call('GET', '/api/recent-orders')).data;
   const mine = async () => (await feed()).filter((o) => o.createdAt === o1.data.createdAt);
@@ -120,19 +129,21 @@ test('recent orders show accepted orders only, without private details', async (
 
 test('missing or shared client IDs are refused', async () => {
   assert.equal((await call('GET', '/api/wallet')).status, 400);
-  assert.equal((await call('GET', '/api/wallet', null, as('guest_default'))).status, 400);
+  assert.equal((await call('GET', '/api/wallet', null, { 'x-client-id': 'guest_default' })).status, 400);
   assert.equal((await admin('POST', '/wallet/add-money', { amount: 50 })).status, 400);
-  assert.equal((await admin('POST', '/wallet/add-money', { clientId: newClient(), amount: 50 })).status, 404);
+  assert.equal((await admin('POST', '/wallet/add-money', { clientId: 'nobody_12345', amount: 50 })).status, 404);
 });
 
 test('admin can add money to a known customer', async () => {
-  const c = newClient();
+  const phone = newPhone();
+  const { as: c } = await auth('signup', { phone, passkey: newKey() });
   await fund(c, 10);
-  assert.equal((await admin('POST', '/wallet/add-money', { clientId: c, amount: 40 })).data.balance, 50);
+  assert.equal((await admin('POST', '/wallet/add-money', { clientId: phone, amount: 40 })).data.balance, 50);
+  assert.equal((await admin('POST', '/wallet/add-money', { clientId: newPhone(), amount: 40 })).status, 404);
 });
 
 test('bad amounts, packages and players are refused', async () => {
-  const c = newClient();
+  const c = await newClient();
   for (const amount of [-50, 0, 9, 10.5, 'abc', 1e12]) {
     const r = await call('POST', '/api/wallet/request', { amount, senderNumber: '017', trxId: newTrx() }, as(c));
     assert.equal(r.status, 400, String(amount));
@@ -163,4 +174,82 @@ test('login locks after five wrong passwords', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await login('wrong', ip)).status, 401);
   assert.equal((await login('wrong', ip)).status, 429);
   assert.equal((await login(vars.ADMIN_PASS, ip)).status, 429);
+});
+
+test('guests can buy with bKash but not use the wallet', async () => {
+  const g = newGuest();
+  assert.equal((await order(g, bkash(newTrx()))).status, 201);
+  assert.equal((await call('GET', '/api/orders', null, g)).data.length, 1);
+  assert.equal((await order(g)).status, 401);
+  const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '017', trxId: newTrx() }, g);
+  assert.equal(topUp.status, 401);
+});
+
+test('sign up, log in on another device, and log out', async () => {
+  const [phone, passkey] = [newPhone(), newKey()];
+  const first = await auth('signup', { phone, passkey });
+  assert.equal(first.status, 200);
+  assert.match(first.cookie, /HttpOnly; Secure; SameSite=Lax/);
+  assert.equal((await auth('signup', { phone, passkey: newKey() })).status, 409);
+  assert.equal((await auth('login', { phone, passkey: newKey() })).status, 401);
+  assert.equal((await auth('login', { phone: newPhone(), passkey })).status, 401);
+  await fund(first.as, 60);
+  const second = await auth('login', { phone, passkey });
+  assert.equal(await balance(second.as), 60);
+  assert.equal((await call('GET', '/api/account', null, second.as)).data.account.phone, phone);
+  await call('POST', '/api/account/logout', null, second.as);
+  assert.equal((await call('GET', '/api/account', null, second.as)).data.account, null);
+  assert.equal((await call('GET', '/api/account', null, first.as)).data.account.phone, phone);
+});
+
+test('guest orders and money move into the account exactly once', async () => {
+  const g = newGuest();
+  const o = await order(g, bkash(newTrx()));
+  await admin('POST', '/wallet/add-money', { clientId: g['x-client-id'], amount: 80 });
+  assert.equal(await balance(g), 80);
+  const [phone, passkey] = [newPhone(), newKey()];
+  const a = await auth('signup', { phone, passkey }, g);
+  assert.equal(await balance(a.as), 80);
+  assert.equal((await call('GET', '/api/orders', null, a.as)).data[0]._id, o.data._id);
+  assert.equal(await balance(g), 0);
+  await Promise.all([auth('login', { phone, passkey }, g), auth('login', { phone, passkey }, g)]);
+  assert.equal(await balance(a.as), 80);
+  const other = await auth('signup', { phone: newPhone(), passkey: newKey() }, g);
+  assert.equal(await balance(other.as), 0);
+});
+
+test('nobody can open an account by its id or a made-up session', async () => {
+  const c = await newClient();
+  const o = await order(c, bkash(newTrx()));
+  const id = o.data.clientId;
+  assert.match(id, /^acct_/);
+  assert.equal((await call('GET', '/api/wallet', null, { 'x-client-id': id })).status, 400);
+  assert.equal((await call('GET', '/api/wallet', null, { Cookie: `dsbd_session=${newKey()}` })).status, 400);
+  // Logging in while claiming another account's id must not take its orders.
+  const thief = await auth('signup', { phone: newPhone(), passkey: newKey() }, { 'x-client-id': id });
+  assert.equal((await call('GET', '/api/orders', null, thief.as)).data.length, 0);
+  assert.equal((await call('GET', '/api/orders', null, c)).data.length, 1);
+});
+
+test('a reset code works once, and logs out other devices', async () => {
+  const [phone, oldKey, key] = [newPhone(), newKey(), newKey()];
+  const old = await auth('signup', { phone, passkey: oldKey });
+  assert.equal((await call('POST', '/api/admin/reset-code', { phone })).status, 401);
+  const { code } = (await admin('POST', '/reset-code', { phone })).data;
+  assert.equal((await auth('reset', { phone, passkey: key, code: 'WRONG123' })).status, 400);
+  assert.equal((await auth('reset', { phone: newPhone(), passkey: key, code })).status, 400);
+  assert.equal((await auth('reset', { phone, passkey: key, code: code.toLowerCase() })).status, 200);
+  assert.equal((await auth('reset', { phone, passkey: newKey(), code })).status, 400);
+  assert.equal((await call('GET', '/api/account', null, old.as)).data.account, null);
+  assert.equal((await auth('login', { phone, passkey: oldKey })).status, 401);
+  assert.equal((await auth('login', { phone, passkey: key })).status, 200);
+});
+
+test('customer login locks after ten wrong passwords from one place', async () => {
+  const [phone, passkey, ip] = [newPhone(), newKey(), { 'CF-Connecting-IP': randomIp() }];
+  await auth('signup', { phone, passkey });
+  for (let i = 0; i < 10; i++) assert.equal((await auth('login', { phone, passkey: newKey() }, ip)).status, 401);
+  assert.equal((await auth('login', { phone, passkey }, ip)).status, 429);
+  // The real customer, somewhere else, is not locked out.
+  assert.equal((await auth('login', { phone, passkey })).status, 200);
 });

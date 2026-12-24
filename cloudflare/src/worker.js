@@ -1,6 +1,8 @@
 const TOKEN_TTL_SECONDS = 12 * 60 * 60;
 const LOGIN_WINDOW_SECONDS = 15 * 60;
 const MAX_LOGIN_ATTEMPTS = 5;
+const SESSION_SECONDS = 30 * 24 * 60 * 60;
+const RESET_CODE_SECONDS = 60 * 60;
 const MAX_AMOUNT = 1000000;
 const ORDER_STATUSES = ['Pending', 'Processing', 'Completed', 'Rejected'];
 
@@ -10,6 +12,8 @@ const ORDER_COLS = `id AS _id, order_code AS orderCode, client_id AS clientId, p
   sender_number AS senderNumber, trx_id AS trxId, status, created_at AS createdAt`;
 const REQUEST_COLS = `id AS _id, client_id AS clientId, amount, sender_number AS senderNumber,
   trx_id AS trxId, status, created_at AS createdAt`;
+// Phone number of the customer, or null for a guest.
+const PHONE_COL = '(SELECT phone FROM accounts WHERE accounts.id = client_id) AS phone';
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -18,8 +22,8 @@ class HttpError extends Error {
   }
 }
 
-const json = (data, status = 200) =>
-  Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
+const json = (data, status = 200, headers = {}) =>
+  Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 
 const text = (value, max = 100) => String(value ?? '').trim().slice(0, max);
 
@@ -32,7 +36,8 @@ async function readBody(request) {
 function parseClientId(value) {
   const id = String(value ?? '').trim();
   // guest_default was one wallet shared by everybody, so it is never accepted.
-  if (!/^[a-zA-Z0-9_-]{8,64}$/.test(id) || id === 'guest_default') {
+  // Account ids are only ever taken from a login session, never from the browser.
+  if (!/^[a-zA-Z0-9_-]{8,64}$/.test(id) || id === 'guest_default' || id.startsWith('acct_')) {
     throw new HttpError(400, 'সঠিক Client ID পাওয়া যায়নি।');
   }
   return id;
@@ -107,12 +112,8 @@ async function safeEqual(a, b) {
   return crypto.subtle.timingSafeEqual(hashA, hashB);
 }
 
-async function login({ request, env }) {
-  const body = await readBody(request);
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const now = Math.floor(Date.now() / 1000);
-
-  // Count the attempt before checking it, so parallel guesses cannot pass the limit.
+// Counts the attempt before it is checked, so parallel guesses cannot pass the limit.
+async function limitAttempts(env, key, limit) {
   const { attempts } = await env.DB.prepare(
     `INSERT INTO login_attempts (ip, attempts, window_start) VALUES (?1, 1, ?2)
      ON CONFLICT (ip) DO UPDATE SET
@@ -120,11 +121,20 @@ async function login({ request, env }) {
        window_start = CASE WHEN window_start <= ?2 - ?3 THEN ?2 ELSE window_start END
      RETURNING attempts`
   )
-    .bind(ip, now, LOGIN_WINDOW_SECONDS)
+    .bind(key, nowSeconds(), LOGIN_WINDOW_SECONDS)
     .first();
-  if (attempts > MAX_LOGIN_ATTEMPTS) {
+  if (attempts > limit) {
     throw new HttpError(429, 'অনেকবার ভুল চেষ্টা হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।');
   }
+}
+
+const nowSeconds = () => Math.floor(Date.now() / 1000);
+const clientIp = (request) => request.headers.get('CF-Connecting-IP') || 'unknown';
+
+async function login({ request, env }) {
+  const body = await readBody(request);
+  const ip = clientIp(request);
+  await limitAttempts(env, ip, MAX_LOGIN_ATTEMPTS);
 
   const userOk = await safeEqual(String(body.username ?? '').trim(), env.ADMIN_USER);
   const passOk = await safeEqual(String(body.password ?? ''), env.ADMIN_PASS);
@@ -132,6 +142,162 @@ async function login({ request, env }) {
 
   await env.DB.prepare('DELETE FROM login_attempts WHERE ip = ?').bind(ip).run();
   return json({ token: await createToken(env) });
+}
+
+// ---- Customer accounts (optional) ----
+
+const toHex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+const randomHex = (size) => toHex(crypto.getRandomValues(new Uint8Array(size)));
+const sha256 = async (value) => toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(value))));
+
+function parsePhone(value) {
+  const phone = String(value ?? '').trim();
+  if (!/^01[3-9]\d{8}$/.test(phone)) throw new HttpError(400, 'সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।');
+  return phone;
+}
+
+// The browser turns the password into this key with slow hashing (see derivePasskey in index.html),
+// because the free plan has too little CPU time for it here. The password itself is never sent.
+function parsePasskey(value) {
+  if (!/^[0-9a-f]{64}$/.test(String(value ?? ''))) throw new HttpError(400, 'সঠিক তথ্য দিন।');
+  return value;
+}
+
+const sessionCookie = (token, maxAge) =>
+  `dsbd_session=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+
+const sessionToken = (request) =>
+  (request.headers.get('Cookie') || '').match(/(?:^|;\s*)dsbd_session=([0-9a-f]{64})(?:;|$)/)?.[1];
+
+async function getAccount(request, env) {
+  const token = sessionToken(request);
+  if (!token) return null;
+  return env.DB.prepare(
+    `SELECT accounts.id, accounts.phone FROM sessions JOIN accounts ON accounts.id = sessions.account_id
+     WHERE sessions.token_hash = ? AND sessions.expires_at > ?`
+  )
+    .bind(await sha256(token), nowSeconds())
+    .first();
+}
+
+// A logged-in customer is known by the session, a guest by the ID saved in the browser.
+async function getOwnerId(request, env) {
+  const account = await getAccount(request, env);
+  return account ? account.id : parseClientId(request.headers.get('x-client-id'));
+}
+
+async function requireAccount(request, env) {
+  const account = await getAccount(request, env);
+  if (!account) throw new HttpError(401, 'ওয়ালেট ব্যবহার করতে লগইন করুন।');
+  return account.id;
+}
+
+// Logs in, and moves this browser's guest orders and wallet into the account in one transaction.
+async function startSession(request, env, account) {
+  const token = randomHex(32);
+  const statements = [
+    env.DB.prepare('DELETE FROM sessions WHERE account_id = ? AND expires_at <= ?').bind(account.id, nowSeconds()),
+    env.DB.prepare('INSERT INTO sessions (token_hash, account_id, expires_at) VALUES (?, ?, ?)').bind(
+      await sha256(token),
+      account.id,
+      nowSeconds() + SESSION_SECONDS
+    )
+  ];
+  let guestId = null;
+  try {
+    guestId = parseClientId(request.headers.get('x-client-id'));
+  } catch {
+    // No guest data to move.
+  }
+  if (guestId) {
+    statements.push(
+      env.DB.prepare('UPDATE orders SET client_id = ? WHERE client_id = ?').bind(account.id, guestId),
+      env.DB.prepare('UPDATE wallet_requests SET client_id = ? WHERE client_id = ?').bind(account.id, guestId),
+      env.DB.prepare(
+        `INSERT INTO wallets (client_id, balance) SELECT ?1, balance FROM wallets WHERE client_id = ?2
+         ON CONFLICT (client_id) DO UPDATE SET balance = balance + excluded.balance`
+      ).bind(account.id, guestId),
+      env.DB.prepare('DELETE FROM wallets WHERE client_id = ?').bind(guestId)
+    );
+  }
+  await env.DB.batch(statements);
+  return json({ account: { phone: account.phone } }, 200, { 'Set-Cookie': sessionCookie(token, SESSION_SECONDS) });
+}
+
+async function accountInfo({ request, env }) {
+  const account = await getAccount(request, env);
+  return json({ account: account && { phone: account.phone } });
+}
+
+async function signUp({ request, env }) {
+  const body = await readBody(request);
+  const phone = parsePhone(body.phone);
+  const passkey = parsePasskey(body.passkey);
+  // Many mobile customers share one IP address, so this limit is generous.
+  await limitAttempts(env, `signup:${clientIp(request)}`, 30);
+
+  const account = { id: `acct_${crypto.randomUUID()}`, phone };
+  const salt = randomHex(16);
+  try {
+    await env.DB.prepare('INSERT INTO accounts (id, phone, salt, password_hash) VALUES (?, ?, ?, ?)')
+      .bind(account.id, phone, salt, await sha256(`${salt}:${passkey}`))
+      .run();
+  } catch (err) {
+    if (isDuplicate(err, 'accounts.phone')) {
+      throw new HttpError(409, 'এই নম্বরে আগেই অ্যাকাউন্ট আছে। লগইন করুন।');
+    }
+    throw err;
+  }
+  return startSession(request, env, account);
+}
+
+async function limitCustomerAttempts(request, env, phone) {
+  const keys = [`phone:${phone}|${clientIp(request)}`, `phone:${phone}`];
+  await limitAttempts(env, keys[0], 10);
+  await limitAttempts(env, keys[1], 50);
+  return () => env.DB.prepare('DELETE FROM login_attempts WHERE ip IN (?, ?)').bind(...keys).run();
+}
+
+async function customerLogin({ request, env }) {
+  const body = await readBody(request);
+  const phone = parsePhone(body.phone);
+  const passkey = parsePasskey(body.passkey);
+  const clearAttempts = await limitCustomerAttempts(request, env, phone);
+
+  const account = await env.DB.prepare('SELECT id, phone, salt, password_hash FROM accounts WHERE phone = ?')
+    .bind(phone)
+    .first();
+  if (!account || !(await safeEqual(await sha256(`${account.salt}:${passkey}`), account.password_hash))) {
+    throw new HttpError(401, 'মোবাইল নম্বর বা পাসওয়ার্ড ভুল।');
+  }
+  await clearAttempts();
+  return startSession(request, env, account);
+}
+
+async function logout({ request, env }) {
+  const token = sessionToken(request);
+  if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
+}
+
+// Sets a new password with the one-time code that the admin sent, and logs out every other device.
+async function resetPassword({ request, env }) {
+  const body = await readBody(request);
+  const phone = parsePhone(body.phone);
+  const passkey = parsePasskey(body.passkey);
+  const clearAttempts = await limitCustomerAttempts(request, env, phone);
+
+  const salt = randomHex(16);
+  const account = await env.DB.prepare(
+    `UPDATE accounts SET salt = ?, password_hash = ?, reset_hash = NULL, reset_expires = NULL
+     WHERE phone = ? AND reset_hash = ? AND reset_expires > ? RETURNING id, phone`
+  )
+    .bind(salt, await sha256(`${salt}:${passkey}`), phone, await sha256(text(body.code, 20).toUpperCase()), nowSeconds())
+    .first();
+  if (!account) throw new HttpError(400, 'রিসেট কোড ভুল অথবা মেয়াদ শেষ।');
+  await env.DB.prepare('DELETE FROM sessions WHERE account_id = ?').bind(account.id).run();
+  await clearAttempts();
+  return startSession(request, env, account);
 }
 
 // ---- Shop ----
@@ -147,7 +313,7 @@ async function listPackages({ env, url }) {
 }
 
 async function listOrders({ request, env }) {
-  const clientId = parseClientId(request.headers.get('x-client-id'));
+  const clientId = await getOwnerId(request, env);
   const { results } = await env.DB.prepare(
     `SELECT ${ORDER_COLS} FROM orders WHERE client_id = ? ORDER BY created_at DESC LIMIT 50`
   )
@@ -167,13 +333,14 @@ async function recentOrders({ env }) {
 }
 
 async function createOrder({ request, env }) {
-  const clientId = parseClientId(request.headers.get('x-client-id'));
   const body = await readBody(request);
   const playerId = text(body.playerId, 40);
   if (playerId.length < 5) throw new HttpError(400, 'সঠিক Player ID দিন।');
   if (!['bKash', 'Wallet'].includes(body.paymentMethod)) throw new HttpError(400, 'সঠিক পেমেন্ট মেথড দিন।');
 
   const method = body.paymentMethod;
+  // Guests can buy with bKash. The wallet needs an account.
+  const clientId = method === 'Wallet' ? await requireAccount(request, env) : await getOwnerId(request, env);
   const payment = method === 'bKash' ? parsePayment(body) : { sender: '', trxId: '' };
   const pkg = await env.DB.prepare('SELECT id, name, price FROM packages WHERE id = ?')
     .bind(String(body.packageId ?? ''))
@@ -217,7 +384,7 @@ async function createOrder({ request, env }) {
 }
 
 async function getWallet({ request, env }) {
-  const clientId = parseClientId(request.headers.get('x-client-id'));
+  const clientId = await getOwnerId(request, env);
   const [wallet, requests] = await env.DB.batch([
     env.DB.prepare('SELECT balance FROM wallets WHERE client_id = ?').bind(clientId),
     env.DB.prepare(
@@ -228,7 +395,7 @@ async function getWallet({ request, env }) {
 }
 
 async function requestMoney({ request, env }) {
-  const clientId = parseClientId(request.headers.get('x-client-id'));
+  const clientId = await requireAccount(request, env);
   const body = await readBody(request);
   const amount = parseAmount(body.amount, 10, 'সর্বনিম্ন ১০ টাকা, পূর্ণ সংখ্যায় দিন।');
   const { sender, trxId } = parsePayment(body);
@@ -258,8 +425,8 @@ async function overview({ env }) {
          (SELECT COUNT(*) FROM packages) AS totalPackages
        FROM orders`
     ),
-    env.DB.prepare(`SELECT ${ORDER_COLS} FROM orders ORDER BY created_at DESC LIMIT 200`),
-    env.DB.prepare(`SELECT ${REQUEST_COLS} FROM wallet_requests ORDER BY created_at DESC LIMIT 200`),
+    env.DB.prepare(`SELECT ${ORDER_COLS}, ${PHONE_COL} FROM orders ORDER BY created_at DESC LIMIT 200`),
+    env.DB.prepare(`SELECT ${REQUEST_COLS}, ${PHONE_COL} FROM wallet_requests ORDER BY created_at DESC LIMIT 200`),
     env.DB.prepare(`SELECT ${PACKAGE_COLS} FROM packages ORDER BY category, price`)
   ]);
   return json({
@@ -315,7 +482,10 @@ async function reviewRequest({ request, env, id }) {
 
 async function addMoney({ request, env }) {
   const body = await readBody(request);
-  const clientId = parseClientId(body.clientId);
+  // The admin may type a customer's phone number or a guest's Client ID.
+  const typed = text(body.clientId);
+  const account = await env.DB.prepare('SELECT id FROM accounts WHERE phone = ?').bind(typed).first();
+  const clientId = account ? account.id : parseClientId(typed);
   const amount = parseAmount(body.amount, 1, 'সঠিক টাকার পরিমাণ পূর্ণ সংখ্যায় দিন।');
   const note = text(body.note) || 'Admin Add Money';
 
@@ -340,6 +510,18 @@ async function addMoney({ request, env }) {
     ).bind(crypto.randomUUID(), clientId, amount, note)
   ]);
   return json({ balance: wallet.results[0].balance });
+}
+
+// Makes a one-time code. The admin must send it only to the WhatsApp of this same phone number.
+async function createResetCode({ request, env }) {
+  const phone = parsePhone((await readBody(request)).phone);
+  const letters = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789X';
+  const code = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => letters[b % 32]).join('');
+  const { meta } = await env.DB.prepare('UPDATE accounts SET reset_hash = ?, reset_expires = ? WHERE phone = ?')
+    .bind(await sha256(code), nowSeconds() + RESET_CODE_SECONDS, phone)
+    .run();
+  if (!meta.changes) throw new HttpError(404, 'এই নম্বরে কোনো অ্যাকাউন্ট নেই।');
+  return json({ phone, code });
 }
 
 async function addPackage({ request, env }) {
@@ -387,7 +569,13 @@ const ROUTES = [
   ['GET', /^\/api\/recent-orders$/, recentOrders],
   ['GET', /^\/api\/wallet$/, getWallet],
   ['POST', /^\/api\/wallet\/request$/, requestMoney],
+  ['GET', /^\/api\/account$/, accountInfo],
+  ['POST', /^\/api\/account\/signup$/, signUp],
+  ['POST', /^\/api\/account\/login$/, customerLogin],
+  ['POST', /^\/api\/account\/logout$/, logout],
+  ['POST', /^\/api\/account\/reset$/, resetPassword],
   ['POST', /^\/api\/admin\/login$/, login],
+  ['POST', /^\/api\/admin\/reset-code$/, createResetCode],
   ['GET', /^\/api\/admin\/overview$/, overview],
   ['PATCH', /^\/api\/admin\/orders\/([\w-]+)\/status$/, setOrderStatus],
   ['POST', /^\/api\/admin\/wallet\/([\w-]+)\/review$/, reviewRequest],

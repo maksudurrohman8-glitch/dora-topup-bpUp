@@ -36,6 +36,9 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 `server.js` and the `package.json` in the main folder belong to the **old** server (MongoDB).
 The live shop does not use them. Do not edit them to change the live shop.
 
+**The old server does not support customer accounts.** If the old site is still online, do not put
+this `public/index.html` on it: its customers could no longer use their wallets.
+
 ## 3. Rules that must never be broken
 
 **Secrets**
@@ -44,9 +47,10 @@ The live shop does not use them. Do not edit them to change the live shop.
 
 **Customer wallets**
 
-3. Never rename the site `store` or change its web address. Each wallet is tied to an ID saved
-   in the customer's browser for that address. A new address means customers lose their wallets.
-4. Never change `dsbd_client_id` in `public/index.html`, for the same reason.
+3. Never rename the site `store` or change its web address. Guests' orders are tied to an ID saved
+   in their browser for that address. A new address means they lose them.
+4. Never change `dsbd_client_id` in `public/index.html`, for the same reason. Never change
+   `derivePasskey` there either: every customer would be locked out of their account.
 
 **Money**
 
@@ -54,7 +58,8 @@ The live shop does not use them. Do not edit them to change the live shop.
 6. Never remove the `used_trx` check. It stops one bKash payment being used twice.
 7. Never remove `refund_ref` or `review_ref`. They stop a refund or top-up being paid twice.
 8. Never make a `Rejected` order changeable again.
-9. Never remove `requireAdmin` or the login attempt limit.
+9. Never remove `requireAdmin`, `requireAccount` or the login attempt limits. Never accept an
+   account ID (`acct_...`) sent by the browser: accounts are known only by their login session.
 
 **Live database**
 
@@ -273,6 +278,8 @@ every order and payment made after that time**. Only the owner can decide that.
 | `Timed out waiting for authorization code` | The owner did not click Authorize in time. Run it again. |
 | `Filename too long` | The folder path is too long. Use `C:\dsbd`. |
 | `npm test` cannot connect | `npm run dev` is not running in the other window. |
+| Tests fail with 404, or your change does not show | Another copy of the shop is still running on port 8787. `npm run dev` prints the address it really uses. Close the old window and start again. |
+| A customer forgot their password | The owner makes a reset code in the admin page, and sends it **only** to the WhatsApp of the number on that account. |
 | `npm test` cannot find `.dev.vars` | Do the `.dev.vars` step in section 4. |
 | Admin login says to wait 15 minutes | There were 5 wrong passwords. Wait. Do not remove the limit. |
 | Orders fail until 6 AM Bangladesh time | A free daily limit was reached. Tell the owner. |
@@ -286,8 +293,14 @@ every order and payment made after that time**. Only the owner can decide that.
   send money back.
 - Each TrxID works once, even if the first use was rejected.
 - All amounts are whole taka.
-- Customers have no password. Anyone who gets a customer's Client ID can use that wallet, so never
-  show a full Client ID or Player ID in public.
+- Login is optional. Guests can look and buy with bKash. The wallet needs an account.
+- An account is a phone number and a password. Phone numbers are **not** checked by SMS, so an
+  account does not prove who owns the number.
+- The browser scrambles the password before sending it, and the server scrambles it again. Nobody
+  can read it. Logins last 30 days.
+- On login or sign-up, the guest orders and wallet in that browser move into the account, once.
+- Anyone who gets a guest's Client ID can see that guest's orders, so never show a full Client ID
+  or Player ID in public.
 - Recent Orders shows the 5 newest `Processing` or `Completed` orders, with Player IDs hidden.
 
 ## 11. Using a different Cloudflare account
