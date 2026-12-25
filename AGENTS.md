@@ -26,7 +26,8 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 |---|---|
 | Shop page: text, design, buttons, translations | `public/index.html` |
 | Colours of the shop | `tailwind.config` near the top of `public/index.html` |
-| Pictures | `public/img/`: `ff/` holds the Free Fire art: `logo.webp`, `hero.webp` (computers), `hero-m.webp` (phones), `id-bd.webp`, `id-indo.webp` and one background per category. `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
+| Pictures | `public/img/`: `ff/` holds the Free Fire art: `logo.webp`, `hero.webp` (computers), `hero-m.webp` (phones), `id-bd.webp`, `id-indo.webp` and one order-page background per category. `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
+| Game store on the home page | `CATEGORIES`, `showStore()` and `itemCard()` in `public/index.html`. Packages and prices come from the admin page. |
 | Diamond slider on the home page | `loadHook()` and `renderHook()` in `public/index.html`. It uses the real UID and Diamond packages named like `115 Diamond`, so change prices in the admin page, not here. |
 | Phone order bar (price and next step) | `missingStep()`, `renderBuyBar()` and `nextStep()` in `public/index.html`. Most customers use phones, so check every change at 360px wide first. |
 | Admin page | `public/dsbd-secret-panel-8492.html` |

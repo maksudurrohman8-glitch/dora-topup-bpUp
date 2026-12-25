@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Diamond Shop BD - Instant Top Up</title>
   <meta name="description" content="Free Fire diamond top-up in Bangladesh. Pay by bKash." />
-  <meta name="theme-color" content="#0b090b" />
+  <meta name="theme-color" content="#0d1220" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/img/icon-192.png" />
   <link rel="apple-touch-icon" href="/img/icon-192.png" />
@@ -14,8 +14,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     // The colours of the shop. Change them here.
-    tailwind.config = { theme: { extend: { fontSize: { xs: ['13px', '18px'] }, colors: {
-      page: '#0b090b', card: '#161214', raise: '#231b1c', line: '#3b2c2a', ink: '#fff4e9', muted: '#bfaca1', brand: '#ffb01f'
+    tailwind.config = { theme: { extend: { borderRadius: { lg: '3px' }, fontSize: { xs: ['13px', '18px'] }, colors: {
+      page: '#141b2b', deep: '#0d1220', card: '#1b2438', raise: '#26314b', line: '#35425f', ink: '#ffffff', muted: '#a9b4cd', brand: '#ffd000'
     } } } };
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -23,9 +23,9 @@
     :root { color-scheme: dark; }
     body { font-family: 'Hind Siliguri', system-ui, sans-serif; }
     h1, h2, .display { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif; font-weight: 800; font-stretch: 82%; }
-    input:not([type=checkbox]) { background: #0b090b; color: #fff4e9; }
-    input::placeholder { color: #9c8a80; }
-    input[type=checkbox] { accent-color: #ff7a00; }
+    input:not([type=checkbox]) { background: #0d1220; color: #ffffff; }
+    input::placeholder { color: #8d99b5; }
+    input[type=checkbox] { accent-color: #ffd000; }
     /* 16px stops iPhones from zooming in when typing */
     input:not([type=checkbox]):not([type=range]) { font-size: 16px; min-height: 48px; }
     button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -39,39 +39,56 @@
       body[data-tab=home] #chatButton, body[data-tab=product] #chatButton { display: none; }
     }
     :focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px; }
-    /* Main buttons: fire colours with cut corners */
-    .brand-gradient { background: linear-gradient(95deg, #ffd21f, #ff7a00 70%, #ff4d00); color: #1c0a00 !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    /* Main buttons: yellow with cut corners */
+    .brand-gradient { background: linear-gradient(#ffe04a, #ffc400); color: #0d1220 !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
     .brand-gradient:hover { filter: brightness(1.12); }
     .step { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
     .bkash-pink { background: #e2136e; }
-    .hero-art { -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-    @media (min-width: 768px) { .hero-art { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); } }
-    .shade { background: linear-gradient(transparent 35%, #0b090be6 88%); }
+    /* Game store */
+    .rail { width: 100%; min-height: 72px; padding: 8px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; line-height: 1.2; font-weight: 600; color: #b9c4dc; }
+    .rail img { width: 38px; }
+    .rail.on { background: #ffd000; color: #0d1220; }
+    .item { display: flex; flex-direction: column; min-width: 0; border: 2px solid transparent; border-bottom: 4px solid var(--tier); text-align: center; background: linear-gradient(#1d2740, var(--glow)); transition: transform .12s, filter .12s; }
+    .item:hover { filter: brightness(1.18); }
+    .item:active { transform: scale(.96); }
+    .item.on { border-color: #ffd000; box-shadow: 0 0 18px -2px #ffd000aa; }
+    .item-top { flex: 1; min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; padding: 8px 4px 7px; }
+    .item-name { font-size: 13px; line-height: 1.2; font-weight: 600; }
+    .item-name b { display: block; font: 800 24px/1 'Anek Bangla', sans-serif; font-stretch: 82%; }
+    .item-price { background: #0d1220; color: #ffd000; font: 800 20px/1 'Anek Bangla', sans-serif; font-stretch: 82%; padding: 9px 4px 7px; }
+    .tier-0 { --tier: #4b8bd8; --glow: #315a90; }
+    .tier-1 { --tier: #a05ce6; --glow: #5b3a8c; }
+    .tier-2 { --tier: #f0a818; --glow: #80602a; }
+    @media (min-width: 768px) {
+      .rail { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 14px; font-size: 15px; text-align: left; }
+      .item-top { min-height: 116px; }
+    }
+    .shade { background: linear-gradient(transparent 35%, #0d1220e6 88%); }
     .float { position: absolute; filter: drop-shadow(0 6px 14px #0009); animation: float 5s ease-in-out infinite alternate; }
     @keyframes float { to { transform: translateY(-14px) rotate(8deg); } }
     .tile { transition: transform .15s, border-color .15s, box-shadow .15s; }
-    .tile:hover { border-color: #ff7a00; box-shadow: 0 0 26px -4px #ff6a0099; transform: translateY(-3px); }
+    .tile:hover { border-color: #ffd000; box-shadow: 0 0 26px -4px #ffd00077; transform: translateY(-3px); }
     .tile:active { transform: scale(.98); }
     .tile img { transition: transform .25s; }
     .tile:hover img { transform: scale(1.06); }
-    .ember { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffb03a; box-shadow: 0 0 8px 2px #ff6a00; animation: ember linear infinite; }
+    .ember { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffe04a; box-shadow: 0 0 8px 2px #ffb300; animation: ember linear infinite; }
     @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-46px, -420px) scale(.3); opacity: 0; } }
     /* Diamond slider on the home page */
     #hookRange { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; touch-action: pan-y; }
-    #hookRange::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffd21f, #ff4d00) 0 / var(--fill, 0%) 100% no-repeat, #3b2c2a; }
-    #hookRange::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffd21f, #ff4d00) 0 / var(--fill, 0%) 100% no-repeat, #3b2c2a; }
-    #hookRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -15px; border: 3px solid #ffd21f; border-radius: 50%; background: #161214 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
-    #hookRange::-moz-range-thumb { width: 36px; height: 36px; border: 3px solid #ffd21f; border-radius: 50%; background: #161214 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookRange::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, #35425f; }
+    #hookRange::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, #35425f; }
+    #hookRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -15px; border: 3px solid #ffe04a; border-radius: 50%; background: #1b2438 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookRange::-moz-range-thumb { width: 36px; height: 36px; border: 3px solid #ffe04a; border-radius: 50%; background: #1b2438 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
     #hookPile img { position: absolute; width: 34px; opacity: 0; transform: translateY(-60px); transition: transform .3s cubic-bezier(.3, 1.5, .6, 1), opacity .15s; }
     #hookPile img.on { opacity: 1; transform: none; }
     .burst { position: fixed; z-index: 60; width: 34px; pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .float { animation: none; } .tile, .tile img { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .float { animation: none; } .item, .tile, .tile img { transition: none; } }
   </style>
 </head>
 <body class="overflow-x-clip bg-page text-ink min-h-screen pb-24 md:pb-10">
 
   <!-- Support and language -->
-  <div class="hidden md:block bg-raise text-xs font-semibold">
+  <div class="hidden md:block bg-deep border-b border-line text-xs font-semibold">
     <div class="max-w-5xl mx-auto px-4 h-9 flex items-center justify-between">
       <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="text-ink"><i class="fa-brands fa-whatsapp text-emerald-400"></i> <span>WhatsApp (+880 1767-952819)</span></a>
       <div class="flex gap-1">
@@ -82,7 +99,7 @@
   </div>
 
   <!-- Top Header -->
-  <header class="bg-page sticky top-0 z-40 border-b border-line">
+  <header class="bg-deep sticky top-0 z-40 border-b border-line">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <button type="button" onclick="switchTab('home')" class="min-h-[44px] flex items-center gap-2 display text-[22px] leading-none whitespace-nowrap">
         <img src="/img/gem.webp" alt="" class="w-10 max-[345px]:hidden" /> <span>DIAMOND SHOP <span class="text-brand">BD</span></span>
@@ -106,48 +123,50 @@
   <main class="max-w-5xl mx-auto px-4 pb-6">
 
     <!-- HOME TAB -->
-    <section id="tab-home" class="space-y-7">
-      <div class="relative overflow-hidden md:flex md:items-center md:min-h-[620px] md:py-8" style="margin-inline: calc(50% - 50vw)">
+    <section id="tab-home" class="space-y-4 md:space-y-6">
+      <div class="relative overflow-hidden h-[186px] md:h-[380px] flex items-center" style="margin-inline: calc(50% - 50vw)">
         <picture>
           <source media="(min-width: 768px)" srcset="/img/ff/hero.webp" />
-          <img src="/img/ff/hero-m.webp" alt="" class="hero-art w-full h-[205px] object-cover object-[50%_20%] md:absolute md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[78%] md:object-[18%_30%]" />
+          <img src="/img/ff/hero-m.webp" alt="" class="absolute inset-0 w-full h-full object-cover" />
         </picture>
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, #0d1220e6, #0d122000 62%)"></div>
         <div id="embers" aria-hidden="true"></div>
-        <img src="/img/ff/gem-1.webp" alt="" class="float w-14 md:w-24 top-5 left-[42%] md:top-12 md:left-[69%]" />
-        <img src="/img/ff/gem-2.webp" alt="" class="float w-16 md:w-32 top-32 right-3 md:top-auto md:bottom-10 md:right-[6%]" style="animation-delay: -2s" />
-        <img src="/img/ff/gem-3.webp" alt="" class="float w-8 md:w-16 top-4 right-3 md:top-5 md:right-auto md:left-[50%]" style="animation-delay: -3.5s" />
-        <div class="relative z-10 w-full max-w-5xl mx-auto px-4 -mt-20 md:mt-0">
-          <span class="step inline-block bg-[#d9230f] text-white text-sm font-bold px-4 py-1">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
-          <h1 class="text-[42px] md:text-[76px] leading-[1.02] mt-2" style="text-shadow: 0 3px 24px #000"><img src="/img/ff/logo.webp" alt="Free Fire" width="760" height="110" class="w-[250px] md:w-[400px] h-auto mb-2 md:mb-4" style="filter: drop-shadow(0 3px 10px #000)" /><span class="block text-brand">ডায়মন্ড টপআপ</span></h1>
-          <button type="button" id="buyAgain" class="hidden mt-2 w-full max-w-[27rem] bg-card border border-brand rounded-lg px-4 py-2 text-left items-center gap-3">
-            <i class="fa-solid fa-rotate-right text-brand text-xl"></i>
-            <span class="flex-1"><span class="block display text-lg leading-tight">আগের মতো আবার কিনুন</span><span id="buyAgainText" class="block text-sm text-muted"></span></span>
-            <i class="fa-solid fa-chevron-right text-muted"></i>
-          </button>
-          <!-- Hook: slide to choose an amount. Filled by loadHook() -->
-          <div id="hook" class="mt-2 w-full max-w-[27rem] bg-card border border-line rounded-lg px-4 py-3">
-            <label for="hookRange" class="block text-sm font-bold">কত ডায়মন্ড চান? স্লাইড করুন</label>
-            <div class="flex items-end justify-between h-[66px] md:h-[84px]">
-              <div class="display leading-none whitespace-nowrap"><span id="hookCount" class="text-6xl text-brand">0</span> <span class="text-xl">Diamond</span></div>
-              <div id="hookPile" aria-hidden="true" class="relative w-[130px] h-[80px] shrink-0 origin-bottom-right max-[345px]:scale-[.65] max-[345px]:-ml-12"></div>
-            </div>
-            <input id="hookRange" type="range" min="0" max="0" value="0" oninput="moveHook()" />
-            <p id="hookSave" class="text-sm font-semibold text-emerald-300 min-h-[20px]"></p>
-            <button type="button" id="hookBuy" onclick="buyFromHook()" class="brand-gradient display text-xl w-full h-14 mt-2"></button>
-            <button type="button" id="hookMore" onclick="stepHook()" class="block w-full text-sm font-semibold text-brand h-10 mt-1"></button>
-          </div>
-          <p class="text-sm mt-2" style="text-shadow: 0 1px 8px #000">bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
+        <img src="/img/ff/gem-1.webp" alt="" class="float w-9 md:w-20 top-4 right-3 md:top-10 md:right-[14%]" />
+        <img src="/img/ff/gem-2.webp" alt="" class="float w-12 md:w-28 bottom-5 right-3 md:bottom-10 md:right-[8%]" style="animation-delay: -2s" />
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-4">
+          <h1 class="text-[36px] md:text-[72px] leading-none" style="text-shadow: 0 2px 14px #0d1220"><img src="/img/ff/logo.webp" alt="Free Fire" width="760" height="110" class="w-[176px] md:w-[360px] h-auto mb-2 md:mb-4" /><span class="block max-w-[4.2em] text-brand">ডায়মন্ড টপআপ</span></h1>
+          <span class="inline-block bg-[#d9230f] text-white text-[13px] md:text-base font-bold px-3 py-0.5 mt-2">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
         </div>
       </div>
 
-      <!-- TOPUP Categories -->
-      <div id="categories" class="scroll-mt-20">
-        <h2 class="text-4xl mb-4">TOPUP</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4" id="categoryGrid"></div>
+      <button type="button" id="buyAgain" class="hidden w-full bg-card border border-brand rounded-lg px-4 py-2 text-left items-center gap-3">
+        <i class="fa-solid fa-rotate-right text-brand text-xl"></i>
+        <span class="flex-1"><span class="block display text-lg leading-tight">আগের মতো আবার কিনুন</span><span id="buyAgainText" class="block text-sm text-muted"></span></span>
+        <i class="fa-solid fa-chevron-right text-muted"></i>
+      </button>
+
+      <!-- Game store: categories on the left, packages on the right. Filled by showStore() -->
+      <div id="categories" class="scroll-mt-20 -mx-4 md:mx-0 grid grid-cols-[88px_1fr] md:grid-cols-[190px_1fr] bg-card">
+        <div class="bg-deep"><div id="categoryGrid" class="sticky top-16"></div></div>
+        <div id="storeGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 p-2.5 md:p-4 content-start"></div>
+      </div>
+      <p class="text-sm text-muted">bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
+
+      <!-- Hook: slide to choose an amount. Filled by loadHook() -->
+      <div id="hook" class="w-full md:p-6 bg-card border border-line rounded-lg px-4 py-3">
+        <label for="hookRange" class="block text-sm font-bold">কত ডায়মন্ড চান? স্লাইড করুন</label>
+        <div class="flex items-end justify-between h-[66px] md:h-[84px]">
+          <div class="display leading-none whitespace-nowrap"><span id="hookCount" class="text-6xl text-brand">0</span> <span class="text-xl">Diamond</span></div>
+          <div id="hookPile" aria-hidden="true" class="relative w-[130px] h-[80px] shrink-0 origin-bottom-right max-[345px]:scale-[.65] max-[345px]:-ml-12"></div>
+        </div>
+        <input id="hookRange" type="range" min="0" max="0" value="0" oninput="moveHook()" />
+        <p id="hookSave" class="text-sm font-semibold text-emerald-300 min-h-[20px]"></p>
+        <button type="button" id="hookBuy" onclick="buyFromHook()" class="brand-gradient display text-xl w-full h-14 mt-2"></button>
+        <button type="button" id="hookMore" onclick="stepHook()" class="block w-full text-sm font-semibold text-brand h-10 mt-1"></button>
       </div>
 
       <!-- Game IDs for sale: each one is different, so customers ask on WhatsApp -->
-      <div id="idSale">
+      <div id="idSale" class="pt-3">
         <h2 class="text-4xl leading-tight">Free Fire ID বিক্রি হচ্ছে</h2>
         <p class="text-base text-muted mt-1">বাংলাদেশ ও ইন্দোনেশিয়া সার্ভারের ID আছে। দাম ও বিস্তারিত জানতে WhatsApp-এ মেসেজ দিন।</p>
         <div class="grid grid-cols-2 gap-3 md:gap-4 mt-4">
@@ -237,7 +256,7 @@
           <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">1</span>
           <h3 class="font-bold text-ink text-sm">Select Recharge</h3>
         </div>
-        <div id="packageGrid" class="grid grid-cols-2 md:grid-cols-2 gap-2.5"></div>
+        <div id="packageGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
       </div>
 
       <div class="space-y-4">
@@ -417,16 +436,16 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-card border-t border-line grid grid-cols-5 text-[12px] leading-tight pt-1.5 pb-[calc(.5rem+env(safe-area-inset-bottom))]">
+  <nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-deep border-t border-line grid grid-cols-5 text-[12px] leading-tight pt-1.5 pb-[calc(.5rem+env(safe-area-inset-bottom))]">
     <button type="button" onclick="switchTab('home')" data-nav="home" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-house text-xl"></i><span>Home</span></button>
     <button type="button" onclick="switchTab('orders')" data-nav="orders" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-bag-shopping text-xl"></i><span>My Orders</span></button>
-    <button type="button" onclick="openCategory('uid')" data-nav="product" class="flex flex-col items-center justify-end gap-1 h-12"><span class="-mt-8 w-14 h-14 rounded-full border-4 border-page flex items-center justify-center" style="background: linear-gradient(135deg, #ffd21f, #ff4d00)"><img src="/img/ff/gem-1.webp" alt="" class="w-9" /></span><span>TOPUP</span></button>
+    <button type="button" onclick="openCategory('uid')" data-nav="product" class="flex flex-col items-center justify-end gap-1 h-12"><span class="-mt-8 w-14 h-14 rounded-full border-4 border-deep flex items-center justify-center" style="background: linear-gradient(135deg, #ffe04a, #ffb300)"><img src="/img/ff/gem-1.webp" alt="" class="w-9" /></span><span>TOPUP</span></button>
     <button type="button" onclick="switchTab('addmoney')" data-nav="addmoney" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-wallet text-xl"></i><span>Add Money</span></button>
     <button type="button" onclick="switchTab('account')" data-nav="account" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-user text-xl"></i><span>Account</span></button>
   </nav>
 
   <!-- Phones: always shows the price and the next step of the order -->
-  <div id="buyBar" class="fixed bottom-0 inset-x-0 z-50 bg-card border-t border-line items-center gap-3 px-4 pt-2.5 pb-[calc(.6rem+env(safe-area-inset-bottom))]">
+  <div id="buyBar" class="fixed bottom-0 inset-x-0 z-50 bg-deep border-t border-line items-center gap-3 px-4 pt-2.5 pb-[calc(.6rem+env(safe-area-inset-bottom))]">
     <div class="flex-1 min-w-0 leading-tight">
       <div id="barName" class="text-sm text-muted truncate"></div>
       <div id="barPrice" class="display text-2xl text-brand"></div>
@@ -456,6 +475,7 @@
       ["২ সেকেন্ডে টপআপ", "Top-up in 2 seconds"],
       ["ডায়মন্ড টপআপ", "Diamond top-up"],
       ["সাহায্য লাগবে? WhatsApp করুন", "Need help? Message us on WhatsApp"],
+      ["প্যাকেজ লোড হয়নি। আবার চাপুন।", "Packages did not load. Tap again."],
       ["পেস্ট", "Paste"],
       ["ঘরটি চেপে ধরে পেস্ট করুন।", "Press and hold the box, then paste."],
       ["প্যাকেজ বাছুন", "Choose a package"],
@@ -847,41 +867,73 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Every package, loaded once for the store and the slider
+    let packagesLoading = null;
+    function allPackages() {
+      packagesLoading ||= apiFetch('/api/packages').catch((err) => { packagesLoading = null; throw err; });
+      return packagesLoading;
+    }
+
     function renderCategories() {
-      // The first category is a wide tile.
-      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat, i) => `
-        <button type="button" onclick="openCategory('${cat.id}')" class="tile relative h-40 md:h-60 border border-line rounded-lg overflow-hidden text-left ${i ? '' : 'col-span-2'}">
-          <img src="/img/ff/${cat.id}.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
-          <span class="shade absolute inset-0"></span>
-          <img src="/img/${cat.id}.webp" alt="" loading="lazy" class="absolute top-2 left-2 w-12 md:w-16" style="filter: drop-shadow(0 3px 8px #000c)" />
-          <span class="absolute inset-x-3 bottom-3">
-            <span class="block display text-2xl leading-tight">${cat.badge}</span>
-            <span class="block text-xs text-ink/80">${cat.title}</span>
-          </span>
+      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat) => `
+        <button type="button" data-cat="${cat.id}" onclick="showStore('${cat.id}')" class="rail">
+          <img src="/img/${cat.id}.webp" alt="" /> <span>${cat.badge}</span>
         </button>
       `).join('');
+      showStore('uid');
+    }
+
+    let storeCategory = '';
+    async function showStore(catId) {
+      storeCategory = catId;
+      document.querySelectorAll('.rail').forEach((b) => {
+        b.classList.toggle('on', b.dataset.cat === catId);
+        b.setAttribute('aria-pressed', String(b.dataset.cat === catId));
+      });
+      const grid = document.getElementById('storeGrid');
+      const note = (text) => `<p class="col-span-full text-center text-sm text-muted py-10">${text}</p>`;
+      let packs;
+      try {
+        packs = (await allPackages()).filter((p) => p.category === catId);
+      } catch {
+        packs = null;
+      }
+      if (storeCategory !== catId) return; // another category was tapped meanwhile
+      if (!packs) grid.innerHTML = note('প্যাকেজ লোড হয়নি। আবার চাপুন।');
+      else if (!packs.length) grid.innerHTML = note('এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।');
+      else grid.innerHTML = packs.map((p, i) => itemCard(p, i, packs.length, `buyPackage('${escapeHtml(p._id)}', '${escapeHtml(catId)}')`)).join('');
+    }
+
+    // Small packages are blue, middle ones purple and big ones gold, like items in a game
+    function itemCard(p, index, count, onclick, className = '') {
+      const tier = Math.min(2, Math.floor((index * 3) / count));
+      return `
+        <button type="button" onclick="${onclick}" class="item tier-${tier} ${className}">
+          <span class="item-top">${packagePicture(p.category, p.name, index, count)}<span class="item-name">${packageName(p.name)}</span></span>
+          <span class="item-price">৳${Number(p.price)}</span>
+        </button>`;
     }
 
     function packageName(name) {
       const gems = /^(\d+) Diamond$/i.exec(name);
-      return gems ? `<span class="display text-2xl leading-none">${gems[1]}</span> <span class="text-[13px] text-muted">Diamond</span>` : escapeHtml(name);
+      return gems ? `<b>${gems[1]}</b> Diamond` : escapeHtml(name);
     }
 
     // A bigger package gets a bigger diamond.
     function packagePicture(catId, name, index, count) {
       const own = /week|month/i.test(name) ? 'weekly' : ['weekly', 'like', 'levelup'].includes(catId) ? catId : null;
-      const width = own ? 62 : 34 + Math.round((30 * index) / Math.max(1, count - 1));
-      return `<span class="order-first md:order-none h-10 flex items-end shrink-0"><img src="/img/${own || 'gem'}.webp" alt="" style="width: ${width}px" /></span>`;
+      const width = own ? 66 : 38 + Math.round((30 * index) / Math.max(1, count - 1));
+      return `<img src="/img/${own || `ff/gem-${index % 3 + 1}`}.webp" alt="" style="width: ${width}px" />`;
     }
 
     async function openCategory(catId, fromBack = false) {
       state.selectedPackage = null;
       const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
       document.getElementById('prodTitle').textContent = cat.title;
-      document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #0b090be6 30%, #0b090b59), url(/img/ff/${cat.id}.webp)`;
+      document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #0d1220e6 30%, #0d122059), url(/img/ff/${cat.id}.webp)`;
       document.getElementById('prodIconBox').innerHTML = `<img src="/img/${cat.id}.webp" alt="" />`;
       document.getElementById('orderNeedAmount').textContent = '৳ 0';
-      document.getElementById('packageGrid').innerHTML = '<div class="col-span-2 text-center text-xs text-muted py-4">লোড হচ্ছে...</div>';
+      document.getElementById('packageGrid').innerHTML = '<div class="col-span-full text-center text-sm text-muted py-4">লোড হচ্ছে...</div>';
       switchTab('product', fromBack, catId);
       if (!state.account) selectPayMethod('bkash');
       renderBuyBar();
@@ -894,7 +946,7 @@
 
       const grid = document.getElementById('packageGrid');
       if (!state.packages.length) {
-        grid.innerHTML = '<div class="col-span-2 text-center text-xs text-muted py-4">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>';
+        grid.innerHTML = '<div class="col-span-full text-center text-sm text-muted py-4">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>';
         return;
       }
 
@@ -902,27 +954,16 @@
       const short = state.packages.every((p) => p.name.length <= 12);
       grid.classList.toggle('grid-cols-3', short);
       grid.classList.toggle('grid-cols-2', !short);
-      grid.innerHTML = state.packages.map((p, i) => `
-        <button type="button" onclick="selectPackage('${escapeHtml(p._id)}', this)" class="pkg-btn border-2 border-line rounded-lg p-2.5 md:p-3 text-left bg-card flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
-          <span>
-            <span class="block text-sm font-semibold leading-tight">${packageName(p.name)}</span>
-            <span class="block display text-2xl leading-tight text-brand">৳${Number(p.price)}</span>
-          </span>
-          ${packagePicture(cat.id, p.name, i, state.packages.length)}
-        </button>
-      `).join('');
+      grid.innerHTML = state.packages.map((p, i) =>
+        itemCard(p, i, state.packages.length, `selectPackage('${escapeHtml(p._id)}', this)`, 'pkg-btn')).join('');
     }
 
     function selectPackage(id, btn) {
       state.selectedPackage = state.packages.find((p) => String(p._id) === String(id)) || null;
       document.querySelectorAll('.pkg-btn').forEach((b) => {
-        b.classList.remove('border-brand', 'bg-raise');
-        b.classList.add('border-line', 'bg-card');
+        b.classList.toggle('on', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
-      if (btn) {
-        btn.classList.remove('border-line', 'bg-card');
-        btn.classList.add('border-brand', 'bg-raise');
-      }
       document.getElementById('orderNeedAmount').textContent = '৳ ' + (state.selectedPackage ? Number(state.selectedPackage.price) : 0);
       renderBuyBar();
       const input = document.getElementById('playerIdInput');
@@ -1147,7 +1188,8 @@
 
     async function loadHook() {
       try {
-        const lists = await Promise.all(['uid', 'diamond'].map((c) => apiFetch(`/api/packages?category=${c}`)));
+        const all = await allPackages();
+        const lists = ['uid', 'diamond'].map((c) => all.filter((p) => p.category === c));
         const seen = new Set();
         hook.packs = lists.flat()
           .map((p) => ({ ...p, price: Number(p.price), gems: Number((/^(\d+) Diamond$/i.exec(p.name) || [])[1]) }))
