@@ -41,7 +41,16 @@
     .tile:hover img { transform: scale(1.06); }
     .ember { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffb03a; box-shadow: 0 0 8px 2px #ff6a00; animation: ember linear infinite; }
     @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-46px, -420px) scale(.3); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .ember { display: none; } .float { animation: none; } .tile, .tile img { transition: none; } }
+    /* Diamond slider on the home page */
+    #hookRange { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; touch-action: pan-y; }
+    #hookRange::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffd21f, #ff4d00) 0 / var(--fill, 0%) 100% no-repeat, #3b2c2a; }
+    #hookRange::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffd21f, #ff4d00) 0 / var(--fill, 0%) 100% no-repeat, #3b2c2a; }
+    #hookRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -15px; border: 3px solid #ffd21f; border-radius: 50%; background: #161214 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookRange::-moz-range-thumb { width: 36px; height: 36px; border: 3px solid #ffd21f; border-radius: 50%; background: #161214 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookPile img { position: absolute; width: 34px; opacity: 0; transform: translateY(-60px); transition: transform .3s cubic-bezier(.3, 1.5, .6, 1), opacity .15s; }
+    #hookPile img.on { opacity: 1; transform: none; }
+    .burst { position: fixed; z-index: 60; width: 34px; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .float { animation: none; } .tile, .tile img { transition: none; } }
   </style>
 </head>
 <body class="overflow-x-clip bg-page text-ink min-h-screen pb-24 md:pb-10">
@@ -82,20 +91,36 @@
 
     <!-- HOME TAB -->
     <section id="tab-home" class="space-y-8">
-      <div class="relative overflow-hidden md:flex md:items-center md:min-h-[540px]" style="margin-inline: calc(50% - 50vw)">
+      <div class="relative overflow-hidden md:flex md:items-center md:min-h-[620px] md:py-8" style="margin-inline: calc(50% - 50vw)">
         <picture>
           <source media="(min-width: 768px)" srcset="/img/ff/hero.webp" />
-          <img src="/img/ff/hero-m.webp" alt="" class="hero-art w-full h-[330px] object-cover md:absolute md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[78%] md:object-[50%_30%]" />
+          <img src="/img/ff/hero-m.webp" alt="" class="hero-art w-full h-[205px] object-cover object-[50%_20%] md:absolute md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[78%] md:object-[18%_30%]" />
         </picture>
         <div id="embers" aria-hidden="true"></div>
-        <img src="/img/ff/gem-1.webp" alt="" class="float w-14 md:w-24 top-8 left-[42%] md:top-10 md:left-[56%]" />
-        <img src="/img/ff/gem-2.webp" alt="" class="float w-16 md:w-32 top-44 right-3 md:top-auto md:bottom-10 md:right-[6%]" style="animation-delay: -2s" />
-        <img src="/img/ff/gem-3.webp" alt="" class="float w-8 md:w-16 top-5 right-3 md:top-12 md:right-[12%]" style="animation-delay: -3.5s" />
+        <img src="/img/ff/gem-1.webp" alt="" class="float w-14 md:w-24 top-5 left-[42%] md:top-12 md:left-[69%]" />
+        <img src="/img/ff/gem-2.webp" alt="" class="float w-16 md:w-32 top-32 right-3 md:top-auto md:bottom-10 md:right-[6%]" style="animation-delay: -2s" />
+        <img src="/img/ff/gem-3.webp" alt="" class="float w-8 md:w-16 top-4 right-3 md:top-5 md:right-auto md:left-[50%]" style="animation-delay: -3.5s" />
         <div class="relative z-10 w-full max-w-5xl mx-auto px-4 -mt-20 md:mt-0">
           <span class="step inline-block bg-[#d9230f] text-white text-sm font-bold px-4 py-1">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
-          <h1 class="text-[48px] md:text-[84px] leading-[1.02] mt-3" style="text-shadow: 0 3px 24px #000">Free Fire <span class="block text-brand">ডায়মন্ড টপআপ</span></h1>
-          <p class="text-base md:text-lg mt-2 max-w-[24rem]" style="text-shadow: 0 1px 8px #000">Player ID দিন, bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
-          <button type="button" onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })" class="brand-gradient display text-xl px-8 h-14 mt-5 w-full sm:w-auto">প্যাকেজ দেখুন</button>
+          <h1 class="text-[42px] md:text-[76px] leading-[1.02] mt-2" style="text-shadow: 0 3px 24px #000">Free Fire <span class="block text-brand">ডায়মন্ড টপআপ</span></h1>
+          <button type="button" id="buyAgain" class="hidden mt-2 w-full max-w-[27rem] bg-card border border-brand rounded-lg px-4 py-2 text-left items-center gap-3">
+            <i class="fa-solid fa-rotate-right text-brand text-xl"></i>
+            <span class="flex-1"><span class="block display text-lg leading-tight">আগের মতো আবার কিনুন</span><span id="buyAgainText" class="block text-sm text-muted"></span></span>
+            <i class="fa-solid fa-chevron-right text-muted"></i>
+          </button>
+          <!-- Hook: slide to choose an amount. Filled by loadHook() -->
+          <div id="hook" class="mt-2 w-full max-w-[27rem] bg-card border border-line rounded-lg px-4 py-3">
+            <label for="hookRange" class="block text-sm font-bold">কত ডায়মন্ড চান? স্লাইড করুন</label>
+            <div class="flex items-end justify-between h-[66px] md:h-[84px]">
+              <div class="display leading-none"><span id="hookCount" class="text-6xl text-brand">0</span> <span class="text-xl">Diamond</span></div>
+              <div id="hookPile" aria-hidden="true" class="relative w-[130px] h-[80px] shrink-0"></div>
+            </div>
+            <input id="hookRange" type="range" min="0" max="0" value="0" oninput="moveHook()" />
+            <p id="hookSave" class="text-sm font-semibold text-emerald-300 min-h-[20px]"></p>
+            <button type="button" id="hookBuy" onclick="buyFromHook()" class="brand-gradient display text-xl w-full h-14 mt-2"></button>
+            <button type="button" id="hookMore" onclick="stepHook()" class="block w-full text-sm font-semibold text-brand h-10 mt-1"></button>
+          </div>
+          <p class="text-sm mt-2" style="text-shadow: 0 1px 8px #000">bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
         </div>
       </div>
 
@@ -367,7 +392,7 @@
 
   </main>
 
-  <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg">
+  <a id="chatButton" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
@@ -400,8 +425,13 @@
       ["⚡ ২ সেকেন্ডে টপআপ সার্ভিস", "⚡ Top-up service in 2 seconds"],
       ["২ সেকেন্ডে টপআপ", "Top-up in 2 seconds"],
       ["ডায়মন্ড টপআপ", "Diamond top-up"],
-      ["Player ID দিন, bKash-এ পেমেন্ট করুন। লগইন লাগবে না।", "Enter your Player ID and pay by bKash. No login needed."],
-      ["প্যাকেজ দেখুন", "See packages"],
+      ["কত ডায়মন্ড চান? স্লাইড করুন", "How many diamonds? Slide to choose"],
+      ["{gems} Diamond প্যাকের চেয়ে প্রতি ডায়মন্ডে {save}% কম দাম", "{save}% cheaper per diamond than the {gems} pack"],
+      ["৳{price} দিয়ে কিনুন", "Buy for ৳{price}"],
+      ["আর ৳{price} দিলে আরও {gems} Diamond", "Add ৳{price} for {gems} more diamonds"],
+      ["আগের মতো আবার কিনুন", "Buy the same again"],
+      ["এই প্যাকেজটি এখন নেই। অন্য একটি বেছে নিন।", "This package is not available now. Please choose another."],
+      ["bKash-এ পেমেন্ট করুন। লগইন লাগবে না।", "Pay by bKash. No login needed."],
       ["Free Fire ID বিক্রি হচ্ছে", "Free Fire IDs for sale"],
       ["বাংলাদেশ ও ইন্দোনেশিয়া সার্ভারের ID আছে। দাম ও বিস্তারিত জানতে WhatsApp-এ মেসেজ দিন।", "We have Bangladesh and Indonesia server IDs. Message us on WhatsApp for prices and details."],
       ["বাংলাদেশ সার্ভারের ID", "Bangladesh server ID"],
@@ -574,6 +604,7 @@
     function setLanguage(code) {
       lang = code;
       localStorage.setItem(LANG_KEY, code);
+      setTimeout(renderHook);
       applyLanguage();
       // These include numbers or names inside the text, so draw them again.
       loadOrdersAndRender();
@@ -726,6 +757,7 @@
         return showToast(err.message);
       }
       setAccount(null);
+      document.getElementById('playerIdInput').value = '';
       loadWallet();
       loadOrdersAndRender();
     }
@@ -884,6 +916,7 @@
         await Promise.all([loadWallet(), loadOrdersAndRender()]);
         showToast('অর্ডার সফলভাবে জমা হয়েছে!');
         switchTab('orders');
+        burst(document.getElementById('toast') || document.body, 24);
       } catch (err) {
         showToast(err.message);
       } finally {
@@ -991,10 +1024,128 @@
       `).join('');
     }
 
-    async function buyPackage(id) {
-      await openCategory('diamond');
+    async function buyPackage(id, category = 'diamond') {
+      await openCategory(category);
       const index = state.packages.findIndex((p) => String(p._id) === String(id));
-      if (index >= 0) selectPackage(id, document.querySelectorAll('.pkg-btn')[index]);
+      if (index < 0) return showToast('এই প্যাকেজটি এখন নেই। অন্য একটি বেছে নিন।');
+      selectPackage(id, document.querySelectorAll('.pkg-btn')[index]);
+      const input = document.getElementById('playerIdInput');
+      input.scrollIntoView({ block: 'center' });
+      if (!input.value) input.focus({ preventScroll: true });
+    }
+
+    // ---- Diamond slider. Every number comes from the real packages and prices. ----
+    let hook = { packs: [], index: 0, touched: false };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    async function loadHook() {
+      try {
+        const lists = await Promise.all(['uid', 'diamond'].map((c) => apiFetch(`/api/packages?category=${c}`)));
+        const seen = new Set();
+        hook.packs = lists.flat()
+          .map((p) => ({ ...p, price: Number(p.price), gems: Number((/^(\d+) Diamond$/i.exec(p.name) || [])[1]) }))
+          .filter((p) => p.gems && !seen.has(p.gems) && seen.add(p.gems))
+          .sort((a, b) => a.gems - b.gems);
+      } catch {
+        hook.packs = [];
+      }
+      document.getElementById('hook').classList.toggle('hidden', hook.packs.length < 2);
+      if (hook.packs.length < 2) return;
+      document.getElementById('hookPile').innerHTML = [6, 5, 3, 2].flatMap((n, row) => Array.from({ length: n }, (_, i) =>
+        `<img src="/img/ff/gem-${(i + row) % 3 + 1}.webp" alt="" style="left:${48 + (i - (n - 1) / 2) * 20}px;bottom:${row * 16}px" />`)).join('');
+      const range = document.getElementById('hookRange');
+      range.max = hook.packs.length - 1;
+      const start = Math.min(4, hook.packs.length - 1);
+      range.value = calm ? start : 0;
+      renderHook();
+      // Slide by itself once, so visitors see that it moves
+      for (let i = 1; !calm && i <= start; i++) {
+        await new Promise((r) => setTimeout(r, 420));
+        if (hook.touched) return;
+        range.value = i;
+        renderHook();
+      }
+    }
+
+    function renderHook() {
+      if (hook.packs.length < 2) return;
+      const range = document.getElementById('hookRange');
+      hook.index = Number(range.value);
+      const pack = hook.packs[hook.index], next = hook.packs[hook.index + 1], first = hook.packs[0];
+      range.style.setProperty('--fill', (hook.index / (hook.packs.length - 1)) * 100 + '%');
+      range.setAttribute('aria-valuetext', `${pack.gems} Diamond, ৳${pack.price}`);
+      document.getElementById('hookCount').textContent = pack.gems;
+      const show = Math.round(2 + 14 * Math.sqrt(pack.gems / hook.packs[hook.packs.length - 1].gems));
+      document.querySelectorAll('#hookPile img').forEach((img, i) => img.classList.toggle('on', i < show));
+      const save = Math.floor((1 - pack.price / pack.gems / (first.price / first.gems)) * 100);
+      document.getElementById('hookSave').textContent = save > 0
+        ? t('{gems} Diamond প্যাকের চেয়ে প্রতি ডায়মন্ডে {save}% কম দাম', { gems: first.gems, save })
+        : '';
+      document.getElementById('hookBuy').textContent = t('৳{price} দিয়ে কিনুন', { price: pack.price });
+      const more = document.getElementById('hookMore');
+      more.style.visibility = next ? 'visible' : 'hidden';
+      more.textContent = next ? t('আর ৳{price} দিলে আরও {gems} Diamond', { price: next.price - pack.price, gems: next.gems - pack.gems }) : '';
+    }
+
+    function moveHook() {
+      hook.touched = true;
+      if (Number(document.getElementById('hookRange').value) === hook.index) return;
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);
+      renderHook();
+    }
+
+    function stepHook() {
+      const range = document.getElementById('hookRange');
+      range.value = hook.index + 1;
+      moveHook();
+      burst(document.getElementById('hookCount'), 8);
+    }
+
+    function buyFromHook() {
+      hook.touched = true;
+      const pack = hook.packs[hook.index];
+      buyPackage(pack._id, pack.category);
+    }
+
+    // Diamonds fly out of an element
+    function burst(el, count) {
+      if (calm) return;
+      const box = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const gem = document.createElement('img');
+        gem.src = `/img/ff/gem-${i % 3 + 1}.webp`;
+        gem.alt = '';
+        gem.className = 'burst';
+        gem.style.left = box.left + box.width / 2 - 17 + 'px';
+        gem.style.top = box.top + box.height / 2 - 17 + 'px';
+        document.body.append(gem);
+        const x = (Math.random() - .5) * 340, y = -80 - Math.random() * 200;
+        gem.animate([
+          { transform: 'none', opacity: 1 },
+          { transform: `translate(${x * .7}px, ${y}px) rotate(160deg)`, opacity: 1, offset: .45 },
+          { transform: `translate(${x}px, 260px) rotate(420deg)`, opacity: 0 }
+        ], { duration: 1100 + Math.random() * 500, easing: 'ease-out' }).onfinish = () => gem.remove();
+      }
+    }
+
+    // One tap to repeat the last order
+    function renderBuyAgain() {
+      const last = state.orders.find((o) => o.packageId && o.status !== 'Rejected');
+      const btn = document.getElementById('buyAgain');
+      btn.classList.toggle('hidden', !last);
+      btn.classList.toggle('flex', !!last);
+      if (!last) return;
+      document.getElementById('buyAgainText').textContent = `${last.packageName} • ID ${last.playerId}`;
+      btn.onclick = async () => {
+        try {
+          const pack = (await apiFetch('/api/packages')).find((p) => p._id === last.packageId);
+          if (!pack) return showToast('এই প্যাকেজটি এখন নেই। অন্য একটি বেছে নিন।');
+          document.getElementById('playerIdInput').value = last.playerId;
+          await buyPackage(pack._id, pack.category);
+        } catch (err) {
+          showToast(err.message);
+        }
+      };
     }
 
     async function loadOrdersAndRender() {
@@ -1004,6 +1155,7 @@
         state.orders = [];
       }
 
+      renderBuyAgain();
       document.getElementById('myOrdersList').innerHTML = state.orders.length
         ? state.orders.map((o) => `
             <div class="bg-card rounded-lg p-4 border border-line space-y-2 text-xs">
@@ -1052,6 +1204,9 @@
     document.getElementById('embers').innerHTML = Array.from({ length: 14 }, (_, i) =>
       `<i class="ember" style="left: ${20 + (i * 37) % 78}%; animation-duration: ${4 + (i * 7) % 5}s; animation-delay: -${(i * 13) % 9}s"></i>`).join('');
     renderCategories();
+    loadHook();
+    // On phones the chat button would cover the slider, so hide it while the slider is on screen.
+    new IntersectionObserver(([e]) => document.getElementById('chatButton').classList.toggle('max-md:hidden', e.isIntersecting), { rootMargin: '0px 0px -120px' }).observe(document.getElementById('hook'));
     setAuthMode('login');
     setAccount(null);
     switchTab('home');
