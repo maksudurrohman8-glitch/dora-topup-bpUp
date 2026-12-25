@@ -81,7 +81,7 @@ this `public/index.html` on it: its customers could no longer use their wallets.
 **Honesty**
 
 12. Recent Orders shows real orders only. Never add made-up orders, reviews or customer numbers.
-13. The pictures in `public/img/ff/` belong to Garena. Do not deploy them until the owner confirms that Garena has given written permission. The `cloudflare-hosting` branch has the same shop with original art. Do not write "official" or "authorised" anywhere before the dealership is signed.
+13. The pictures in `public/img/ff/` belong to Garena. The owner said on 25 December 2026 that Garena has given written permission, so they are live. If that permission ends, take them down. The `cloudflare-hosting` branch has the same shop with original art. Do not write "official" or "authorised" anywhere before the dealership is signed.
 
 **Tests**
 
