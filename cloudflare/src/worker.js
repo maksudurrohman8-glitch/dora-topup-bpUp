@@ -9,7 +9,7 @@ const ORDER_STATUSES = ['Pending', 'Processing', 'Completed', 'Rejected'];
 const PACKAGE_COLS = 'id AS _id, category, name, price, created_at AS createdAt';
 const ORDER_COLS = `id AS _id, order_code AS orderCode, client_id AS clientId, package_id AS packageId,
   package_name AS packageName, price, player_id AS playerId, payment_method AS paymentMethod,
-  sender_number AS senderNumber, trx_id AS trxId, status, created_at AS createdAt`;
+  sender_number AS senderNumber, trx_id AS trxId, status, reward_paisa AS rewardPaisa, created_at AS createdAt`;
 const REQUEST_COLS = `id AS _id, client_id AS clientId, amount, sender_number AS senderNumber,
   trx_id AS trxId, status, created_at AS createdAt`;
 // Phone number of the customer, or null for a guest.
@@ -21,6 +21,17 @@ class HttpError extends Error {
     this.status = status;
   }
 }
+
+// Money back on completed orders, from REWARD_PERCENT in wrangler.jsonc. 0 turns it off.
+function rewardPercent(env) {
+  const percent = Number(env.REWARD_PERCENT ?? 0);
+  return Number.isInteger(percent) && percent >= 0 && percent <= 10 ? percent : 0;
+}
+
+// Adds taka and leftover paisa to a wallet. Every 100 paisa becomes 1 taka.
+const ADD_TO_WALLET = `ON CONFLICT (client_id) DO UPDATE SET
+  balance = balance + excluded.balance + (reward_paisa + excluded.reward_paisa) / 100,
+  reward_paisa = (reward_paisa + excluded.reward_paisa) % 100`;
 
 const json = (data, status = 200, headers = {}) =>
   Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -214,8 +225,8 @@ async function startSession(request, env, account) {
       env.DB.prepare('UPDATE orders SET client_id = ? WHERE client_id = ?').bind(account.id, guestId),
       env.DB.prepare('UPDATE wallet_requests SET client_id = ? WHERE client_id = ?').bind(account.id, guestId),
       env.DB.prepare(
-        `INSERT INTO wallets (client_id, balance) SELECT ?1, balance FROM wallets WHERE client_id = ?2
-         ON CONFLICT (client_id) DO UPDATE SET balance = balance + excluded.balance`
+        `INSERT INTO wallets (client_id, balance, reward_paisa)
+         SELECT ?1, balance, reward_paisa FROM wallets WHERE client_id = ?2 ${ADD_TO_WALLET}`
       ).bind(account.id, guestId),
       env.DB.prepare('DELETE FROM wallets WHERE client_id = ?').bind(guestId)
     );
@@ -385,13 +396,21 @@ async function createOrder({ request, env }) {
 
 async function getWallet({ request, env }) {
   const clientId = await getOwnerId(request, env);
-  const [wallet, requests] = await env.DB.batch([
+  const [wallet, requests, rewards] = await env.DB.batch([
     env.DB.prepare('SELECT balance FROM wallets WHERE client_id = ?').bind(clientId),
     env.DB.prepare(
       `SELECT ${REQUEST_COLS} FROM wallet_requests WHERE client_id = ? ORDER BY created_at DESC LIMIT 30`
+    ).bind(clientId),
+    env.DB.prepare(
+      "SELECT COALESCE(SUM(reward_paisa), 0) AS total FROM orders WHERE client_id = ? AND status <> 'Rejected'"
     ).bind(clientId)
   ]);
-  return json({ balance: wallet.results[0]?.balance ?? 0, requests: requests.results });
+  return json({
+    balance: wallet.results[0]?.balance ?? 0,
+    requests: requests.results,
+    rewardPercent: rewardPercent(env),
+    rewardTotalPaisa: rewards.results[0].total
+  });
 }
 
 async function requestMoney({ request, env }) {
@@ -422,6 +441,7 @@ async function overview({ env }) {
       `SELECT COUNT(*) AS totalOrders,
          COALESCE(SUM(CASE WHEN status = 'Completed' THEN price END), 0) AS completedSales,
          COUNT(CASE WHEN status = 'Pending' THEN 1 END) AS pendingOrders,
+         COALESCE(SUM(CASE WHEN status <> 'Rejected' THEN reward_paisa END), 0) AS rewardsPaisa,
          (SELECT COUNT(*) FROM packages) AS totalPackages
        FROM orders`
     ),
@@ -441,18 +461,35 @@ async function setOrderStatus({ request, env, id }) {
   const { status } = await readBody(request);
   if (!ORDER_STATUSES.includes(status)) throw new HttpError(400, 'অবৈধ স্ট্যাটাস।');
 
-  // Rejected is final. refundRef proves that this call did the rejecting, so a refund happens once.
-  const refundRef = crypto.randomUUID();
-  const [updated, , saved] = await env.DB.batch([
+  // Rejected is final. The new ref proves that this call did the rejecting, so a refund happens once.
+  // The reward works the same way: paid the first time an order is completed, and taken back if that
+  // order is rejected later (never below zero, when the customer has already spent it).
+  const ref = crypto.randomUUID();
+  const [updated, , , , saved] = await env.DB.batch([
     env.DB.prepare(
       `UPDATE orders SET status = ?1,
-         refund_ref = CASE WHEN ?1 = 'Rejected' AND payment_method = 'Wallet' THEN ?2 END
+         refund_ref = CASE WHEN ?1 = 'Rejected' AND payment_method = 'Wallet' THEN ?2 END,
+         reward_paisa = CASE WHEN ?1 = 'Completed' AND reward_ref IS NULL THEN price * ?4 ELSE reward_paisa END,
+         reward_ref = CASE WHEN ?1 = 'Rejected' OR (?1 = 'Completed' AND reward_ref IS NULL) THEN ?2 ELSE reward_ref END
        WHERE id = ?3 AND status <> 'Rejected'`
-    ).bind(status, refundRef, id),
+    ).bind(status, ref, id, rewardPercent(env)),
     env.DB.prepare(
       `UPDATE wallets SET balance = balance + (SELECT price FROM orders WHERE id = ?1)
        WHERE client_id = (SELECT client_id FROM orders WHERE id = ?1 AND refund_ref = ?2)`
-    ).bind(id, refundRef),
+    ).bind(id, ref),
+    env.DB.prepare(
+      `INSERT INTO wallets (client_id, balance, reward_paisa)
+       SELECT client_id, reward_paisa / 100, reward_paisa % 100 FROM orders
+       WHERE id = ? AND reward_ref = ? AND status = 'Completed' AND reward_paisa > 0 ${ADD_TO_WALLET}`
+    ).bind(id, ref),
+    env.DB.prepare(
+      `UPDATE wallets SET
+         balance = MAX(0, balance * 100 + wallets.reward_paisa - o.reward_paisa) / 100,
+         reward_paisa = MAX(0, balance * 100 + wallets.reward_paisa - o.reward_paisa) % 100
+       FROM (SELECT client_id, reward_paisa FROM orders
+             WHERE id = ? AND reward_ref = ? AND status = 'Rejected' AND reward_paisa > 0) AS o
+       WHERE wallets.client_id = o.client_id`
+    ).bind(id, ref),
     env.DB.prepare(`SELECT ${ORDER_COLS} FROM orders WHERE id = ?`).bind(id)
   ]);
   if (!saved.results.length) throw new HttpError(404, 'অর্ডার পাওয়া যায়নি।');

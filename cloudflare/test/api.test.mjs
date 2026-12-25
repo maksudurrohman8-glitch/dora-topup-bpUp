@@ -169,6 +169,69 @@ test('admin routes need a valid token', async () => {
   assert.equal((await admin('GET', '/overview')).status, 200);
 });
 
+// Rewards need REWARD_PERCENT = 1 in wrangler.jsonc.
+const setStatus = (o, status) => admin('PATCH', `/orders/${o._id}/status`, { status });
+const wallet = async (client) => (await call('GET', '/api/wallet', null, client)).data;
+
+test('a completed order pays its reward once, and paisa add up to whole taka', async () => {
+  const c = await newClient();
+  await fund(c, pkg.price * 5);
+  const orders = [];
+  for (let i = 0; i < 5; i++) orders.push((await order(c)).data); // 5 x 22 taka = 110 paisa
+  assert.equal(await balance(c), 0);
+  for (const o of orders) await Promise.all([setStatus(o, 'Completed'), setStatus(o, 'Completed')]);
+  await setStatus(orders[0], 'Pending');
+  await setStatus(orders[0], 'Completed');
+  const w = await wallet(c);
+  assert.equal(w.rewardPercent, 1);
+  assert.equal(w.rewardTotalPaisa, pkg.price * 5);
+  assert.equal(w.balance, 1);
+});
+
+test('only completed orders earn, and rejecting takes the reward back once', async () => {
+  const c = await newClient();
+  const big = (await call('GET', '/api/packages')).data.find((p) => p.price >= 300);
+  await fund(c, big.price);
+  const o = (await order(c, { packageId: big._id })).data;
+  await setStatus(o, 'Processing');
+  assert.equal(await balance(c), 0);
+  await setStatus(o, 'Completed');
+  assert.equal(await balance(c), Math.floor(big.price / 100));
+  const codes = (await Promise.all([setStatus(o, 'Rejected'), setStatus(o, 'Rejected')])).map((r) => r.status).sort();
+  assert.deepEqual(codes, [200, 409]);
+  const w = await wallet(c);
+  assert.equal(w.balance, big.price); // the full refund, and no reward
+  assert.equal(w.rewardTotalPaisa, 0);
+});
+
+test('taking back a spent reward stops at zero', async () => {
+  const c = await newClient();
+  const big = (await call('GET', '/api/packages')).data.find((p) => p.price >= 700);
+  const paid = (await order(c, { packageId: big._id, ...bkash(newTrx()) })).data;
+  await setStatus(paid, 'Completed');
+  await fund(c, pkg.price - Math.floor(big.price / 100));
+  assert.equal((await order(c)).status, 201);
+  assert.equal(await balance(c), 0);
+  assert.equal((await setStatus(paid, 'Rejected')).status, 200);
+  assert.equal(await balance(c), 0);
+});
+
+test('a guest keeps rewards, with their paisa, after signing up', async () => {
+  const guest = newGuest();
+  const packs = (await call('GET', '/api/packages')).data;
+  const p = packs.find((x) => x.price % 100 >= 50);
+  for (let i = 0; i < 2; i++) {
+    const o = (await order(guest, { packageId: p._id, ...bkash(newTrx()) })).data;
+    await setStatus(o, 'Completed');
+    if (i === 0) {
+      const me = await auth('signup', { phone: newPhone(), passkey: newKey() }, guest);
+      assert.equal(await balance(me.as), Math.floor(p.price / 100));
+      Object.assign(guest, me.as);
+    }
+  }
+  assert.equal(await balance(guest), Math.floor((p.price * 2) / 100));
+});
+
 test('login locks after five wrong passwords', async () => {
   const ip = `test-${crypto.randomUUID()}`;
   for (let i = 0; i < 5; i++) assert.equal((await login('wrong', ip)).status, 401);

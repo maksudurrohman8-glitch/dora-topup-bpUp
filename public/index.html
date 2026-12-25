@@ -247,6 +247,17 @@
         <button type="button" id="hookMore" onclick="stepHook()" class="block w-full text-sm font-semibold text-brand h-10 mt-1"></button>
       </div>
 
+      <!-- Money back on every order. Filled by renderRewards() -->
+      <div id="rewardCard" class="hidden items-center gap-4 border-2 border-emerald-500 p-4 md:p-6" style="background: linear-gradient(100deg, #064e3b, #18131f 75%)">
+        <div id="rewardPercent" class="display text-6xl md:text-7xl leading-none text-brand shrink-0"></div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-2xl md:text-3xl leading-tight">প্রতি অর্ডারে টাকা ফেরত!</h2>
+          <p id="rewardText" class="text-sm md:text-base text-ink/80"></p>
+          <p id="rewardTotal" class="font-bold text-emerald-300 mt-1"></p>
+          <button type="button" id="rewardLogin" onclick="switchTab('account')" class="tap font-bold text-brand underline">লগইন করে রিওয়ার্ড ব্যবহার করুন</button>
+        </div>
+      </div>
+
       <!-- Game IDs for sale: each one is different, so customers ask on WhatsApp -->
       <div id="idSale" class="pt-3">
         <h2 class="text-4xl leading-tight">Free Fire ID বিক্রি হচ্ছে</h2>
@@ -402,6 +413,7 @@
         <div class="text-xs text-ink/80 space-y-1 mb-3 bg-raise p-2.5 rounded-lg">
           <div id="orderBalanceRow" class="flex justify-between"><span>আপনার অ্যাকাউন্ট ব্যালেন্স:</span><span class="font-bold text-ink" id="orderWalletBal">৳ 0.00</span></div>
           <div class="flex justify-between"><span>প্রোডাক্ট কিনতে প্রয়োজন:</span><span class="font-bold text-brand" id="orderNeedAmount">৳ 0</span></div>
+          <div id="orderRewardRow" class="hidden justify-between text-emerald-300 font-bold"><span>অর্ডার সম্পন্ন হলে ফেরত পাবেন:</span><span id="orderReward"></span></div>
         </div>
 
         <p id="walletLoginNote" class="hidden text-xs font-bold text-brand mb-3">ওয়ালেট দিয়ে কিনতে লগইন লাগবে। bKash দিয়ে লগইন ছাড়াই কিনতে পারবেন।</p>
@@ -496,6 +508,7 @@
         <div class="mt-4 bg-raise rounded-lg p-3.5 text-left border border-line">
           <div class="text-xs text-muted">Wallet Balance</div>
           <div class="text-2xl font-bold text-ink" id="accountWalletBalance">Tk 0</div>
+          <div id="accountReward" class="text-sm font-bold text-emerald-300 mt-1"></div>
           <button type="button" onclick="switchTab('addmoney')" class="mt-2.5 w-full brand-gradient text-white py-2.5 rounded-lg text-xs font-bold">Add Money</button>
         </div>
         <button type="button" onclick="logout()" class="tap mt-2 text-sm font-bold text-red-400">লগআউট</button>
@@ -558,6 +571,7 @@
       <div id="donePicture" class="h-24 flex justify-center"></div>
       <h2 class="text-4xl text-brand leading-tight mt-1">অর্ডার হয়ে গেছে!</h2>
       <p id="doneText" class="font-bold mt-1"></p>
+      <p id="doneReward" class="font-bold text-emerald-300 mt-1"></p>
       <p class="text-sm text-muted mt-2">আমরা পেমেন্ট চেক করছি। অর্ডারের অবস্থা লাইভ দেখতে পারবেন।</p>
       <button type="button" onclick="document.getElementById('orderDone').close()" class="brand-gradient display text-xl w-full h-14 mt-4">অর্ডার লাইভ দেখুন</button>
     </div>
@@ -595,6 +609,13 @@
       ["ID দেখুন", "See IDs"],
       ["{save}% সাশ্রয়", "Save {save}%"],
       ["সাশ্রয় হিসাব করা হয়েছে {gems} Diamond প্যাকের প্রতি ডায়মন্ডের দামের সাথে তুলনা করে।", "Savings are per diamond, compared with the {gems} Diamond pack."],
+      ["প্রতি অর্ডারে টাকা ফেরত!", "Money back on every order!"],
+      ["অর্ডার সম্পন্ন হলে দামের {percent}% আপনার ওয়ালেটে জমা হয়। ৳1 পূর্ণ হলেই খরচ করা যায়।", "When an order is delivered, {percent}% of its price goes to your wallet. Each full ৳1 is ready to spend."],
+      ["এ পর্যন্ত রিওয়ার্ড: {amount}", "Rewards so far: {amount}"],
+      ["লগইন করে রিওয়ার্ড ব্যবহার করুন", "Log in to use your rewards"],
+      ["অর্ডার সম্পন্ন হলে ফেরত পাবেন:", "You get back after delivery:"],
+      ["✓ {amount} রিওয়ার্ড পেয়েছেন", "✓ You got a {amount} reward"],
+      ["সম্পন্ন হলে {amount} রিওয়ার্ড পাবেন", "You get a {amount} reward when delivered"],
       ["কীভাবে কিনবেন", "How to buy"],
       ["যত বড় প্যাকেজ, তত বেশি ডায়মন্ড", "Bigger packages give more diamonds"],
       ["গেমের প্রোফাইল থেকে কপি করুন", "Copy it from your game profile"],
@@ -799,7 +820,7 @@
     function setLanguage(code) {
       lang = code;
       localStorage.setItem(LANG_KEY, code);
-      setTimeout(() => { renderHook(); showStore(storeCategory); allPackages().then(renderWeeklyPrice, () => {}); renderBuyBar(); checkPlayerId(); });
+      setTimeout(() => { renderRewards(); renderHook(); showStore(storeCategory); allPackages().then(renderWeeklyPrice, () => {}); renderBuyBar(); checkPlayerId(); });
       applyLanguage();
       // These include numbers or names inside the text, so draw them again.
       loadOrdersAndRender();
@@ -823,7 +844,7 @@
       { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস' }
     ];
 
-    let state = { packages: [], selectedPackage: null, payMethod: 'wallet', account: null, walletBalance: 0, walletRequests: [], orders: [] };
+    let state = { packages: [], selectedPackage: null, payMethod: 'wallet', account: null, walletBalance: 0, walletRequests: [], rewardPercent: 0, rewardTotal: 0, orders: [] };
 
     function escapeHtml(v) {
       return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -965,7 +986,26 @@
       }
     }
 
+    // Rewards are counted in paisa: 158 is shown as ৳1.58
+    const taka = (paisa) => '৳' + (paisa % 100 ? (paisa / 100).toFixed(2) : paisa / 100);
+    const rewardFor = (price) => Number(price) * state.rewardPercent; // in paisa
+
+    function renderRewards() {
+      const on = state.rewardPercent > 0;
+      const card = document.getElementById('rewardCard');
+      card.classList.toggle('hidden', !on);
+      card.classList.toggle('flex', on);
+      document.getElementById('rewardPercent').textContent = state.rewardPercent + '%';
+      document.getElementById('rewardText').textContent = t('অর্ডার সম্পন্ন হলে দামের {percent}% আপনার ওয়ালেটে জমা হয়। ৳1 পূর্ণ হলেই খরচ করা যায়।', { percent: state.rewardPercent });
+      const earned = state.rewardTotal ? t('এ পর্যন্ত রিওয়ার্ড: {amount}', { amount: taka(state.rewardTotal) }) : '';
+      document.getElementById('rewardTotal').textContent = earned;
+      document.getElementById('accountReward').textContent = earned;
+      document.getElementById('rewardLogin').classList.toggle('hidden', !!state.account);
+    }
+
     function updateBalanceUI() {
+      renderRewards();
+      renderBuyBar(); // shows the reward of the chosen package
       const bal = Number(state.walletBalance || 0);
       document.getElementById('headerWalletBalance').textContent = bal + '৳';
       document.getElementById('orderWalletBal').textContent = '৳ ' + bal.toFixed(2);
@@ -1168,6 +1208,11 @@
         ? t('১. এই নম্বরে ৳{price} Send Money করুন।\n২. নিচে TrxID দিন।', { price: Number(pack.price) })
         : t('আগে একটি প্যাকেজ সিলেক্ট করুন!');
       document.getElementById('orderBalanceRow').classList.toggle('hidden', state.payMethod !== 'wallet');
+      const reward = pack ? rewardFor(pack.price) : 0;
+      const row = document.getElementById('orderRewardRow');
+      row.classList.toggle('hidden', !reward);
+      row.classList.toggle('flex', reward > 0);
+      document.getElementById('orderReward').textContent = taka(reward);
     }
 
     function nextStep() {
@@ -1245,6 +1290,7 @@
         switchTab('orders');
         document.getElementById('donePicture').innerHTML = orderPicture(done);
         document.getElementById('doneText').textContent = `${done.packageName} • ID ${done.playerId}`;
+        document.getElementById('doneReward').textContent = rewardLine(done);
         document.getElementById('orderDone').showModal();
         burst(document.getElementById('donePicture'), 24);
       } catch (err) {
@@ -1282,9 +1328,12 @@
         const data = await apiFetch('/api/wallet');
         state.walletBalance = Number(data.balance || 0);
         state.walletRequests = Array.isArray(data.requests) ? data.requests : [];
+        state.rewardPercent = Number(data.rewardPercent || 0);
+        state.rewardTotal = Number(data.rewardTotalPaisa || 0);
       } catch {
         state.walletBalance = 0;
         state.walletRequests = [];
+        state.rewardTotal = 0;
       }
       updateBalanceUI();
       document.getElementById('walletHistoryList').innerHTML = state.walletRequests.length
@@ -1465,6 +1514,13 @@
       return packagePicture({ name: o.packageName, category: pack ? pack.category : 'gem' });
     }
 
+    function rewardLine(o) {
+      if (o.status === 'Rejected') return '';
+      if (o.rewardPaisa) return t('✓ {amount} রিওয়ার্ড পেয়েছেন', { amount: taka(o.rewardPaisa) });
+      const amount = o.status === 'Completed' ? 0 : rewardFor(o.price);
+      return amount ? t('সম্পন্ন হলে {amount} রিওয়ার্ড পাবেন', { amount: taka(amount) }) : '';
+    }
+
     // One order with its three steps: payment check, sending, delivered
     function orderCard(o) {
       const at = { Pending: 0, Processing: 1, Completed: 3 }[o.status] ?? 0;
@@ -1484,6 +1540,7 @@
             <p class="text-sm font-bold text-red-300 mt-3">${t('অর্ডারটি বাতিল হয়েছে। টাকা পাঠিয়ে থাকলে WhatsApp-এ জানান।')}</p>
             <a href="https://wa.me/8801767952819?text=${encodeURIComponent('Order #' + o.orderCode)}" target="_blank" rel="noopener noreferrer" class="tap font-bold text-emerald-300"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>` : `
             <ol class="track">${steps.map((label, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><i>${i < at ? '✓' : i + 1}</i>${t(label)}</li>`).join('')}</ol>`}
+          ${rewardLine(o) ? `<p class="text-sm font-bold text-emerald-300 text-center mt-3">${rewardLine(o)}</p>` : ''}
           <div class="text-[13px] text-muted mt-3 pt-2 border-t border-line flex flex-wrap justify-between gap-x-3">
             <span>#${escapeHtml(o.orderCode)} • ${timeAgo(o.createdAt)}</span>
             <span>${escapeHtml(o.paymentMethod)}${o.trxId ? ' • ' + escapeHtml(o.trxId) : ''}</span>
@@ -1495,7 +1552,7 @@
     setInterval(async () => {
       const open = state.orders.filter((o) => o.status === 'Pending' || o.status === 'Processing');
       if (currentTab !== 'orders' || document.hidden || !open.length) return;
-      await loadOrdersAndRender();
+      await Promise.all([loadWallet(), loadOrdersAndRender()]);
       const finished = state.orders.find((o) => o.status === 'Completed' && open.some((x) => x._id === o._id));
       if (!finished) return;
       showToast('আপনার ডায়মন্ড পাঠানো হয়েছে!');
