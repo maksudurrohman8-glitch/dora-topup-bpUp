@@ -5,39 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diamond Shop BD - Instant Top Up</title>
   <meta name="description" content="Free Fire diamond top-up in Bangladesh. Pay by bKash." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0b090b" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,700..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     // The colours of the shop. Change them here.
     tailwind.config = { theme: { extend: { colors: {
-      card: '#ffffff', raise: '#f0f5fb', line: '#d9e3ee', ink: '#0b1b2e', muted: '#566779', brand: '#0b57d0'
+      page: '#0b090b', card: '#161214', raise: '#231b1c', line: '#3b2c2a', ink: '#fff4e9', muted: '#bfaca1', brand: '#ffb01f'
     } } } };
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    :root { color-scheme: dark; }
     body { font-family: 'Hind Siliguri', system-ui, sans-serif; }
-    input:not([type=checkbox]) { background: #fff; color: #0b1b2e; }
-    input::placeholder { color: #66778a; }
-    :focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
-    .brand-gradient { background: #0b57d0; }
-    .brand-gradient:hover { background: #0846ab; }
+    h1, h2, .display { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif; font-weight: 800; font-stretch: 82%; }
+    input:not([type=checkbox]) { background: #0b090b; color: #fff4e9; }
+    input::placeholder { color: #9c8a80; }
+    input[type=checkbox] { accent-color: #ff7a00; }
+    :focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px; }
+    /* Main buttons: fire colours with cut corners */
+    .brand-gradient { background: linear-gradient(95deg, #ffd21f, #ff7a00 70%, #ff4d00); color: #1c0a00 !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    .brand-gradient:hover { filter: brightness(1.12); }
+    .step { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
     .bkash-pink { background: #e2136e; }
-    .hero { background: linear-gradient(180deg, #f7fbff, #d5e7fa); }
-    .tile { transition: box-shadow .2s, border-color .2s; }
-    .tile:hover { border-color: #0b57d0; box-shadow: 0 10px 28px -14px #0b57d080; }
-    .tile img { transition: transform .3s; }
-    .tile:hover img { transform: scale(1.04); }
-    @media (prefers-reduced-motion: reduce) { .tile, .tile img { transition: none; } }
+    .hero { background: linear-gradient(90deg, #0b090bd9 0, #0b090b66 45%, transparent 70%), url(/img/fire.webp) 70% 100% / cover; }
+    .hero-art { -webkit-mask-image: linear-gradient(#000 91%, transparent); mask-image: linear-gradient(#000 91%, transparent); }
+    .glow { background: radial-gradient(closest-side, var(--glow, #ff6a00a6), transparent) center 60% / 130% 130% no-repeat, #1b1415; }
+    .tile { transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .tile:hover { border-color: #ff7a00; box-shadow: 0 0 26px -4px #ff6a0099; transform: translateY(-3px); }
+    .tile:active { transform: scale(.98); }
+    .tile img { transition: transform .25s; }
+    .tile:hover img { transform: scale(1.08) rotate(-2deg); }
+    .ember { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffb03a; box-shadow: 0 0 8px 2px #ff6a00; animation: ember linear infinite; }
+    @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-46px, -420px) scale(.3); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ember { display: none; } .tile, .tile img { transition: none; } }
   </style>
 </head>
-<body class="bg-card text-ink min-h-screen pb-24 md:pb-10">
+<body class="bg-page text-ink min-h-screen pb-24 md:pb-10">
 
   <!-- Support and language -->
   <div class="bg-raise text-xs font-semibold">
     <div class="max-w-5xl mx-auto px-4 h-9 flex items-center justify-between">
-      <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="text-ink"><i class="fa-brands fa-whatsapp text-emerald-600"></i> <span>WhatsApp (+880 1767-952819)</span></a>
+      <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="text-ink"><i class="fa-brands fa-whatsapp text-emerald-400"></i> <span>WhatsApp (+880 1767-952819)</span></a>
       <div class="flex gap-1">
         <button type="button" id="lang-bn" lang="bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-md">বাংলা</button>
         <button type="button" id="lang-en" lang="en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md">English</button>
@@ -46,10 +56,10 @@
   </div>
 
   <!-- Top Header -->
-  <header class="bg-card sticky top-0 z-40 border-b border-line">
+  <header class="bg-page sticky top-0 z-40 border-b border-line">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 font-bold text-lg whitespace-nowrap">
-        <img src="/img/gem.webp" alt="" class="w-10" /> Diamond Shop BD
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 display text-[22px] leading-none whitespace-nowrap">
+        <img src="/img/gem.webp" alt="" class="w-10" /> <span>DIAMOND SHOP <span class="text-brand">BD</span></span>
       </button>
       <nav class="hidden md:flex gap-6 text-sm font-semibold text-muted">
         <button type="button" data-nav="home" onclick="switchTab('home')">Home</button>
@@ -70,40 +80,39 @@
 
     <!-- HOME TAB -->
     <section id="tab-home" class="space-y-8">
-      <div class="hero -mx-4 lg:mx-0 lg:mt-5 lg:rounded-2xl overflow-hidden md:flex md:items-center">
-        <div class="px-4 pt-8 md:p-10 md:w-[46%] shrink-0">
-          <h1 class="text-[34px] md:text-5xl font-bold leading-[1.2]">Free Fire ডায়মন্ড টপআপ</h1>
-          <p class="text-base md:text-lg text-muted mt-3">Player ID দিন, bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
-          <div class="flex items-center gap-4 mt-5">
-            <button type="button" onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })" class="brand-gradient text-white font-bold px-6 h-12 rounded-lg shrink-0">প্যাকেজ দেখুন</button>
-            <span class="text-sm font-semibold">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
-          </div>
+      <div class="hero relative -mx-4 lg:mx-0 lg:mt-5 overflow-hidden md:flex md:items-end border-b lg:border border-line">
+        <div id="embers" aria-hidden="true"></div>
+        <div class="relative z-10 px-4 pt-7 md:p-10 md:pr-0 md:w-[48%] md:self-center shrink-0">
+          <span class="step inline-block bg-[#d9230f] text-white text-sm font-bold px-4 py-1">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
+          <h1 class="text-[46px] md:text-7xl leading-[1.05] mt-3" style="text-shadow: 0 3px 22px #000">Free Fire <span class="block text-brand">ডায়মন্ড টপআপ</span></h1>
+          <p class="text-base md:text-lg mt-2 max-w-[24rem]" style="text-shadow: 0 1px 8px #000">Player ID দিন, bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
+          <button type="button" onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })" class="brand-gradient display text-xl px-8 h-14 mt-5">প্যাকেজ দেখুন</button>
         </div>
-        <img src="/img/hero.webp" alt="" width="1100" height="720" class="w-full md:w-[60%] md:-ml-[6%]" />
+        <img src="/img/hero.webp" alt="" width="1000" height="820" class="hero-art relative w-full -mt-4 md:mt-4 md:w-[55%] md:-ml-[3%]" />
       </div>
 
-      <div id="noticeBar" class="border-l-4 border-amber-500 bg-amber-50 text-ink px-4 py-3 flex items-start gap-3 text-sm">
+      <div id="noticeBar" class="border-l-4 border-[#ff4d00] bg-card text-ink px-4 py-3 flex items-start gap-3 text-sm">
         <p class="flex-1"><b>NOTICE</b> <span>ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়। শুধুমাত্র bKash (01767952819) এর মাধ্যমে পেমেন্ট করুন।</span></p>
         <button type="button" aria-label="Close" onclick="document.getElementById('noticeBar').remove()" class="text-muted"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <!-- TOPUP Categories -->
       <div id="categories" class="scroll-mt-20">
-        <h2 class="font-bold text-2xl mb-4">TOPUP</h2>
+        <h2 class="text-4xl mb-4">TOPUP</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4" id="categoryGrid"></div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4 items-start">
       <!-- Recent Orders -->
-      <div class="bg-card rounded-2xl p-4 border border-line">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-pink-50 text-[#c40f5e] flex items-center justify-center">
+            <div class="w-9 h-9 rounded-lg bg-[#35122a] text-[#ff8fc0] flex items-center justify-center">
               <i class="fa-solid fa-bag-shopping"></i>
             </div>
             <div>
               <h3 class="font-bold text-ink text-sm leading-none">Recent Orders</h3>
-              <span id="recentLiveBadge" class="hidden text-[11px] text-emerald-800 font-semibold items-center gap-1 mt-1">
+              <span id="recentLiveBadge" class="hidden text-[11px] text-emerald-300 font-semibold items-center gap-1 mt-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live
               </span>
             </div>
@@ -120,9 +129,9 @@
       </div>
 
       <!-- Contact Us -->
-      <div class="bg-card rounded-2xl p-4 border border-line space-y-2.5">
+      <div class="bg-card rounded-lg p-4 border border-line space-y-2.5">
         <h3 class="font-bold text-ink text-sm">Contact Us</h3>
-        <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+        <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
           <i class="fa-brands fa-whatsapp text-2xl text-emerald-500"></i>
           <div>
             <div class="text-xs font-bold text-ink">WhatsApp HelpLine <i class="fa-solid fa-circle-check text-blue-500 text-[10px]"></i></div>
@@ -143,10 +152,10 @@
         <i class="fa-solid fa-arrow-left"></i> হোমে ফিরে যান
       </button>
 
-      <div class="bg-card rounded-2xl p-3.5 border border-line flex items-center gap-3">
-        <div id="prodIconBox" class="w-24 shrink-0"></div>
+      <div class="bg-card rounded-lg p-3.5 border border-line flex items-center gap-3">
+        <div id="prodIconBox" class="glow rounded-lg w-28 shrink-0"></div>
         <div>
-          <h2 id="prodTitle" class="font-bold text-ink text-base">UID Topup [BD SERVER]</h2>
+          <h2 id="prodTitle" class="text-ink text-2xl leading-tight">UID Topup [BD SERVER]</h2>
           <span class="text-[11px] bg-raise text-brand px-2 py-0.5 rounded-full font-semibold">
             <i class="fa-solid fa-bolt text-yellow-500"></i> ২ সেকেন্ডে টপআপ
           </span>
@@ -154,62 +163,62 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-4 items-start">
-      <div class="bg-card rounded-2xl p-4 border border-line">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">1</span>
+          <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">1</span>
           <h3 class="font-bold text-ink text-sm">Select Recharge</h3>
         </div>
         <div id="packageGrid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
       <div class="space-y-4">
-      <div class="bg-card rounded-2xl p-4 border border-line">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">2</span>
+          <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">2</span>
           <h3 class="font-bold text-ink text-sm">Account Info</h3>
         </div>
         <label class="text-xs text-ink/80 font-semibold block mb-1.5">এখানে গেমের আইডি কোড দিন (Player ID)</label>
-        <input id="playerIdInput" type="text" placeholder="যেমন: 10746789199" class="w-full border border-line rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
-        <button type="button" onclick="checkPlayerId()" class="w-full mt-2.5 brand-gradient text-white py-2.5 rounded-xl text-xs font-bold">
+        <input id="playerIdInput" type="text" placeholder="যেমন: 10746789199" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
+        <button type="button" onclick="checkPlayerId()" class="w-full mt-2.5 brand-gradient text-white py-2.5 rounded-lg text-xs font-bold">
           আপনার গেম আইডির নাম চেক করুন
         </button>
         <p id="playerCheckMsg" class="text-xs mt-2 font-semibold hidden"></p>
       </div>
 
-      <div class="bg-card rounded-2xl p-4 border border-line">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">3</span>
+          <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">3</span>
           <h3 class="font-bold text-ink text-sm">Select one option (Wallet / bKash)</h3>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button type="button" id="payOptWallet" onclick="selectPayMethod('wallet')" class="border-2 border-brand bg-raise rounded-xl p-3 text-left">
+          <button type="button" id="payOptWallet" onclick="selectPayMethod('wallet')" class="border-2 border-brand bg-raise rounded-lg p-3 text-left">
             <div class="font-bold text-brand text-sm"><i class="fa-solid fa-wallet mr-1"></i> ওয়ালেট</div>
             <div class="text-[11px] text-muted mt-0.5">Wallet Pay</div>
           </button>
-          <button type="button" id="payOptBkash" onclick="selectPayMethod('bkash')" class="border-2 border-line bg-card rounded-xl p-3 text-left">
-            <div class="font-bold text-[#c40f5e] text-sm"><i class="fa-solid fa-mobile-screen-button mr-1"></i> bKash Pay</div>
+          <button type="button" id="payOptBkash" onclick="selectPayMethod('bkash')" class="border-2 border-line bg-card rounded-lg p-3 text-left">
+            <div class="font-bold text-[#ff8fc0] text-sm"><i class="fa-solid fa-mobile-screen-button mr-1"></i> bKash Pay</div>
             <div class="text-[11px] text-muted mt-0.5">Send Money</div>
           </button>
         </div>
 
-        <div id="bkashDirectBox" class="hidden bg-pink-50 border border-pink-200 rounded-xl p-3 mb-3 space-y-2 text-xs">
-          <div class="font-bold text-[#c40f5e]">শুধু বিকাশ Send Money: 01767952819</div>
-          <div class="flex items-center justify-between bg-card px-3 py-2 rounded-lg border border-pink-200">
+        <div id="bkashDirectBox" class="hidden bg-[#35122a] border border-[#7d2653] rounded-lg p-3 mb-3 space-y-2 text-xs">
+          <div class="font-bold text-[#ff8fc0]">শুধু বিকাশ Send Money: 01767952819</div>
+          <div class="flex items-center justify-between bg-card px-3 py-2 rounded-lg border border-[#7d2653]">
             <span class="font-bold text-ink text-sm">01767952819</span>
             <button type="button" onclick="copyText('01767952819')" class="bg-[#e2136e] text-white px-2.5 py-1 rounded text-[11px] font-bold">Copy</button>
           </div>
-          <input id="orderSenderNumber" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-pink-200 rounded-lg px-3 py-2 bg-card" />
-          <input id="orderTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-pink-200 rounded-lg px-3 py-2 bg-card" />
+          <input id="orderSenderNumber" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-[#7d2653] rounded-lg px-3 py-2 bg-card" />
+          <input id="orderTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-[#7d2653] rounded-lg px-3 py-2 bg-card" />
         </div>
 
-        <div class="text-xs text-ink/80 space-y-1 mb-3 bg-raise p-2.5 rounded-xl">
+        <div class="text-xs text-ink/80 space-y-1 mb-3 bg-raise p-2.5 rounded-lg">
           <div class="flex justify-between"><span>আপনার অ্যাকাউন্ট ব্যালেন্স:</span><span class="font-bold text-ink" id="orderWalletBal">৳ 0.00</span></div>
           <div class="flex justify-between"><span>প্রোডাক্ট কিনতে প্রয়োজন:</span><span class="font-bold text-brand" id="orderNeedAmount">৳ 0</span></div>
         </div>
 
         <p id="walletLoginNote" class="hidden text-xs font-bold text-brand mb-3">ওয়ালেট দিয়ে কিনতে লগইন লাগবে। bKash দিয়ে লগইন ছাড়াই কিনতে পারবেন।</p>
-        <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm">Buy Now</button>
+        <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm">Buy Now</button>
       </div>
       </div>
       </div>
@@ -218,7 +227,7 @@
     <!-- MY ORDERS TAB -->
     <section id="tab-orders" class="hidden space-y-3 pt-5 max-w-xl mx-auto">
       <h2 class="font-bold text-ink text-lg"><i class="fa-solid fa-list text-brand mr-1"></i> My Orders</h2>
-      <div id="ordersLoginHint" class="hidden bg-raise border border-line rounded-xl p-3 text-xs text-ink">
+      <div id="ordersLoginHint" class="hidden bg-raise border border-line rounded-lg p-3 text-xs text-ink">
         <span>লগইন করলে যেকোনো ফোন থেকে আপনার অর্ডার দেখতে পারবেন।</span>
         <button type="button" onclick="askLogin('orders')" class="font-bold text-brand underline">লগইন</button>
       </div>
@@ -227,33 +236,33 @@
 
     <!-- ADD MONEY TAB -->
     <section id="tab-addmoney" class="hidden space-y-4 pt-5 max-w-xl mx-auto">
-      <div class="bkash-pink rounded-2xl p-4 text-white">
+      <div class="bkash-pink rounded-lg p-4 text-white">
         <div class="text-xs opacity-90">Add Money (Only bKash)</div>
         <div class="text-2xl font-bold mt-0.5">বিকাশে টাকা অ্যাড করুন</div>
       </div>
 
-      <div id="moneyLoginBox" class="hidden bg-card rounded-2xl p-5 border border-line text-center space-y-3">
+      <div id="moneyLoginBox" class="hidden bg-card rounded-lg p-5 border border-line text-center space-y-3">
         <p class="text-sm font-bold text-ink">ওয়ালেটে টাকা রাখতে লগইন করুন।</p>
         <p class="text-xs text-muted">লগইন ছাড়াও bKash দিয়ে সরাসরি কিনতে পারবেন।</p>
-        <button type="button" onclick="askLogin('addmoney')" class="w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm">লগইন / অ্যাকাউন্ট খুলুন</button>
+        <button type="button" onclick="askLogin('addmoney')" class="w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm">লগইন / অ্যাকাউন্ট খুলুন</button>
       </div>
 
-      <div id="moneyForm" class="bg-card rounded-2xl p-4 border border-line space-y-3">
-        <div class="flex items-center justify-between bg-pink-50 border border-pink-200 rounded-xl p-3">
+      <div id="moneyForm" class="bg-card rounded-lg p-4 border border-line space-y-3">
+        <div class="flex items-center justify-between bg-[#35122a] border border-[#7d2653] rounded-lg p-3">
           <div>
-            <div class="text-[11px] text-[#c40f5e] font-bold">bKash Personal Number</div>
+            <div class="text-[11px] text-[#ff8fc0] font-bold">bKash Personal Number</div>
             <div class="text-lg font-bold text-ink">01767952819</div>
           </div>
           <button type="button" onclick="copyText('01767952819')" class="bkash-pink text-white px-3.5 py-2 rounded-lg text-xs font-bold">Copy</button>
         </div>
 
-        <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-line rounded-xl px-3.5 py-2.5 text-sm" />
-        <input id="addMoneySender" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-xl px-3.5 py-2.5 text-sm" />
-        <input id="addMoneyTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-line rounded-xl px-3.5 py-2.5 text-sm" />
-        <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full bkash-pink text-white py-3 rounded-xl font-bold text-sm">Submit Add Money Request</button>
+        <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="addMoneySender" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="addMoneyTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full bkash-pink text-white py-3 rounded-lg font-bold text-sm">Submit Add Money Request</button>
       </div>
 
-      <div class="bg-card rounded-2xl p-4 border border-line">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <h3 class="font-bold text-ink text-sm mb-2">Wallet Requests</h3>
         <div id="walletHistoryList" class="space-y-2 text-xs"></div>
       </div>
@@ -262,7 +271,7 @@
     <!-- MY CODES TAB -->
     <section id="tab-codes" class="hidden space-y-3 pt-5 max-w-xl mx-auto">
       <h2 class="font-bold text-ink text-lg"><i class="fa-solid fa-ticket text-brand mr-1"></i> My Codes</h2>
-      <div class="bg-card rounded-2xl p-6 text-center border border-line">
+      <div class="bg-card rounded-lg p-6 text-center border border-line">
         <i class="fa-solid fa-box-open text-4xl text-line mb-2"></i>
         <p class="text-sm font-bold text-ink">এখনো কোনো রিডিম কোড নেই</p>
       </div>
@@ -271,51 +280,51 @@
     <!-- MY ACCOUNT TAB -->
     <section id="tab-account" class="hidden space-y-4 pt-5 max-w-xl mx-auto">
       <!-- Shown to guests. The texts are set by setAuthMode(). -->
-      <form id="authCard" onsubmit="event.preventDefault(); submitAuth()" class="bg-card rounded-2xl p-5 border border-line space-y-3">
+      <form id="authCard" onsubmit="event.preventDefault(); submitAuth()" class="bg-card rounded-lg p-5 border border-line space-y-3">
         <h2 id="authTitle" class="font-bold text-ink text-lg"></h2>
         <p id="authHint" class="text-xs text-muted"></p>
-        <a id="authWhatsApp" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-emerald-800"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp-এ কোড চান</span></a>
-        <input id="authPhone" type="tel" autocomplete="username" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-xl px-3.5 py-2.5 text-sm" />
-        <input id="authCode" type="text" autocomplete="one-time-code" placeholder="রিসেট কোড" class="hidden w-full border border-line rounded-xl px-3.5 py-2.5 text-sm" />
-        <input id="authPassword" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" class="w-full border border-line rounded-xl px-3.5 py-2.5 text-sm" />
+        <a id="authWhatsApp" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-emerald-300"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp-এ কোড চান</span></a>
+        <input id="authPhone" type="tel" autocomplete="username" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="authCode" type="text" autocomplete="one-time-code" placeholder="রিসেট কোড" class="hidden w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="authPassword" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
         <label class="flex items-center gap-2 text-xs text-ink/80"><input id="authShow" type="checkbox" onchange="document.getElementById('authPassword').type = this.checked ? 'text' : 'password'" /> <span>পাসওয়ার্ড দেখান</span></label>
-        <p id="authError" role="alert" class="hidden text-xs font-bold text-red-700"></p>
-        <button id="authBtn" type="submit" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm"></button>
+        <p id="authError" role="alert" class="hidden text-xs font-bold text-red-400"></p>
+        <button id="authBtn" type="submit" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm"></button>
         <div class="flex items-center justify-between text-xs font-bold text-brand">
           <button id="authSwitch" type="button" onclick="setAuthMode(authMode === 'login' ? 'signup' : 'login')"></button>
           <button id="authForgot" type="button" onclick="setAuthMode('reset')">পাসওয়ার্ড ভুলে গেছেন?</button>
         </div>
       </form>
 
-      <div id="memberCard" class="hidden bg-card rounded-2xl p-5 border border-line text-center">
+      <div id="memberCard" class="hidden bg-card rounded-lg p-5 border border-line text-center">
         <img src="/img/uid.webp" alt="" class="w-36 mx-auto" />
-        <h2 class="font-bold text-ink text-lg mt-2.5">Diamond Shop Member <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Verified</span></h2>
+        <h2 class="font-bold text-ink text-lg mt-2.5">Diamond Shop Member <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Verified</span></h2>
         <div id="accountPhone" class="text-sm font-bold text-ink mt-0.5"></div>
         <div class="text-xs text-muted mt-0.5">Support PIN: <span class="font-bold text-ink">384651</span></div>
-        <div class="mt-3 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 px-4 py-1.5 rounded-xl">
+        <div class="mt-3 inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/40 px-4 py-1.5 rounded-lg">
           <i class="fa-solid fa-crown text-amber-500"></i>
-          <span class="text-xs font-bold text-amber-800" id="accountRankBadge">Bronze Member</span>
+          <span class="text-xs font-bold text-amber-300" id="accountRankBadge">Bronze Member</span>
         </div>
-        <div class="mt-4 bg-raise rounded-xl p-3.5 text-left border border-line">
+        <div class="mt-4 bg-raise rounded-lg p-3.5 text-left border border-line">
           <div class="text-xs text-muted">Wallet Balance</div>
           <div class="text-2xl font-bold text-ink" id="accountWalletBalance">Tk 0</div>
-          <button type="button" onclick="switchTab('addmoney')" class="mt-2.5 w-full brand-gradient text-white py-2.5 rounded-xl text-xs font-bold">Add Money</button>
+          <button type="button" onclick="switchTab('addmoney')" class="mt-2.5 w-full brand-gradient text-white py-2.5 rounded-lg text-xs font-bold">Add Money</button>
         </div>
-        <button type="button" onclick="logout()" class="mt-3 text-xs font-bold text-red-700">লগআউট</button>
+        <button type="button" onclick="logout()" class="mt-3 text-xs font-bold text-red-400">লগআউট</button>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-card rounded-xl p-3.5 border border-line">
+        <div class="bg-card rounded-lg p-3.5 border border-line">
           <div class="text-[10px] text-muted font-bold uppercase">Orders</div>
           <div class="text-lg font-bold text-ink" id="statOrdersCount">0</div>
         </div>
-        <div class="bg-card rounded-xl p-3.5 border border-line">
+        <div class="bg-card rounded-lg p-3.5 border border-line">
           <div class="text-[10px] text-muted font-bold uppercase">Total Spend</div>
           <div class="text-lg font-bold text-ink" id="statTotalSpend">0 Tk</div>
         </div>
       </div>
 
-      <div class="bg-card rounded-2xl p-4 border border-line">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-bold text-ink text-base">Rank Journey</h3>
           <span class="text-xs font-bold text-brand" id="rankProgressText">1/6</span>
@@ -338,7 +347,7 @@
     <button type="button" onclick="switchTab('account')" data-nav="account" class="flex flex-col items-center gap-1"><i class="fa-solid fa-user text-lg"></i><span>Account</span></button>
   </nav>
 
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-ink text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-xl hidden z-50"></div>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-ink text-page text-sm font-bold px-4 py-2.5 rounded-full shadow-xl hidden z-50"></div>
 
   <script>
     const CLIENT_KEY = 'dsbd_client_id';
@@ -358,7 +367,7 @@
       ["ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়। শুধুমাত্র bKash (01767952819) এর মাধ্যমে পেমেন্ট করুন।", "We are not responsible for orders placed with a wrong Player ID. Please pay only by bKash (01767952819)."],
       ["⚡ ২ সেকেন্ডে টপআপ সার্ভিস", "⚡ Top-up service in 2 seconds"],
       ["২ সেকেন্ডে টপআপ", "Top-up in 2 seconds"],
-      ["Free Fire ডায়মন্ড টপআপ", "Free Fire diamond top-up"],
+      ["ডায়মন্ড টপআপ", "Diamond top-up"],
       ["Player ID দিন, bKash-এ পেমেন্ট করুন। লগইন লাগবে না।", "Enter your Player ID and pay by bKash. No login needed."],
       ["প্যাকেজ দেখুন", "See packages"],
       ["Diamond Shop BD একটি স্বাধীন দোকান। Garena-এর সাথে এর কোনো সম্পর্ক নেই।", "Diamond Shop BD is an independent shop. It is not affiliated with Garena."],
@@ -518,7 +527,7 @@
       ['bn', 'en'].forEach((code) => {
         const btn = document.getElementById('lang-' + code);
         btn.classList.toggle('bg-ink', code === lang);
-        btn.classList.toggle('text-white', code === lang);
+        btn.classList.toggle('text-page', code === lang);
         btn.classList.toggle('text-muted', code !== lang);
         btn.setAttribute('aria-pressed', String(code === lang));
       });
@@ -542,13 +551,13 @@
 
     // Each category has its own picture: public/img/<id>.webp
     const CATEGORIES = [
-      { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ' },
-      { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি' },
-      { id: 'diamond', title: 'Diamond Packages', badge: 'ডায়মন্ড প্যাক' },
-      { id: 'weeklylite', title: 'Weekly Lite', badge: 'উইকলি লাইট' },
-      { id: 'like', title: 'Like', badge: '১০০ লাইক প্রতিদিন' },
-      { id: 'indonesia', title: 'Indonesia Server', badge: 'ইন্দোনেশিয়া সার্ভার' },
-      { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস' }
+      { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ', glow: '#168dffa6' },
+      { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি', glow: '#ff6a0099' },
+      { id: 'diamond', title: 'Diamond Packages', badge: 'ডায়মন্ড প্যাক', glow: '#168dffa6' },
+      { id: 'weeklylite', title: 'Weekly Lite', badge: 'উইকলি লাইট', glow: '#ffc40080' },
+      { id: 'like', title: 'Like', badge: '১০০ লাইক প্রতিদিন', glow: '#ffb00080' },
+      { id: 'indonesia', title: 'Indonesia Server', badge: 'ইন্দোনেশিয়া সার্ভার', glow: '#ff2a2a8c' },
+      { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস', glow: '#ff5a0099' }
     ];
 
     let state = { packages: [], selectedPackage: null, payMethod: 'wallet', account: null, walletBalance: 0, walletRequests: [], orders: [] };
@@ -571,10 +580,10 @@
     }
 
     function statusBadge(status) {
-      if (status === 'Completed') return '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ Completed</span>';
-      if (status === 'Processing') return '<span class="bg-sky-100 text-sky-800 text-[11px] font-bold px-2.5 py-1 rounded-full">Processing</span>';
-      if (status === 'Rejected') return '<span class="bg-red-100 text-red-800 text-[11px] font-bold px-2.5 py-1 rounded-full">✕ Rejected</span>';
-      return '<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-full">● Pending</span>';
+      if (status === 'Completed') return '<span class="bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ Completed</span>';
+      if (status === 'Processing') return '<span class="bg-sky-500/20 text-sky-300 text-[11px] font-bold px-2.5 py-1 rounded-full">Processing</span>';
+      if (status === 'Rejected') return '<span class="bg-red-500/20 text-red-300 text-[11px] font-bold px-2.5 py-1 rounded-full">✕ Rejected</span>';
+      return '<span class="bg-amber-500/20 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-full">● Pending</span>';
     }
 
     async function apiFetch(url, options = {}) {
@@ -719,10 +728,10 @@
     function renderCategories() {
       // The first category is a wide tile.
       document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat, i) => `
-        <button type="button" onclick="openCategory('${cat.id}')" class="tile bg-card border border-line rounded-xl overflow-hidden text-left ${i ? '' : 'col-span-2'}">
-          <div class="bg-raise h-32 md:h-40 flex items-center justify-center overflow-hidden"><img src="/img/${cat.id}.webp" alt="" class="max-h-full max-w-full" /></div>
+        <button type="button" onclick="openCategory('${cat.id}')" class="tile bg-card border border-line rounded-lg overflow-hidden text-left ${i ? '' : 'col-span-2'}">
+          <div class="glow h-36 md:h-44 flex items-center justify-center overflow-hidden" style="--glow: ${cat.glow}"><img src="/img/${cat.id}.webp" alt="" class="max-h-full max-w-full" /></div>
           <div class="p-3">
-            <div class="font-bold text-base leading-snug">${cat.badge}</div>
+            <div class="display text-xl leading-tight">${cat.badge}</div>
             <div class="text-xs text-muted">${cat.title}</div>
           </div>
         </button>
@@ -732,7 +741,7 @@
     // A bigger package gets a bigger diamond.
     function packagePicture(catId, name, index, count) {
       const own = /week|month/i.test(name) ? 'weekly' : ['weekly', 'like', 'levelup'].includes(catId) ? catId : null;
-      const width = own ? 64 : 34 + Math.round((30 * index) / Math.max(1, count - 1));
+      const width = own ? 62 : 34 + Math.round((30 * index) / Math.max(1, count - 1));
       return `<span class="order-first md:order-none h-10 flex items-end shrink-0"><img src="/img/${own || 'gem'}.webp" alt="" style="width: ${width}px" /></span>`;
     }
 
@@ -758,10 +767,10 @@
       }
 
       grid.innerHTML = state.packages.map((p, i) => `
-        <button type="button" onclick="selectPackage('${escapeHtml(p._id)}', this)" class="pkg-btn border-2 border-line rounded-xl p-3 text-left bg-card flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
+        <button type="button" onclick="selectPackage('${escapeHtml(p._id)}', this)" class="pkg-btn border-2 border-line rounded-lg p-3 text-left bg-card flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
           <span>
             <span class="block text-sm font-semibold">${escapeHtml(p.name)}</span>
-            <span class="block text-lg font-bold text-brand">৳${Number(p.price)}</span>
+            <span class="block display text-2xl leading-tight text-brand">৳${Number(p.price)}</span>
           </span>
           ${packagePicture(cat.id, p.name, i, state.packages.length)}
         </button>
@@ -786,10 +795,10 @@
       const msg = document.getElementById('playerCheckMsg');
       if (pid.length < 5) {
         msg.textContent = 'সঠিক Player ID দিন!';
-        msg.className = 'text-xs mt-2 font-semibold text-red-700';
+        msg.className = 'text-xs mt-2 font-semibold text-red-400';
       } else {
         msg.textContent = t('✓ Player ID ({id}) প্রস্তুত!', { id: pid });
-        msg.className = 'text-xs mt-2 font-semibold text-emerald-800';
+        msg.className = 'text-xs mt-2 font-semibold text-emerald-300';
       }
       msg.classList.remove('hidden');
     }
@@ -800,12 +809,12 @@
       const bBtn = document.getElementById('payOptBkash');
       const bBox = document.getElementById('bkashDirectBox');
       if (method === 'wallet') {
-        wBtn.className = 'border-2 border-brand bg-raise rounded-xl p-3 text-left';
-        bBtn.className = 'border-2 border-line bg-card rounded-xl p-3 text-left';
+        wBtn.className = 'border-2 border-brand bg-raise rounded-lg p-3 text-left';
+        bBtn.className = 'border-2 border-line bg-card rounded-lg p-3 text-left';
         bBox.classList.add('hidden');
       } else {
-        bBtn.className = 'border-2 border-[#e2136e] bg-pink-50 rounded-xl p-3 text-left';
-        wBtn.className = 'border-2 border-line bg-card rounded-xl p-3 text-left';
+        bBtn.className = 'border-2 border-[#e2136e] bg-[#35122a] rounded-lg p-3 text-left';
+        wBtn.className = 'border-2 border-line bg-card rounded-lg p-3 text-left';
         bBox.classList.remove('hidden');
       }
       document.getElementById('walletLoginNote').classList.toggle('hidden', method !== 'wallet' || !!state.account);
@@ -877,7 +886,7 @@
       updateBalanceUI();
       document.getElementById('walletHistoryList').innerHTML = state.walletRequests.length
         ? state.walletRequests.map((r) => `
-            <div class="flex items-center justify-between border border-line rounded-xl p-2.5">
+            <div class="flex items-center justify-between border border-line rounded-lg p-2.5">
               <div>
                 <div class="font-bold text-ink">৳${Number(r.amount)} • ${escapeHtml(r.senderNumber)}</div>
                 <div class="text-[10px] text-muted">TrxID: ${escapeHtml(r.trxId)}</div>
@@ -957,7 +966,7 @@
 
       document.getElementById('myOrdersList').innerHTML = state.orders.length
         ? state.orders.map((o) => `
-            <div class="bg-card rounded-2xl p-4 border border-line space-y-2 text-xs">
+            <div class="bg-card rounded-lg p-4 border border-line space-y-2 text-xs">
               <div class="flex items-center justify-between border-b border-line pb-2">
                 <span class="font-bold text-ink text-sm">${t('Order')} #${escapeHtml(o.orderCode)}</span>
                 ${statusBadge(o.status)}
@@ -968,7 +977,7 @@
               <div class="flex justify-between"><span class="text-muted">Payment</span><span class="font-mono">${escapeHtml(o.paymentMethod)} ${o.trxId ? '• ' + escapeHtml(o.trxId) : ''}</span></div>
             </div>
           `).join('')
-        : '<div class="bg-card rounded-2xl p-6 text-center text-sm text-muted">কোনো অর্ডার পাওয়া যায়নি।</div>';
+        : '<div class="bg-card rounded-lg p-6 text-center text-sm text-muted">কোনো অর্ডার পাওয়া যায়নি।</div>';
 
       const totalSpend = state.orders.filter((o) => o.status !== 'Rejected').reduce((s, o) => s + Number(o.price || 0), 0);
       document.getElementById('statOrdersCount').textContent = state.orders.length;
@@ -987,18 +996,21 @@
       document.getElementById('accountRankBadge').textContent = ranks[idx].name + ' ' + t('Member');
       document.getElementById('rankProgressText').textContent = `${idx + 1}/${ranks.length}`;
       document.getElementById('rankJourneyList').innerHTML = ranks.map((r, i) => `
-        <div class="flex items-center justify-between p-3 rounded-xl border ${i === idx ? 'border-brand bg-raise' : 'border-line bg-card'}">
+        <div class="flex items-center justify-between p-3 rounded-lg border ${i === idx ? 'border-brand bg-raise' : 'border-line bg-card'}">
           <div>
             <div class="text-sm font-bold text-ink">${r.name}</div>
             <div class="text-[11px] text-muted">${r.min} - ${r.max === 999999 ? '∞' : r.max} ৳</div>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${i === idx ? 'bg-brand text-white' : i < idx ? 'bg-emerald-100 text-emerald-800' : 'bg-raise text-muted'}">
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${i === idx ? 'bg-brand text-page' : i < idx ? 'bg-emerald-500/20 text-emerald-300' : 'bg-raise text-muted'}">
             ${i === idx ? '✓ Current' : i < idx ? '✓ Unlocked' : '🔒 Locked'}
           </span>
         </div>
       `).join('');
     }
 
+    // A few sparks rising over the hero.
+    document.getElementById('embers').innerHTML = Array.from({ length: 14 }, (_, i) =>
+      `<i class="ember" style="left: ${20 + (i * 37) % 78}%; animation-duration: ${4 + (i * 7) % 5}s; animation-delay: -${(i * 13) % 9}s"></i>`).join('');
     renderCategories();
     setAuthMode('login');
     setAccount(null);

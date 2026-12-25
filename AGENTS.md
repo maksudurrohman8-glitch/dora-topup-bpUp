@@ -26,7 +26,7 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 |---|---|
 | Shop page: text, design, buttons, translations | `public/index.html` |
 | Colours of the shop | `tailwind.config` near the top of `public/index.html` |
-| Pictures | `public/img/`: `hero.webp` (home page), `gem.webp` (logo and packages), and one per category, such as `uid.webp`. Replace a file but keep its name and size. |
+| Pictures | `public/img/`: `hero.webp` and `fire.webp` (home page), `gem.webp` (logo and packages), and one per category, such as `uid.webp`. Replace a file but keep its name and size. |
 | Admin page | `public/dsbd-secret-panel-8492.html` |
 | Orders, wallet, login and other server rules | `cloudflare/src/worker.js` |
 | Database tables | a **new** file in `cloudflare/migrations/` |
