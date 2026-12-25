@@ -15,7 +15,7 @@ Real customers pay real money here. A small mistake can lose their money.
 | Hosting | Cloudflare Workers, free plan |
 | Cloudflare site name | `store` |
 | Database | Cloudflare D1, `diamond-shop-bd` (called `DB` in the code) |
-| Branch with this code | `cloudflare-hosting`, until its pull request is merged into `main` |
+| Branch with this code | `freefire-art`. Deploy only from this branch |
 | bKash and WhatsApp number | `01767952819` (WhatsApp links use `8801767952819`) |
 
 Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
@@ -93,10 +93,10 @@ You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22 or newe
 are for Windows PowerShell. Use a short folder path, because long paths break the tools on Windows.
 
 ```powershell
-git clone -b cloudflare-hosting https://github.com/maksudurrohman8-glitch/dora-topup-bpUp.git C:\dsbd
+git clone -b freefire-art https://github.com/maksudurrohman8-glitch/dora-topup-bpUp.git C:\dsbd
 ```
 
-If `cloudflare-hosting` no longer exists, it was merged: leave out `-b cloudflare-hosting`.
+Do not deploy from `main` or `cloudflare-hosting`: they would replace the live shop with an older one.
 
 ```powershell
 cd C:\dsbd\cloudflare
