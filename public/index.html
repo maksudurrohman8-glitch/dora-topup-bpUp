@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Diamond Shop BD - Instant Top Up</title>
   <meta name="description" content="Free Fire diamond top-up in Bangladesh. Pay by bKash." />
-  <meta name="theme-color" content="#0d1220" />
+  <meta name="theme-color" content="#08060b" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/img/icon-192.png" />
   <link rel="apple-touch-icon" href="/img/icon-192.png" />
@@ -15,7 +15,7 @@
   <script>
     // The colours of the shop. Change them here.
     tailwind.config = { theme: { extend: { borderRadius: { lg: '3px' }, fontSize: { xs: ['13px', '18px'] }, colors: {
-      page: '#141b2b', deep: '#0d1220', card: '#1b2438', raise: '#26314b', line: '#35425f', ink: '#ffffff', muted: '#a9b4cd', brand: '#ffd000'
+      page: '#0c0910', deep: '#08060b', card: '#18131f', raise: '#251d2f', line: '#3a2f47', ink: '#ffffff', muted: '#b9aec6', brand: '#ffc21a'
     } } } };
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -23,9 +23,9 @@
     :root { color-scheme: dark; }
     body { font-family: 'Hind Siliguri', system-ui, sans-serif; }
     h1, h2, .display { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif; font-weight: 800; font-stretch: 82%; }
-    input:not([type=checkbox]) { background: #0d1220; color: #ffffff; }
-    input::placeholder { color: #8d99b5; }
-    input[type=checkbox] { accent-color: #ffd000; }
+    input:not([type=checkbox]) { background: #08060b; color: #ffffff; }
+    input::placeholder { color: #9a8fa8; }
+    input[type=checkbox] { accent-color: #ffc21a; }
     /* 16px stops iPhones from zooming in when typing */
     input:not([type=checkbox]):not([type=range]) { font-size: 16px; min-height: 48px; }
     button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -40,34 +40,64 @@
     }
     :focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px; }
     /* Main buttons: yellow with cut corners */
-    .brand-gradient { background: linear-gradient(#ffe04a, #ffc400); color: #0d1220 !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    .brand-gradient { background: linear-gradient(95deg, #ffe04a, #ffa000 60%, #ff5a1f); color: #160900 !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
     .brand-gradient:hover { filter: brightness(1.12); }
     .step { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
     .bkash-pink { background: #e2136e; }
-    /* Game store */
-    .rail { width: 100%; min-height: 72px; padding: 8px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; line-height: 1.2; font-weight: 600; color: #b9c4dc; }
-    .rail img { width: 38px; }
-    .rail.on { background: #ffd000; color: #0d1220; }
-    .item { display: flex; flex-direction: column; min-width: 0; border: 2px solid transparent; border-bottom: 4px solid var(--tier); text-align: center; background: linear-gradient(#1d2740, var(--glow)); transition: transform .12s, filter .12s; }
-    .item:hover { filter: brightness(1.18); }
+    /* Banner */
+    .slide { position: absolute; inset: 0; display: flex; align-items: flex-end; opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s; }
+    .slide.on { opacity: 1; visibility: visible; }
+    .slide-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+    .slide.on .slide-art { animation: zoom 7s ease-out both; }
+    @keyframes zoom { from { transform: scale(1.09); } }
+    .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0c091000 30%, #0c0910cc 72%, #0c0910); }
+    .slide-text { position: relative; z-index: 1; padding-bottom: 14px; text-shadow: 0 1px 10px #000; }
+    .slide-title { font-size: 38px; line-height: 1; color: #ffc21a; max-width: 9em; margin-bottom: 5px; }
+    .dot { width: 32px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .dot i { width: 9px; height: 9px; border-radius: 9px; background: #ffffff80; transition: width .3s; }
+    .dot.on i { width: 24px; background: #ffc21a; }
+    /* Categories as pictures */
+    #categoryGrid { scrollbar-width: none; }
+    #categoryGrid::-webkit-scrollbar { display: none; }
+    .rail { position: relative; flex: 0 0 104px; height: 122px; border: 2px solid #3a2f47; background-size: cover; background-position: 50% 20%; overflow: hidden; text-align: left; transition: border-color .15s, box-shadow .15s; }
+    .rail::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0c091000 35%, #0c0910ee 82%); }
+    .rail img { position: absolute; z-index: 1; top: 4px; left: 4px; width: 38px; filter: drop-shadow(0 2px 5px #000); }
+    .rail span { position: absolute; z-index: 1; left: 7px; right: 5px; bottom: 6px; font: 800 16px/1.05 'Anek Bangla', sans-serif; font-stretch: 82%; }
+    .rail.on { border-color: #ffc21a; box-shadow: 0 0 16px #ff8a0099; }
+    .rail.on span { color: #ffc21a; }
+    /* Packages */
+    .item { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-align: center; border: 2px solid var(--tier); background: radial-gradient(circle at 50% 38%, var(--glow), #18131f 74%); transition: transform .12s, box-shadow .15s; }
+    .item::before { content: ''; position: absolute; left: 50%; top: 38%; width: 340px; height: 340px; margin: -170px; background: repeating-conic-gradient(#ffffff17 0 9deg, #fff0 9deg 24deg); -webkit-mask: radial-gradient(#000, #0000 62%); mask: radial-gradient(#000, #0000 62%); }
+    .item:hover { box-shadow: 0 0 22px -2px var(--tier); }
     .item:active { transform: scale(.96); }
-    .item.on { border-color: #ffd000; box-shadow: 0 0 18px -2px #ffd000aa; }
-    .item-top { flex: 1; min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; padding: 8px 4px 7px; }
-    .item-name { font-size: 13px; line-height: 1.2; font-weight: 600; }
-    .item-name b { display: block; font: 800 24px/1 'Anek Bangla', sans-serif; font-stretch: 82%; }
-    .item-price { background: #0d1220; color: #ffd000; font: 800 20px/1 'Anek Bangla', sans-serif; font-stretch: 82%; padding: 9px 4px 7px; }
-    .tier-0 { --tier: #4b8bd8; --glow: #315a90; }
-    .tier-1 { --tier: #a05ce6; --glow: #5b3a8c; }
-    .tier-2 { --tier: #f0a818; --glow: #80602a; }
+    .item.on { border-color: #ffc21a; box-shadow: 0 0 0 2px #ffc21a, 0 0 22px #ff8a00aa; }
+    .tier-2::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, #fff0, #ffffff38, #fff0); animation: shine 4.5s ease-in-out infinite; }
+    @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+    .item-top { position: relative; height: 104px; display: flex; align-items: center; justify-content: center; padding: 14px 8px 0; }
+    .item-top img { max-width: 100%; max-height: 100%; filter: drop-shadow(0 6px 10px #0009); }
+    .item-name { position: relative; flex: 1; padding: 4px 6px 8px; font-size: 14px; line-height: 1.2; font-weight: 600; }
+    .item-name b { font: 800 30px/1 'Anek Bangla', sans-serif; font-stretch: 82%; }
+    .item-price { position: relative; background: linear-gradient(95deg, #ffe04a, #ffa000); color: #160900; font: 800 22px/1 'Anek Bangla', sans-serif; font-stretch: 82%; padding: 10px 4px 7px; }
+    .item-save { position: absolute; z-index: 1; top: 0; left: 0; background: #d9230f; font-size: 13px; line-height: 1; font-weight: 700; padding: 6px 12px 5px 7px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+    .tier-0 { --tier: #2f7fe0; --glow: #1f5fb8; }
+    .tier-1 { --tier: #a24df0; --glow: #6a2bb0; }
+    .tier-2 { --tier: #f0a010; --glow: #a8620a; }
+    /* Smaller boxes on the order page */
+    #packageGrid .item-top { height: 78px; padding-top: 18px; }
+    #packageGrid .item-name { font-size: 13px; }
+    #packageGrid .item-name b { display: block; font-size: 23px; }
+    #packageGrid .item-price { font-size: 19px; }
     @media (min-width: 768px) {
-      .rail { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 14px; font-size: 15px; text-align: left; }
-      .item-top { min-height: 116px; }
+      .slide { align-items: center; }
+      .slide::after { background: linear-gradient(90deg, #0c0910e0, #0c091000 58%), linear-gradient(#0c091000 70%, #0c0910); }
+      .slide-title { font-size: 68px; margin-bottom: 10px; }
+      .slide-text { font-size: 18px; }
+      .rail { height: 150px; }
+      .item-top { height: 140px; }
     }
-    .shade { background: linear-gradient(transparent 35%, #0d1220e6 88%); }
-    .float { position: absolute; filter: drop-shadow(0 6px 14px #0009); animation: float 5s ease-in-out infinite alternate; }
-    @keyframes float { to { transform: translateY(-14px) rotate(8deg); } }
+    .shade { background: linear-gradient(transparent 35%, #08060be6 88%); }
     .tile { transition: transform .15s, border-color .15s, box-shadow .15s; }
-    .tile:hover { border-color: #ffd000; box-shadow: 0 0 26px -4px #ffd00077; transform: translateY(-3px); }
+    .tile:hover { border-color: #ffc21a; box-shadow: 0 0 26px -4px #ffc21a77; transform: translateY(-3px); }
     .tile:active { transform: scale(.98); }
     .tile img { transition: transform .25s; }
     .tile:hover img { transform: scale(1.06); }
@@ -75,14 +105,14 @@
     @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-46px, -420px) scale(.3); opacity: 0; } }
     /* Diamond slider on the home page */
     #hookRange { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; touch-action: pan-y; }
-    #hookRange::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, #35425f; }
-    #hookRange::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, #35425f; }
-    #hookRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -15px; border: 3px solid #ffe04a; border-radius: 50%; background: #1b2438 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
-    #hookRange::-moz-range-thumb { width: 36px; height: 36px; border: 3px solid #ffe04a; border-radius: 50%; background: #1b2438 url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookRange::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, #3a2f47; }
+    #hookRange::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, #3a2f47; }
+    #hookRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -15px; border: 3px solid #ffe04a; border-radius: 50%; background: #18131f url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookRange::-moz-range-thumb { width: 36px; height: 36px; border: 3px solid #ffe04a; border-radius: 50%; background: #18131f url(/img/ff/gem-1.webp) center / 32px no-repeat; }
     #hookPile img { position: absolute; width: 34px; opacity: 0; transform: translateY(-60px); transition: transform .3s cubic-bezier(.3, 1.5, .6, 1), opacity .15s; }
     #hookPile img.on { opacity: 1; transform: none; }
     .burst { position: fixed; z-index: 60; width: 34px; pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .float { animation: none; } .item, .tile, .tile img { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .slide.on .slide-art, .tier-2::after { animation: none; } .slide, .item, .tile, .tile img { transition: none; } }
   </style>
 </head>
 <body class="overflow-x-clip bg-page text-ink min-h-screen pb-24 md:pb-10">
@@ -124,18 +154,48 @@
 
     <!-- HOME TAB -->
     <section id="tab-home" class="space-y-4 md:space-y-6">
-      <div class="relative overflow-hidden h-[186px] md:h-[380px] flex items-center" style="margin-inline: calc(50% - 50vw)">
-        <picture>
-          <source media="(min-width: 768px)" srcset="/img/ff/hero.webp" />
-          <img src="/img/ff/hero-m.webp" alt="" class="absolute inset-0 w-full h-full object-cover" />
-        </picture>
-        <div class="absolute inset-0" style="background: linear-gradient(90deg, #0d1220e6, #0d122000 62%)"></div>
+      <!-- Banner: three slides, changed by showSlide() -->
+      <div id="slides" class="relative overflow-hidden h-[316px] md:h-[460px]" style="margin-inline: calc(50% - 50vw)">
+        <div class="slide on">
+          <picture>
+            <source media="(min-width: 768px)" srcset="/img/ff/slide-1.webp" />
+            <img src="/img/ff/slide-1-m.webp" alt="" class="slide-art" />
+          </picture>
+          <div class="slide-text w-full max-w-5xl mx-auto px-4">
+            <img src="/img/ff/logo.webp" alt="Free Fire" width="760" height="110" class="w-[190px] md:w-[340px] h-auto mb-1.5 md:mb-3" />
+            <h1 class="slide-title">ডায়মন্ড টপআপ</h1>
+            <p class="font-bold">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</p>
+            <button type="button" onclick="goTo('categories')" class="brand-gradient display text-lg md:text-2xl px-6 md:px-8 h-12 md:h-14 mt-3">প্যাকেজ দেখুন</button>
+          </div>
+        </div>
+        <div class="slide ">
+          <picture>
+            <source media="(min-width: 768px)" srcset="/img/ff/slide-2.webp" />
+            <img src="/img/ff/slide-2-m.webp" alt="" class="slide-art" />
+          </picture>
+          <div class="slide-text w-full max-w-5xl mx-auto px-4">
+            <img src="/img/weekly.webp" alt="" class="w-16 md:w-28 mb-1" />
+            <h2 class="slide-title">উইকলি ও মান্থলি মেম্বারশিপ</h2>
+            <p id="weeklyFrom" class="font-bold"></p>
+            <button type="button" onclick="showStore('weekly'); goTo('categories')" class="brand-gradient display text-lg md:text-2xl px-6 md:px-8 h-12 md:h-14 mt-3">মেম্বারশিপ কিনুন</button>
+          </div>
+        </div>
+        <div class="slide ">
+          <picture>
+            <source media="(min-width: 768px)" srcset="/img/ff/slide-3.webp" />
+            <img src="/img/ff/slide-3-m.webp" alt="" class="slide-art" />
+          </picture>
+          <div class="slide-text w-full max-w-5xl mx-auto px-4">
+            <h2 class="slide-title">Free Fire ID কিনতে চান?</h2>
+            <p class="font-bold">বাংলাদেশ ও ইন্দোনেশিয়া সার্ভার</p>
+            <button type="button" onclick="goTo('idSale')" class="brand-gradient display text-lg md:text-2xl px-6 md:px-8 h-12 md:h-14 mt-3">ID দেখুন</button>
+          </div>
+        </div>
         <div id="embers" aria-hidden="true"></div>
-        <img src="/img/ff/gem-1.webp" alt="" class="float w-9 md:w-20 top-4 right-3 md:top-10 md:right-[14%]" />
-        <img src="/img/ff/gem-2.webp" alt="" class="float w-12 md:w-28 bottom-5 right-3 md:bottom-10 md:right-[8%]" style="animation-delay: -2s" />
-        <div class="relative z-10 w-full max-w-5xl mx-auto px-4">
-          <h1 class="text-[36px] md:text-[72px] leading-none" style="text-shadow: 0 2px 14px #0d1220"><img src="/img/ff/logo.webp" alt="Free Fire" width="760" height="110" class="w-[176px] md:w-[360px] h-auto mb-2 md:mb-4" /><span class="block max-w-[4.2em] text-brand">ডায়মন্ড টপআপ</span></h1>
-          <span class="inline-block bg-[#d9230f] text-white text-[13px] md:text-base font-bold px-3 py-0.5 mt-2">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
+        <div class="absolute z-20 bottom-0 right-2 md:right-8 flex">
+          <button type="button" class="dot on" aria-label="1" onclick="showSlide(0, true)"><i></i></button>
+          <button type="button" class="dot " aria-label="2" onclick="showSlide(1, true)"><i></i></button>
+          <button type="button" class="dot " aria-label="3" onclick="showSlide(2, true)"><i></i></button>
         </div>
       </div>
 
@@ -145,10 +205,11 @@
         <i class="fa-solid fa-chevron-right text-muted"></i>
       </button>
 
-      <!-- Game store: categories on the left, packages on the right. Filled by showStore() -->
-      <div id="categories" class="scroll-mt-20 -mx-4 md:mx-0 grid grid-cols-[88px_1fr] md:grid-cols-[190px_1fr] bg-card">
-        <div class="bg-deep"><div id="categoryGrid" class="sticky top-16"></div></div>
-        <div id="storeGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 p-2.5 md:p-4 content-start"></div>
+      <!-- Store: categories as pictures, packages below. Filled by showStore() -->
+      <div id="categories" class="scroll-mt-20">
+        <div id="categoryGrid" class="-mx-4 md:mx-0 px-4 md:px-0 flex md:grid md:grid-cols-7 gap-2.5 overflow-x-auto py-1.5"></div>
+        <div id="storeGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4 mt-3 md:mt-5"></div>
+        <p id="storeNote" class="text-[13px] text-muted mt-2 hidden"></p>
       </div>
       <p class="text-sm text-muted">bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
 
@@ -476,6 +537,15 @@
       ["ডায়মন্ড টপআপ", "Diamond top-up"],
       ["সাহায্য লাগবে? WhatsApp করুন", "Need help? Message us on WhatsApp"],
       ["প্যাকেজ লোড হয়নি। আবার চাপুন।", "Packages did not load. Tap again."],
+      ["প্যাকেজ দেখুন", "See packages"],
+      ["উইকলি ও মান্থলি মেম্বারশিপ", "Weekly & Monthly membership"],
+      ["৳{price} থেকে শুরু", "From ৳{price}"],
+      ["মেম্বারশিপ কিনুন", "Get membership"],
+      ["Free Fire ID কিনতে চান?", "Want a Free Fire ID?"],
+      ["বাংলাদেশ ও ইন্দোনেশিয়া সার্ভার", "Bangladesh and Indonesia servers"],
+      ["ID দেখুন", "See IDs"],
+      ["{save}% সাশ্রয়", "Save {save}%"],
+      ["সাশ্রয় হিসাব করা হয়েছে {gems} Diamond প্যাকের প্রতি ডায়মন্ডের দামের সাথে তুলনা করে।", "Savings are per diamond, compared with the {gems} Diamond pack."],
       ["পেস্ট", "Paste"],
       ["ঘরটি চেপে ধরে পেস্ট করুন।", "Press and hold the box, then paste."],
       ["প্যাকেজ বাছুন", "Choose a package"],
@@ -665,7 +735,7 @@
     function setLanguage(code) {
       lang = code;
       localStorage.setItem(LANG_KEY, code);
-      setTimeout(() => { renderHook(); renderBuyBar(); checkPlayerId(); });
+      setTimeout(() => { renderHook(); showStore(storeCategory); allPackages().then(renderWeeklyPrice, () => {}); renderBuyBar(); checkPlayerId(); });
       applyLanguage();
       // These include numbers or names inside the text, so draw them again.
       loadOrdersAndRender();
@@ -867,6 +937,29 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // True when the phone or computer is set to show less movement
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- Banner ----
+    let slide = 0, slideTimer;
+    function showSlide(n, byHand = false) {
+      const all = document.querySelectorAll('.slide');
+      slide = (n + all.length) % all.length;
+      all.forEach((el, i) => { el.classList.toggle('on', i === slide); el.inert = i !== slide; });
+      document.querySelectorAll('.dot').forEach((el, i) => el.classList.toggle('on', i === slide));
+      clearTimeout(slideTimer);
+      if (!calm && !byHand) slideTimer = setTimeout(() => showSlide(slide + 1), 5000);
+    }
+
+    function goTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    }
+
+    function renderWeeklyPrice(all) {
+      const prices = all.filter((p) => p.category === 'weekly').map((p) => Number(p.price));
+      document.getElementById('weeklyFrom').textContent = prices.length ? t('৳{price} থেকে শুরু', { price: Math.min(...prices) }) : '';
+    }
+
     // Every package, loaded once for the store and the slider
     let packagesLoading = null;
     function allPackages() {
@@ -876,8 +969,8 @@
 
     function renderCategories() {
       document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat) => `
-        <button type="button" data-cat="${cat.id}" onclick="showStore('${cat.id}')" class="rail">
-          <img src="/img/${cat.id}.webp" alt="" /> <span>${cat.badge}</span>
+        <button type="button" data-cat="${cat.id}" onclick="showStore('${cat.id}')" class="rail" style="background-image: url(/img/ff/${cat.id}.webp)">
+          <img src="/img/${cat.id}.webp" alt="" /><span>${cat.badge}</span>
         </button>
       `).join('');
       showStore('uid');
@@ -889,6 +982,9 @@
       document.querySelectorAll('.rail').forEach((b) => {
         b.classList.toggle('on', b.dataset.cat === catId);
         b.setAttribute('aria-pressed', String(b.dataset.cat === catId));
+        // Bring the chosen picture into view, without moving the page
+        const row = b.parentElement;
+        if (b.dataset.cat === catId) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
       });
       const grid = document.getElementById('storeGrid');
       const note = (text) => `<p class="col-span-full text-center text-sm text-muted py-10">${text}</p>`;
@@ -901,15 +997,32 @@
       if (storeCategory !== catId) return; // another category was tapped meanwhile
       if (!packs) grid.innerHTML = note('প্যাকেজ লোড হয়নি। আবার চাপুন।');
       else if (!packs.length) grid.innerHTML = note('এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।');
-      else grid.innerHTML = packs.map((p, i) => itemCard(p, i, packs.length, `buyPackage('${escapeHtml(p._id)}', '${escapeHtml(catId)}')`)).join('');
+      else grid.innerHTML = packs.map((p, i) => itemCard(p, i, packs, `buyPackage('${escapeHtml(p._id)}', '${escapeHtml(catId)}')`)).join('');
+      const first = packs && packs.find(gemCount);
+      const saving = first && packs.some((p) => saved(p, packs) >= 10);
+      const line = document.getElementById('storeNote');
+      line.classList.toggle('hidden', !saving);
+      if (saving) line.textContent = t('সাশ্রয় হিসাব করা হয়েছে {gems} Diamond প্যাকের প্রতি ডায়মন্ডের দামের সাথে তুলনা করে।', { gems: gemCount(first) });
+    }
+
+    const gemCount = (p) => Number((/^(\d+) Diamond$/i.exec(p.name) || [])[1]) || 0;
+
+    // Real saving per diamond, in percent, compared with the smallest pack of the list
+    function saved(p, packs) {
+      const first = packs.find(gemCount);
+      if (!first || !gemCount(p)) return 0;
+      return Math.floor((1 - p.price / gemCount(p) / (first.price / gemCount(first))) * 100);
     }
 
     // Small packages are blue, middle ones purple and big ones gold, like items in a game
-    function itemCard(p, index, count, onclick, className = '') {
-      const tier = Math.min(2, Math.floor((index * 3) / count));
+    function itemCard(p, index, packs, onclick, className = '') {
+      const tier = Math.min(2, Math.floor((index * 3) / packs.length));
+      const save = saved(p, packs);
       return `
         <button type="button" onclick="${onclick}" class="item tier-${tier} ${className}">
-          <span class="item-top">${packagePicture(p.category, p.name, index, count)}<span class="item-name">${packageName(p.name)}</span></span>
+          ${save >= 10 ? `<span class="item-save">${t('{save}% সাশ্রয়', { save })}</span>` : ''}
+          <span class="item-top">${packagePicture(p)}</span>
+          <span class="item-name">${packageName(p.name)}</span>
           <span class="item-price">৳${Number(p.price)}</span>
         </button>`;
     }
@@ -919,18 +1032,19 @@
       return gems ? `<b>${gems[1]}</b> Diamond` : escapeHtml(name);
     }
 
-    // A bigger package gets a bigger diamond.
-    function packagePicture(catId, name, index, count) {
-      const own = /week|month/i.test(name) ? 'weekly' : ['weekly', 'like', 'levelup'].includes(catId) ? catId : null;
-      const width = own ? 66 : 38 + Math.round((30 * index) / Math.max(1, count - 1));
-      return `<img src="/img/${own || `ff/gem-${index % 3 + 1}`}.webp" alt="" style="width: ${width}px" />`;
+    // More diamonds in the package, more diamonds in the picture
+    function packagePicture(p) {
+      const gems = gemCount(p);
+      const pile = [40, 80, 200, 400, 700].filter((n) => gems > n).length + 1;
+      const name = gems ? `pile-${pile}` : /week|month/i.test(p.name) ? 'weekly' : p.category;
+      return `<img src="/img/${name}.webp" alt="" />`;
     }
 
     async function openCategory(catId, fromBack = false) {
       state.selectedPackage = null;
       const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
       document.getElementById('prodTitle').textContent = cat.title;
-      document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #0d1220e6 30%, #0d122059), url(/img/ff/${cat.id}.webp)`;
+      document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #08060be6 30%, #08060b59), url(/img/ff/${cat.id}.webp)`;
       document.getElementById('prodIconBox').innerHTML = `<img src="/img/${cat.id}.webp" alt="" />`;
       document.getElementById('orderNeedAmount').textContent = '৳ 0';
       document.getElementById('packageGrid').innerHTML = '<div class="col-span-full text-center text-sm text-muted py-4">লোড হচ্ছে...</div>';
@@ -955,7 +1069,7 @@
       grid.classList.toggle('grid-cols-3', short);
       grid.classList.toggle('grid-cols-2', !short);
       grid.innerHTML = state.packages.map((p, i) =>
-        itemCard(p, i, state.packages.length, `selectPackage('${escapeHtml(p._id)}', this)`, 'pkg-btn')).join('');
+        itemCard(p, i, state.packages, `selectPackage('${escapeHtml(p._id)}', this)`, 'pkg-btn')).join('');
     }
 
     function selectPackage(id, btn) {
@@ -1184,11 +1298,11 @@
 
     // ---- Diamond slider. Every number comes from the real packages and prices. ----
     let hook = { packs: [], index: 0, touched: false };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     async function loadHook() {
       try {
         const all = await allPackages();
+        renderWeeklyPrice(all);
         const lists = ['uid', 'diamond'].map((c) => all.filter((p) => p.category === c));
         const seen = new Set();
         hook.packs = lists.flat()
@@ -1354,6 +1468,14 @@
       `<i class="ember" style="left: ${20 + (i * 37) % 78}%; animation-duration: ${4 + (i * 7) % 5}s; animation-delay: -${(i * 13) % 9}s"></i>`).join('');
     renderCategories();
     loadHook();
+    showSlide(0);
+    let touchX = 0;
+    const slides = document.getElementById('slides');
+    slides.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    slides.addEventListener('touchend', (e) => {
+      const move = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(move) > 45) showSlide(slide + (move < 0 ? 1 : -1), true);
+    }, { passive: true });
     document.getElementById('tab-product').addEventListener('input', renderBuyBar);
     setAuthMode('login');
     setAccount(null);
