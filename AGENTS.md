@@ -25,6 +25,8 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 | To change | Edit |
 |---|---|
 | Shop page: text, design, buttons, translations | `public/index.html` |
+| Colours of the shop | `tailwind.config` near the top of `public/index.html` |
+| Pictures: diamonds, hero, categories | `public/art.js` |
 | Admin page | `public/dsbd-secret-panel-8492.html` |
 | Orders, wallet, login and other server rules | `cloudflare/src/worker.js` |
 | Database tables | a **new** file in `cloudflare/migrations/` |
@@ -70,10 +72,11 @@ this `public/index.html` on it: its customers could no longer use their wallets.
 **Honesty**
 
 12. Recent Orders shows real orders only. Never add made-up orders, reviews or customer numbers.
+13. Do not add Free Fire characters, logos or screenshots. Garena owns them. Our pictures are original.
 
 **Tests**
 
-13. Never deploy when a test fails. Never delete or weaken a test to make it pass.
+14. Never deploy when a test fails. Never delete or weaken a test to make it pass.
 
 ## 4. Set up (once per computer)
 
