@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "store",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "../public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diamond-shop-bd",
+      // Not a password. Using another Cloudflare account? Run: npx wrangler d1 create diamond-shop-bd
+      "database_id": "52517c82-c058-4ebc-b4a3-b1b424c065c8",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
