@@ -81,7 +81,7 @@ test('approving a top-up twice pays once; rejecting pays nothing', async () => {
   const c = await newClient();
   const id = await fund(c, 50);
   assert.equal((await admin('POST', `/wallet/${id}/review`, { action: 'approve' })).status, 404);
-  const other = await call('POST', '/api/wallet/request', { amount: 70, senderNumber: '017', trxId: newTrx() }, as(c));
+  const other = await call('POST', '/api/wallet/request', { amount: 70, senderNumber: '01700000000', trxId: newTrx() }, as(c));
   await admin('POST', `/wallet/${other.data._id}/review`, { action: 'reject' });
   assert.equal(await balance(c), 50);
 });
@@ -91,10 +91,39 @@ test('a TrxID works once across orders and top-ups, in any letter case', async (
   const trx = newTrx() + 'A';
   assert.equal((await order(c, bkash(trx))).status, 201);
   assert.equal((await order(newGuest(), bkash(trx.toLowerCase()))).status, 409);
-  const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '017', trxId: trx }, as(c));
+  const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '01700000000', trxId: trx }, as(c));
   assert.equal(topUp.status, 409);
   // The refused order must have been rolled back.
   assert.equal((await call('GET', '/api/orders', null, as(c))).data.length, 1);
+});
+
+test('a bKash order needs a real mobile number and a numeric Player ID', async () => {
+  const buy = (extra) => order(newGuest(), { ...bkash(newTrx()), ...extra });
+  for (const senderNumber of ['abc', '017', '01200000000']) assert.equal((await buy({ senderNumber })).status, 400);
+  assert.equal((await buy({ playerId: 'abcde' })).status, 400);
+  const ok = await buy({ senderNumber: '+880 1700-000000', playerId: '১২৩৪৫৬৭' });
+  assert.equal(ok.status, 201);
+  assert.equal(ok.data.senderNumber, '01700000000');
+  assert.equal(ok.data.playerId, '1234567');
+});
+
+test('a rejected TrxID stays locked unless the owner releases it', async () => {
+  const reject = (id, extra) => admin('PATCH', `/orders/${id}/status`, { status: 'Rejected', ...extra });
+  const buy = (trxId) => order(newGuest(), bkash(trxId));
+
+  const locked = newTrx() + 'L';
+  const first = await buy(locked);
+  await reject(first.data._id);
+  assert.equal((await buy(locked)).status, 409);
+  // It cannot be released later: a rejected order is final.
+  assert.equal((await reject(first.data._id, { releaseTrx: true })).status, 409);
+  assert.equal((await buy(locked)).status, 409);
+
+  const released = newTrx() + 'R';
+  const second = await buy(released);
+  assert.equal((await reject(second.data._id, { releaseTrx: true })).status, 200);
+  assert.equal((await buy(released)).status, 201);
+  assert.equal((await buy(released)).status, 409);
 });
 
 test('rejecting a bKash order does not credit the wallet', async () => {
@@ -145,7 +174,7 @@ test('admin can add money to a known customer', async () => {
 test('bad amounts, packages and players are refused', async () => {
   const c = await newClient();
   for (const amount of [-50, 0, 9, 10.5, 'abc', 1e12]) {
-    const r = await call('POST', '/api/wallet/request', { amount, senderNumber: '017', trxId: newTrx() }, as(c));
+    const r = await call('POST', '/api/wallet/request', { amount, senderNumber: '01700000000', trxId: newTrx() }, as(c));
     assert.equal(r.status, 400, String(amount));
   }
   assert.equal((await order(c, { packageId: 'nope' })).status, 404);
@@ -262,7 +291,7 @@ test('guests can buy with bKash but not use the wallet', async () => {
   assert.equal((await order(g, bkash(newTrx()))).status, 201);
   assert.equal((await call('GET', '/api/orders', null, g)).data.length, 1);
   assert.equal((await order(g)).status, 401);
-  const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '017', trxId: newTrx() }, g);
+  const topUp = await call('POST', '/api/wallet/request', { amount: 50, senderNumber: '01700000000', trxId: newTrx() }, g);
   assert.equal(topUp.status, 401);
 });
 

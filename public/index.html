@@ -399,16 +399,26 @@
         </div>
 
         <div id="bkashDirectBox" class="hidden bg-[#35122a] border border-[#7d2653] rounded-lg p-3 mb-3 space-y-2 text-xs">
-          <p id="sendAmount" class="whitespace-pre-line font-bold text-[#ff8fc0] text-base"></p>
+          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">1.</span> <span>bKash অ্যাপে “Send Money” চাপুন, অথবা *247# ডায়াল করুন</span></p>
+          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">2.</span> <span>এই নম্বরটি কপি করে দিন</span></p>
           <div class="flex items-center justify-between bg-card pl-3 rounded-lg border border-[#7d2653]">
             <span class="font-bold text-ink text-lg">01767952819</span>
             <button type="button" onclick="copyText('01767952819')" class="bg-[#e2136e] text-white px-5 h-12 rounded-r-lg text-sm font-bold">Copy</button>
           </div>
-          <input id="orderSenderNumber" type="tel" autocomplete="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-[#7d2653] rounded-lg px-3" />
+          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">3.</span> <span>ঠিক এই পরিমাণ টাকা পাঠান</span></p>
+          <p id="sendHint" class="text-muted text-sm">আগে একটি প্যাকেজ সিলেক্ট করুন!</p>
+          <div id="sendAmountRow" class="hidden items-center justify-between bg-card pl-3 rounded-lg border border-[#7d2653]">
+            <span id="sendAmount" class="font-bold text-ink text-lg"></span>
+            <button type="button" onclick="copyText(String(state.selectedPackage.price))" class="bg-[#e2136e] text-white px-5 h-12 rounded-r-lg text-sm font-bold">Copy</button>
+          </div>
+          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">4.</span> <span>TrxID অথবা bKash-এর পুরো মেসেজ কপি করে এখানে পেস্ট করুন</span></p>
           <div class="flex gap-2">
             <input id="orderTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TrxID" class="flex-1 min-w-0 border border-[#7d2653] rounded-lg px-3" />
             <button type="button" onclick="pasteInto('orderTrxId')" class="border border-[#7d2653] rounded-lg px-4 text-sm font-bold">পেস্ট</button>
           </div>
+          <p id="orderTrxNote" class="hidden text-sm font-bold" role="status"></p>
+          <p class="text-muted text-[13px]">মেসেজ থেকে শুধু TrxID পাঠানো হয়, আপনার ব্যালেন্স পাঠানো হয় না।</p>
+          <input id="orderSenderNumber" type="tel" autocomplete="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-[#7d2653] rounded-lg px-3" />
         </div>
 
         <div class="text-xs text-ink/80 space-y-1 mb-3 bg-raise p-2.5 rounded-lg">
@@ -459,7 +469,11 @@
 
         <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
         <input id="addMoneySender" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
-        <input id="addMoneyTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <div class="flex gap-2">
+          <input id="addMoneyTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="bKash Transaction ID (TrxID)" class="flex-1 min-w-0 border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+          <button type="button" onclick="pasteInto('addMoneyTrxId')" class="border border-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
+        </div>
+        <p id="addMoneyTrxNote" class="hidden text-sm font-bold" role="status"></p>
         <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full bkash-pink text-white py-3 rounded-lg font-bold text-sm">Submit Add Money Request</button>
       </div>
 
@@ -640,7 +654,16 @@
       ["Player ID দিন", "Enter Player ID"],
       ["পেমেন্ট করুন", "Pay now"],
       ["TrxID দিন", "Enter TrxID"],
-      ["১. এই নম্বরে ৳{price} Send Money করুন।\n২. নিচে TrxID দিন।", "1. Send Money ৳{price} to this number.\n2. Enter the TrxID below."],
+      ["bKash অ্যাপে “Send Money” চাপুন, অথবা *247# ডায়াল করুন", "Tap “Send Money” in the bKash app, or dial *247#"],
+      ["এই নম্বরটি কপি করে দিন", "Copy this number and enter it"],
+      ["ঠিক এই পরিমাণ টাকা পাঠান", "Send exactly this amount"],
+      ["TrxID অথবা bKash-এর পুরো মেসেজ কপি করে এখানে পেস্ট করুন", "Copy the TrxID or the whole bKash message and paste it here"],
+      ["মেসেজ থেকে শুধু TrxID পাঠানো হয়, আপনার ব্যালেন্স পাঠানো হয় না।", "Only the TrxID is sent from your message, never your balance."],
+      ["✓ TrxID পাওয়া গেছে: {id}", "✓ TrxID found: {id}"],
+      ["মেসেজে টাকা ৳{paid}, কিন্তু দাম ৳{price}। মিলিয়ে নিন।", "The message shows ৳{paid}, but the price is ৳{price}. Please check."],
+      ["এই মেসেজের টাকা অন্য নম্বরে গেছে: {number}", "This message shows money sent to another number: {number}"],
+      ["পেমেন্ট ধাপ দেখুন", "See how to pay"],
+      ["সঠিক bKash নম্বর দিন (01XXXXXXXXX)।", "Enter a valid bKash number (01XXXXXXXXX)."],
       ["ডায়মন্ড যাবে এই ID-তে: {id}। মিলিয়ে নিন।", "Diamonds will go to this ID: {id}. Please check it."],
       ["কত ডায়মন্ড চান? স্লাইড করুন", "How many diamonds? Slide to choose"],
       ["{gems} Diamond প্যাকের চেয়ে প্রতি ডায়মন্ডে {save}% কম দাম", "{save}% cheaper per diamond than the {gems} pack"],
@@ -924,7 +947,67 @@
 
     // Accepts +880, spaces, dashes and Bangla digits.
     function cleanPhone(value) {
-      return value.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g, '').replace(/^\+?88(?=01)/, '');
+      return toDigits(value).replace(/[\s-]/g, '').replace(/^\+?88(?=01)/, '');
+    }
+
+    const SHOP_NUMBER = '01767952819';
+    const SENDER_KEY = 'dsbd_bkash_number';
+    const DRAFT_KEY = 'dsbd_order_draft';
+    const toDigits = (value) => value.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+    const cleanPlayerId = (value) => toDigits(value).replace(/\s/g, '');
+    const isPhone = (value) => /^01[3-9]\d{8}$/.test(value);
+    const isTrxId = (value) => /^[A-Z0-9]{6,20}$/i.test(value);
+
+    // Customers may paste bKash's whole message. Only the TrxID stays in the box, so nothing else is sent.
+    // The amount and number checks are hints: the owner still checks every payment in bKash.
+    function readPayment(input, note, price) {
+      const raw = input.value;
+      const found = raw.match(/Trx\s*ID\s*[:\-]?\s*([A-Z0-9]{6,20})/i);
+      if (!found) {
+        // Keep the note from the last paste until the customer changes the ID.
+        if (note.dataset.id !== raw.trim()) note.classList.add('hidden');
+        return null;
+      }
+      input.value = found[1].toUpperCase();
+      const amount = raw.match(/(?:Tk|৳)\.?\s*([\d,]+(?:\.\d+)?)/i);
+      const paid = amount ? Number(amount[1].replace(/,/g, '')) : null;
+      const to = raw.match(/\bto\s+(01\d{9})/i)?.[1];
+      let problem = '';
+      if (to && to !== SHOP_NUMBER) problem = t('এই মেসেজের টাকা অন্য নম্বরে গেছে: {number}', { number: to });
+      else if (price && paid !== null && paid < price) problem = t('মেসেজে টাকা ৳{paid}, কিন্তু দাম ৳{price}। মিলিয়ে নিন।', { paid, price });
+      note.textContent = problem || t('✓ TrxID পাওয়া গেছে: {id}', { id: input.value });
+      note.className = 'text-sm font-bold ' + (problem ? 'text-red-400' : 'text-emerald-300');
+      note.dataset.id = input.value;
+      return { paid };
+    }
+
+    // Leaving for the bKash app can reload this page on a phone, so keep what was chosen.
+    function saveDraft() {
+      if (currentTab !== 'product') return;
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        category: state.category,
+        packageId: state.selectedPackage?._id,
+        playerId: document.getElementById('playerIdInput').value,
+        trxId: document.getElementById('orderTrxId').value,
+        sender: document.getElementById('orderSenderNumber').value,
+        payMethod: state.payMethod
+      }));
+    }
+
+    async function restoreDraft() {
+      let draft = null;
+      try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch { /* nothing saved */ }
+      // Do nothing if the customer has already moved on while the page was loading.
+      if (!draft?.packageId || currentTab !== 'home') return;
+      await openCategory(draft.category);
+      const index = state.packages.findIndex((p) => String(p._id) === String(draft.packageId));
+      if (index < 0) return;
+      selectPayMethod(state.account ? draft.payMethod : 'bkash');
+      document.getElementById('playerIdInput').value = draft.playerId;
+      document.getElementById('orderTrxId').value = draft.trxId;
+      if (draft.sender) document.getElementById('orderSenderNumber').value = draft.sender;
+      selectPackage(draft.packageId, document.querySelectorAll('.pkg-btn')[index]);
+      checkPlayerId();
     }
 
     // Slow hashing happens here because the free server plan has too little CPU time for it.
@@ -1149,6 +1232,7 @@
     async function openCategory(catId, fromBack = false) {
       state.selectedPackage = null;
       const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+      state.category = cat.id;
       document.getElementById('prodTitle').textContent = cat.title;
       document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #08060be6 30%, #08060b59), url(/img/ff/${cat.id}.webp)`;
       document.getElementById('prodIconBox').innerHTML = `<img src="/img/${cat.id}.webp" alt="" />`;
@@ -1186,6 +1270,7 @@
       });
       document.getElementById('orderNeedAmount').textContent = '৳ ' + (state.selectedPackage ? Number(state.selectedPackage.price) : 0);
       renderBuyBar();
+      saveDraft();
       const input = document.getElementById('playerIdInput');
       if (innerWidth < 768 && !input.value) input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -1194,9 +1279,9 @@
     function missingStep() {
       const value = (id) => document.getElementById(id).value.trim();
       if (!state.selectedPackage) return ['প্যাকেজ বাছুন', 'packageGrid'];
-      if (value('playerIdInput').length < 5) return ['Player ID দিন', 'playerIdInput'];
-      if (state.payMethod === 'bkash' && !value('orderSenderNumber')) return ['পেমেন্ট করুন', 'orderSenderNumber'];
-      if (state.payMethod === 'bkash' && !value('orderTrxId')) return ['TrxID দিন', 'orderTrxId'];
+      if (!/^\d{5,20}$/.test(cleanPlayerId(value('playerIdInput')))) return ['Player ID দিন', 'playerIdInput'];
+      if (state.payMethod === 'bkash' && !isTrxId(value('orderTrxId'))) return [value('orderTrxId') ? 'TrxID দিন' : 'পেমেন্ট ধাপ দেখুন', 'orderTrxId'];
+      if (state.payMethod === 'bkash' && !isPhone(cleanPhone(value('orderSenderNumber')))) return ['পেমেন্ট করুন', 'orderSenderNumber'];
       return null;
     }
 
@@ -1205,9 +1290,10 @@
       document.getElementById('barName').textContent = pack ? pack.name : t('কোনো প্যাকেজ বাছা হয়নি');
       document.getElementById('barPrice').textContent = '৳' + (pack ? Number(pack.price) : 0);
       document.getElementById('barBtn').textContent = t((missingStep() || ['কিনুন'])[0]);
-      document.getElementById('sendAmount').textContent = pack
-        ? t('১. এই নম্বরে ৳{price} Send Money করুন।\n২. নিচে TrxID দিন।', { price: Number(pack.price) })
-        : t('আগে একটি প্যাকেজ সিলেক্ট করুন!');
+      document.getElementById('sendAmount').textContent = pack ? '৳' + Number(pack.price) : '';
+      document.getElementById('sendHint').classList.toggle('hidden', !!pack);
+      document.getElementById('sendAmountRow').classList.toggle('hidden', !pack);
+      document.getElementById('sendAmountRow').classList.toggle('flex', !!pack);
       document.getElementById('orderBalanceRow').classList.toggle('hidden', state.payMethod !== 'wallet');
       const reward = pack ? rewardFor(pack.price) : 0;
       const row = document.getElementById('orderRewardRow');
@@ -1221,16 +1307,18 @@
       if (!step) return placeOrder();
       const el = document.getElementById(step[1]);
       if (step[1] === 'packageGrid') return el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      const box = step[1] === 'orderSenderNumber' ? document.getElementById('bkashDirectBox') : el;
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       // First show the number to pay. Open the keyboard only for typing steps.
-      if (box === el) el.focus({ preventScroll: true });
+      const showSteps = step[0] === 'পেমেন্ট ধাপ দেখুন';
+      const box = showSteps ? document.getElementById('bkashDirectBox') : el;
+      box.scrollIntoView({ behavior: 'smooth', block: showSteps ? 'start' : 'center' });
+      if (!showSteps) el.focus({ preventScroll: true });
     }
 
     async function pasteInto(id) {
       const input = document.getElementById(id);
       try {
-        input.value = (await navigator.clipboard.readText()).trim().slice(0, 40);
+        // bKash messages are longer than an ID, and are cut down to the TrxID right after.
+        input.value = (await navigator.clipboard.readText()).trim().slice(0, id.endsWith('TrxId') ? 500 : 40);
         input.dispatchEvent(new Event('input', { bubbles: true }));
       } catch {
         input.focus();
@@ -1240,9 +1328,9 @@
 
     // This cannot look up the player's name, so it asks the customer to compare the ID.
     function checkPlayerId() {
-      const pid = document.getElementById('playerIdInput').value.trim();
+      const pid = cleanPlayerId(document.getElementById('playerIdInput').value);
       const msg = document.getElementById('playerCheckMsg');
-      const ok = /^\d{5,}$/.test(pid);
+      const ok = /^\d{5,20}$/.test(pid);
       msg.textContent = ok ? t('ডায়মন্ড যাবে এই ID-তে: {id}। মিলিয়ে নিন।', { id: pid }) : t('সঠিক Player ID দিন!');
       msg.className = 'text-sm mt-2 font-semibold ' + (!pid ? 'hidden' : ok ? 'text-emerald-300' : 'text-red-400');
     }
@@ -1267,25 +1355,33 @@
 
     async function placeOrder() {
       if (!state.selectedPackage) return showToast('আগে একটি প্যাকেজ সিলেক্ট করুন!');
-      const playerId = document.getElementById('playerIdInput').value.trim();
-      if (playerId.length < 5) return showToast('সঠিক Player ID লিখুন!');
+      const playerId = cleanPlayerId(document.getElementById('playerIdInput').value);
+      if (!/^\d{5,20}$/.test(playerId)) return showToast('সঠিক Player ID লিখুন!');
       if (state.payMethod === 'wallet' && !state.account) return askLogin('product');
+      const senderNumber = cleanPhone(document.getElementById('orderSenderNumber').value);
+      const trxId = document.getElementById('orderTrxId').value.trim();
+      if (state.payMethod === 'bkash') {
+        if (!isTrxId(trxId)) return showToast('সঠিক bKash Transaction ID দিন।');
+        if (!isPhone(senderNumber)) return showToast('সঠিক bKash নম্বর দিন (01XXXXXXXXX)।');
+      }
 
       const payload = {
         packageId: state.selectedPackage._id,
         playerId,
         paymentMethod: state.payMethod === 'bkash' ? 'bKash' : 'Wallet',
-        senderNumber: document.getElementById('orderSenderNumber').value.trim(),
-        trxId: document.getElementById('orderTrxId').value.trim()
+        senderNumber,
+        trxId
       };
 
       const buttons = ['placeOrderBtn', 'barBtn'].map((id) => document.getElementById(id));
       buttons.forEach((b) => { b.disabled = true; });
       try {
         await apiFetch('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
+        if (payload.paymentMethod === 'bKash') localStorage.setItem(SENDER_KEY, senderNumber);
+        sessionStorage.removeItem(DRAFT_KEY);
         document.getElementById('playerIdInput').value = '';
-        document.getElementById('orderSenderNumber').value = '';
         document.getElementById('orderTrxId').value = '';
+        document.getElementById('orderTrxNote').classList.add('hidden');
         await Promise.all([loadWallet(), loadOrdersAndRender()]);
         const done = state.orders[0];
         switchTab('orders');
@@ -1303,17 +1399,20 @@
 
     async function submitAddMoney() {
       const amount = Number(document.getElementById('addMoneyAmount').value);
-      const senderNumber = document.getElementById('addMoneySender').value.trim();
+      const senderNumber = cleanPhone(document.getElementById('addMoneySender').value);
       const trxId = document.getElementById('addMoneyTrxId').value.trim();
       if (!amount || amount < 10) return showToast('সর্বনিম্ন ১০ টাকা দিন!');
       if (!senderNumber || !trxId) return showToast('bKash নম্বর ও TrxID দিন!');
+      if (!isTrxId(trxId)) return showToast('সঠিক bKash Transaction ID দিন।');
+      if (!isPhone(senderNumber)) return showToast('সঠিক bKash নম্বর দিন (01XXXXXXXXX)।');
 
       const btn = document.getElementById('addMoneyBtn');
       btn.disabled = true;
       try {
         await apiFetch('/api/wallet/request', { method: 'POST', body: JSON.stringify({ amount, senderNumber, trxId }) });
+        localStorage.setItem(SENDER_KEY, senderNumber);
         document.getElementById('addMoneyAmount').value = '';
-        document.getElementById('addMoneySender').value = '';
+        document.getElementById('addMoneyTrxNote').classList.add('hidden');
         document.getElementById('addMoneyTrxId').value = '';
         await loadWallet();
         showToast('Add Money রিকোয়েস্ট পাঠানো হয়েছে!');
@@ -1619,11 +1718,21 @@
       const move = e.changedTouches[0].clientX - touchX;
       if (Math.abs(move) > 45) showSlide(slide + (move < 0 ? 1 : -1), true);
     }, { passive: true });
-    document.getElementById('tab-product').addEventListener('input', renderBuyBar);
+    document.getElementById('orderTrxId').addEventListener('input', (e) =>
+      readPayment(e.target, document.getElementById('orderTrxNote'), Number(state.selectedPackage?.price || 0)));
+    document.getElementById('addMoneyTrxId').addEventListener('input', (e) => {
+      const amount = document.getElementById('addMoneyAmount');
+      const read = readPayment(e.target, document.getElementById('addMoneyTrxNote'), Number(amount.value));
+      if (read?.paid && !amount.value) amount.value = Math.floor(read.paid);
+    });
+    document.getElementById('tab-product').addEventListener('input', () => { renderBuyBar(); saveDraft(); });
+    ['orderSenderNumber', 'addMoneySender'].forEach((id) => {
+      document.getElementById(id).value = localStorage.getItem(SENDER_KEY) || '';
+    });
     setAuthMode('login');
     setAccount(null);
     switchTab('home');
-    loadAccount();
+    loadAccount().then(restoreDraft);
     loadWallet();
     loadOrdersAndRender();
     loadRecentOrders();

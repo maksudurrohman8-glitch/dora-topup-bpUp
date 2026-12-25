@@ -58,11 +58,16 @@ function parseAmount(value, min, message) {
   return amount;
 }
 
+// Accepts Bangla digits and spaces, as customers type them.
+const toDigits = (value) =>
+  String(value ?? '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\s/g, '');
+
 function parsePayment(body) {
-  const sender = text(body.senderNumber, 20);
+  const sender = toDigits(body.senderNumber).replace(/-/g, '').replace(/^\+?88(?=01)/, '');
   const trxId = String(body.trxId ?? '').trim().toUpperCase();
   if (!sender || !trxId) throw new HttpError(400, 'bKash নম্বর এবং Transaction ID দিন।');
   if (!/^[A-Z0-9]{6,20}$/.test(trxId)) throw new HttpError(400, 'সঠিক bKash Transaction ID দিন।');
+  if (!/^01[3-9]\d{8}$/.test(sender)) throw new HttpError(400, 'সঠিক bKash নম্বর দিন (01XXXXXXXXX)।');
   return { sender, trxId };
 }
 
@@ -343,8 +348,8 @@ async function recentOrders({ env }) {
 
 async function createOrder({ request, env }) {
   const body = await readBody(request);
-  const playerId = text(body.playerId, 40);
-  if (playerId.length < 5) throw new HttpError(400, 'সঠিক Player ID দিন।');
+  const playerId = toDigits(body.playerId);
+  if (!/^\d{5,20}$/.test(playerId)) throw new HttpError(400, 'সঠিক Player ID দিন।');
   if (!['bKash', 'Wallet'].includes(body.paymentMethod)) throw new HttpError(400, 'সঠিক পেমেন্ট মেথড দিন।');
 
   const method = body.paymentMethod;
@@ -458,14 +463,14 @@ async function overview({ env }) {
 }
 
 async function setOrderStatus({ request, env, id }) {
-  const { status } = await readBody(request);
+  const { status, releaseTrx } = await readBody(request);
   if (!ORDER_STATUSES.includes(status)) throw new HttpError(400, 'অবৈধ স্ট্যাটাস।');
 
   // Rejected is final. The new ref proves that this call did the rejecting, so a refund happens once.
   // The reward works the same way: paid the first time an order is completed, and taken back if that
   // order is rejected later (never below zero, when the customer has already spent it).
   const ref = crypto.randomUUID();
-  const [updated, , , , saved] = await env.DB.batch([
+  const [updated, , , , , saved] = await env.DB.batch([
     env.DB.prepare(
       `UPDATE orders SET status = ?1,
          refund_ref = CASE WHEN ?1 = 'Rejected' AND payment_method = 'Wallet' THEN ?2 END,
@@ -490,6 +495,12 @@ async function setOrderStatus({ request, env, id }) {
              WHERE id = ? AND reward_ref = ? AND status = 'Rejected' AND reward_paisa > 0) AS o
        WHERE wallets.client_id = o.client_id`
     ).bind(id, ref),
+    // Only when the owner asks, for money that was not refunded: the customer can then use that
+    // bKash payment for a new order. reward_ref = ref proves that this call did the rejecting.
+    env.DB.prepare(
+      `DELETE FROM used_trx WHERE used_for = 'order' AND ref_id = ?1 AND ?3 = 1
+       AND EXISTS (SELECT 1 FROM orders WHERE id = ?1 AND reward_ref = ?2 AND status = 'Rejected')`
+    ).bind(id, ref, releaseTrx === true ? 1 : 0),
     env.DB.prepare(`SELECT ${ORDER_COLS} FROM orders WHERE id = ?`).bind(id)
   ]);
   if (!saved.results.length) throw new HttpError(404, 'অর্ডার পাওয়া যায়নি।');
