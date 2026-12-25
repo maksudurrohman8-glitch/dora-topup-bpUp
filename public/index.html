@@ -82,6 +82,27 @@
     .tier-0 { --tier: #2f7fe0; --glow: #1f5fb8; }
     .tier-1 { --tier: #a24df0; --glow: #6a2bb0; }
     .tier-2 { --tier: #f0a010; --glow: #a8620a; }
+    .rays { background: radial-gradient(circle at 78% 24%, #6a2bb0, #18131f 62%); }
+    .rays > * { position: relative; }
+    .rays::before { content: ''; position: absolute; left: 78%; top: 24%; width: 640px; height: 640px; margin: -320px; background: repeating-conic-gradient(#ffffff14 0 9deg, #fff0 9deg 24deg); -webkit-mask: radial-gradient(#000, #0000 66%); mask: radial-gradient(#000, #0000 66%); }
+    .how { display: flex; align-items: center; gap: 14px; background: #18131f; border-left: 4px solid #ffa000; padding: 12px 14px; }
+    .how img { width: 74px; height: 58px; object-fit: contain; flex-shrink: 0; }
+    /* Orders */
+    .order { background: #18131f; border: 1px solid #3a2f47; border-left: 4px solid #ffc21a; padding: 14px; }
+    .order.good { border-left-color: #10b981; }
+    .order.bad { border-left-color: #ef4444; }
+    .order img { max-width: 100%; max-height: 100%; }
+    .track { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; font-size: 13px; line-height: 1.25; text-align: center; color: #b9aec6; }
+    .track li { position: relative; } .track li + li::before { z-index: 0; }
+    .track li + li::before { content: ''; position: absolute; top: 14px; right: 50%; width: 100%; height: 4px; background: #3a2f47; }
+    .track i { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0 auto 5px; border-radius: 50%; background: #3a2f47; color: #fff; font-style: normal; font-weight: 700; }
+    .track .done, .track .now { color: #fff; font-weight: 700; }
+    .track .done i { background: #059669; }
+    .track .done + li::before { background: #059669; }
+    .track .now i { background: #ffc21a; color: #160900; animation: pulse 1.6s ease-out infinite; }
+    @keyframes pulse { from { box-shadow: 0 0 0 0 #ffc21a99; } to { box-shadow: 0 0 0 14px #ffc21a00; } }
+    #orderDone::backdrop { background: #000c; }
+    #donePicture img { height: 100%; }
     /* Smaller boxes on the order page */
     #packageGrid .item-top { height: 78px; padding-top: 18px; }
     #packageGrid .item-name { font-size: 13px; }
@@ -112,7 +133,7 @@
     #hookPile img { position: absolute; width: 34px; opacity: 0; transform: translateY(-60px); transition: transform .3s cubic-bezier(.3, 1.5, .6, 1), opacity .15s; }
     #hookPile img.on { opacity: 1; transform: none; }
     .burst { position: fixed; z-index: 60; width: 34px; pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .slide.on .slide-art, .tier-2::after { animation: none; } .slide, .item, .tile, .tile img { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .slide.on .slide-art, .tier-2::after, .track .now i { animation: none; } .slide, .item, .tile, .tile img { transition: none; } }
   </style>
 </head>
 <body class="overflow-x-clip bg-page text-ink min-h-screen pb-24 md:pb-10">
@@ -214,8 +235,8 @@
       <p class="text-sm text-muted">bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
 
       <!-- Hook: slide to choose an amount. Filled by loadHook() -->
-      <div id="hook" class="w-full md:p-6 bg-card border border-line rounded-lg px-4 py-3">
-        <label for="hookRange" class="block text-sm font-bold">কত ডায়মন্ড চান? স্লাইড করুন</label>
+      <div id="hook" class="rays relative overflow-hidden w-full md:p-6 border-2 border-brand px-4 py-4">
+        <label for="hookRange" class="relative block display text-2xl leading-tight">কত ডায়মন্ড চান? স্লাইড করুন</label>
         <div class="flex items-end justify-between h-[66px] md:h-[84px]">
           <div class="display leading-none whitespace-nowrap"><span id="hookCount" class="text-6xl text-brand">0</span> <span class="text-xl">Diamond</span></div>
           <div id="hookPile" aria-hidden="true" class="relative w-[130px] h-[80px] shrink-0 origin-bottom-right max-[345px]:scale-[.65] max-[345px]:-ml-12"></div>
@@ -250,16 +271,34 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 items-start">
+      <!-- How to buy -->
+      <div class="pt-3">
+        <h2 class="text-4xl leading-tight mb-3">কীভাবে কিনবেন</h2>
+        <div class="grid md:grid-cols-3 gap-2.5 md:gap-4">
+          <div class="how">
+            <img src="/img/pile-4.webp" alt="" loading="lazy" />
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">1.</span> <span>প্যাকেজ বাছুন</span></h3><p class="text-sm text-muted">যত বড় প্যাকেজ, তত বেশি ডায়মন্ড</p></div>
+          </div>
+          <div class="how">
+            <img src="/img/uid.webp" alt="" loading="lazy" />
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">2.</span> <span>Player ID দিন</span></h3><p class="text-sm text-muted">গেমের প্রোফাইল থেকে কপি করুন</p></div>
+          </div>
+          <div class="how">
+            <img src="/img/weeklylite.webp" alt="" loading="lazy" />
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">3.</span> <span>bKash-এ পেমেন্ট করুন</span></h3><p class="text-sm text-muted">Send Money করে TrxID দিন, তারপর অর্ডার লাইভ দেখুন</p></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Recent Orders -->
-      <div class="bg-card rounded-lg p-4 border border-line">
+      <div id="recentBox" class="hidden bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-[#35122a] text-[#ff8fc0] flex items-center justify-center">
               <i class="fa-solid fa-bag-shopping"></i>
             </div>
             <div>
-              <h3 class="font-bold text-ink text-sm leading-none">Recent Orders</h3>
+              <h3 class="display text-2xl leading-none">Recent Orders</h3>
               <span id="recentLiveBadge" class="hidden text-[13px] text-emerald-300 font-semibold items-center gap-1 mt-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live
               </span>
@@ -270,28 +309,23 @@
           </button>
         </div>
         <div id="recentOrdersList" class="space-y-2.5"></div>
-        <div id="starterPackages" class="hidden mt-3 pt-3 border-t border-line">
-          <div class="text-xs font-bold text-ink mb-2">আমাদের প্যাকেজ</div>
-          <div id="starterPackagesList" class="space-y-2"></div>
-        </div>
       </div>
 
-      <!-- Contact Us -->
-      <div class="bg-card rounded-lg p-4 border border-line space-y-2.5">
-        <h3 class="font-bold text-ink text-sm">Contact Us</h3>
-        <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-          <i class="fa-brands fa-whatsapp text-2xl text-emerald-500"></i>
-          <div>
-            <div class="text-xs font-bold text-ink">WhatsApp HelpLine <i class="fa-solid fa-circle-check text-blue-500 text-[12px]"></i></div>
-            <div class="text-[13px] text-muted">+880 1767-952819 (সকাল ৮টা থেকে রাত ১২টা)</div>
-          </div>
-        </a>
-        <div class="text-center text-[13px] text-muted pt-1">
-          © 2026 Diamond Shop BD • Payment: bKash Only (01767952819)
-        </div>
-        <div class="text-center text-[13px] text-muted">Diamond Shop BD একটি স্বাধীন দোকান। Garena-এর সাথে এর কোনো সম্পর্ক নেই।</div>
-      </div>
-      </div>
+
+      <!-- Help -->
+      <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="tile relative flex items-end h-52 md:h-64 overflow-hidden border border-line">
+        <img src="/img/ff/help.webp" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[50%_15%]" />
+        <span class="absolute inset-0" style="background: linear-gradient(90deg, #0c0910f0 20%, #0c091000 85%)"></span>
+        <span class="relative p-4 md:p-6">
+          <span class="block display text-3xl md:text-4xl leading-none">সাহায্য লাগবে?</span>
+          <span class="block text-sm md:text-base mt-1">সকাল ৮টা থেকে রাত ১২টা</span>
+          <span class="step inline-block bg-emerald-600 text-white font-bold px-5 py-3 mt-3"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp করুন</span></span>
+        </span>
+      </a>
+      <p class="text-center text-[13px] text-muted">
+        <span>© 2026 Diamond Shop BD • Payment: bKash Only (01767952819)</span><br />
+        <span>Diamond Shop BD একটি স্বাধীন দোকান। Garena-এর সাথে এর কোনো সম্পর্ক নেই।</span>
+      </p>
     </section>
 
     <!-- PRODUCT ORDER TAB -->
@@ -514,6 +548,21 @@
     <button type="button" id="barBtn" onclick="nextStep()" class="brand-gradient display text-lg h-12 px-6 disabled:opacity-50"></button>
   </div>
 
+  <!-- Shown after an order is placed -->
+  <dialog id="orderDone" class="bg-card text-ink w-[min(92vw,400px)] p-0 border-2 border-brand text-center overflow-hidden">
+    <div class="relative h-44">
+      <img src="/img/ff/win.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+      <span class="absolute inset-0" style="background: linear-gradient(#18131f00 40%, #18131f)"></span>
+    </div>
+    <div class="relative -mt-14 px-5 pb-5">
+      <div id="donePicture" class="h-24 flex justify-center"></div>
+      <h2 class="text-4xl text-brand leading-tight mt-1">অর্ডার হয়ে গেছে!</h2>
+      <p id="doneText" class="font-bold mt-1"></p>
+      <p class="text-sm text-muted mt-2">আমরা পেমেন্ট চেক করছি। অর্ডারের অবস্থা লাইভ দেখতে পারবেন।</p>
+      <button type="button" onclick="document.getElementById('orderDone').close()" class="brand-gradient display text-xl w-full h-14 mt-4">অর্ডার লাইভ দেখুন</button>
+    </div>
+  </dialog>
+
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-ink text-page text-sm font-bold px-4 py-2.5 rounded-full shadow-xl hidden z-50"></div>
 
   <script>
@@ -546,6 +595,22 @@
       ["ID দেখুন", "See IDs"],
       ["{save}% সাশ্রয়", "Save {save}%"],
       ["সাশ্রয় হিসাব করা হয়েছে {gems} Diamond প্যাকের প্রতি ডায়মন্ডের দামের সাথে তুলনা করে।", "Savings are per diamond, compared with the {gems} Diamond pack."],
+      ["কীভাবে কিনবেন", "How to buy"],
+      ["যত বড় প্যাকেজ, তত বেশি ডায়মন্ড", "Bigger packages give more diamonds"],
+      ["গেমের প্রোফাইল থেকে কপি করুন", "Copy it from your game profile"],
+      ["bKash-এ পেমেন্ট করুন", "Pay by bKash"],
+      ["Send Money করে TrxID দিন, তারপর অর্ডার লাইভ দেখুন", "Send Money, enter the TrxID, then follow your order live"],
+      ["সাহায্য লাগবে?", "Need help?"],
+      ["সকাল ৮টা থেকে রাত ১২টা", "8 AM to 12 midnight"],
+      ["WhatsApp করুন", "Message on WhatsApp"],
+      ["অর্ডার হয়ে গেছে!", "Order placed!"],
+      ["আমরা পেমেন্ট চেক করছি। অর্ডারের অবস্থা লাইভ দেখতে পারবেন।", "We are checking your payment. You can follow the order live."],
+      ["অর্ডার লাইভ দেখুন", "Follow my order"],
+      ["পেমেন্ট চেক", "Payment check"],
+      ["ডায়মন্ড পাঠানো", "Sending diamonds"],
+      ["সম্পন্ন", "Delivered"],
+      ["অর্ডারটি বাতিল হয়েছে। টাকা পাঠিয়ে থাকলে WhatsApp-এ জানান।", "This order was rejected. If you sent money, tell us on WhatsApp."],
+      ["আপনার ডায়মন্ড পাঠানো হয়েছে!", "Your diamonds have been sent!"],
       ["পেস্ট", "Paste"],
       ["ঘরটি চেপে ধরে পেস্ট করুন।", "Press and hold the box, then paste."],
       ["প্যাকেজ বাছুন", "Choose a package"],
@@ -571,7 +636,6 @@
       ["টপআপ", "TOPUP"],
       ["সাম্প্রতিক অর্ডার", "Recent Orders"],
       ["লাইভ", "Live"],
-      ["আমাদের প্যাকেজ", "Our packages"],
       ["কিনুন", "Buy"],
       ["যোগাযোগ করুন", "Contact Us"],
       ["WhatsApp হেল্পলাইন", "WhatsApp HelpLine"],
@@ -961,6 +1025,7 @@
     }
 
     // Every package, loaded once for the store and the slider
+    let packageList = null;
     let packagesLoading = null;
     function allPackages() {
       packagesLoading ||= apiFetch('/api/packages').catch((err) => { packagesLoading = null; throw err; });
@@ -1176,9 +1241,12 @@
         document.getElementById('orderSenderNumber').value = '';
         document.getElementById('orderTrxId').value = '';
         await Promise.all([loadWallet(), loadOrdersAndRender()]);
-        showToast('অর্ডার সফলভাবে জমা হয়েছে!');
+        const done = state.orders[0];
         switchTab('orders');
-        burst(document.getElementById('toast') || document.body, 24);
+        document.getElementById('donePicture').innerHTML = orderPicture(done);
+        document.getElementById('doneText').textContent = `${done.packageName} • ID ${done.playerId}`;
+        document.getElementById('orderDone').showModal();
+        burst(document.getElementById('donePicture'), 24);
       } catch (err) {
         showToast(err.message);
       } finally {
@@ -1250,6 +1318,7 @@
         // Leave the list empty if the feed cannot be loaded.
       }
       const badge = document.getElementById('recentLiveBadge');
+      document.getElementById('recentBox').classList.toggle('hidden', !recent.length);
       badge.classList.toggle('hidden', !recent.length);
       badge.classList.toggle('flex', recent.length > 0);
       document.getElementById('recentOrdersList').innerHTML = recent.length
@@ -1263,27 +1332,6 @@
             </div>
           `).join('')
         : '<div class="text-xs text-muted text-center py-3">এখনো কোনো অর্ডার নেই।</div>';
-      showStarterPackages(recent.length < 3);
-    }
-
-    // While there are few orders, offer some packages in the same box.
-    async function showStarterPackages(show) {
-      const box = document.getElementById('starterPackages');
-      let packages = [];
-      if (show) {
-        try {
-          packages = (await apiFetch('/api/packages?category=diamond')).slice(0, 3);
-        } catch {
-          // Hide the box if packages cannot be loaded.
-        }
-      }
-      box.classList.toggle('hidden', !packages.length);
-      document.getElementById('starterPackagesList').innerHTML = packages.map((p) => `
-        <div class="flex items-center justify-between">
-          <div class="text-xs font-bold text-ink">${escapeHtml(p.name)} <span class="text-brand">৳${Number(p.price)}</span></div>
-          <button type="button" onclick="buyPackage('${escapeHtml(p._id)}')" class="brand-gradient text-sm font-bold px-5 h-10">Buy</button>
-        </div>
-      `).join('');
     }
 
     async function buyPackage(id, category = 'diamond') {
@@ -1381,7 +1429,8 @@
         gem.className = 'burst';
         gem.style.left = box.left + box.width / 2 - 17 + 'px';
         gem.style.top = box.top + box.height / 2 - 17 + 'px';
-        document.body.append(gem);
+        // An open popup covers everything else, so put the diamonds inside it
+        (document.querySelector('dialog[open]') || document.body).append(gem);
         const x = (Math.random() - .5) * 340, y = -80 - Math.random() * 200;
         gem.animate([
           { transform: 'none', opacity: 1 },
@@ -1411,28 +1460,64 @@
       };
     }
 
+    function orderPicture(o) {
+      const pack = (packageList || []).find((p) => p._id === o.packageId);
+      return packagePicture({ name: o.packageName, category: pack ? pack.category : 'gem' });
+    }
+
+    // One order with its three steps: payment check, sending, delivered
+    function orderCard(o) {
+      const at = { Pending: 0, Processing: 1, Completed: 3 }[o.status] ?? 0;
+      const rejected = o.status === 'Rejected';
+      const steps = ['পেমেন্ট চেক', 'ডায়মন্ড পাঠানো', 'সম্পন্ন'];
+      return `
+        <div class="order ${rejected ? 'bad' : at === 3 ? 'good' : ''}">
+          <div class="flex items-center gap-3">
+            <span class="w-20 h-16 shrink-0 flex items-center justify-center">${orderPicture(o)}</span>
+            <div class="flex-1 min-w-0">
+              <div class="display text-2xl leading-tight">${escapeHtml(o.packageName)}</div>
+              <div class="text-sm text-muted">ID ${escapeHtml(o.playerId)}</div>
+            </div>
+            <div class="display text-2xl text-brand">৳${Number(o.price)}</div>
+          </div>
+          ${rejected ? `
+            <p class="text-sm font-bold text-red-300 mt-3">${t('অর্ডারটি বাতিল হয়েছে। টাকা পাঠিয়ে থাকলে WhatsApp-এ জানান।')}</p>
+            <a href="https://wa.me/8801767952819?text=${encodeURIComponent('Order #' + o.orderCode)}" target="_blank" rel="noopener noreferrer" class="tap font-bold text-emerald-300"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>` : `
+            <ol class="track">${steps.map((label, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><i>${i < at ? '✓' : i + 1}</i>${t(label)}</li>`).join('')}</ol>`}
+          <div class="text-[13px] text-muted mt-3 pt-2 border-t border-line flex flex-wrap justify-between gap-x-3">
+            <span>#${escapeHtml(o.orderCode)} • ${timeAgo(o.createdAt)}</span>
+            <span>${escapeHtml(o.paymentMethod)}${o.trxId ? ' • ' + escapeHtml(o.trxId) : ''}</span>
+          </div>
+        </div>`;
+    }
+
+    // While an order is open on the orders page, look for news every 15 seconds.
+    setInterval(async () => {
+      const open = state.orders.filter((o) => o.status === 'Pending' || o.status === 'Processing');
+      if (currentTab !== 'orders' || document.hidden || !open.length) return;
+      await loadOrdersAndRender();
+      const finished = state.orders.find((o) => o.status === 'Completed' && open.some((x) => x._id === o._id));
+      if (!finished) return;
+      showToast('আপনার ডায়মন্ড পাঠানো হয়েছে!');
+      burst(document.getElementById('toast'), 20);
+    }, 15000);
+
     async function loadOrdersAndRender() {
       try {
         state.orders = await apiFetch('/api/orders');
       } catch {
         state.orders = [];
       }
+      packageList = await allPackages().catch(() => null); // for the pictures
 
       renderBuyAgain();
       document.getElementById('myOrdersList').innerHTML = state.orders.length
-        ? state.orders.map((o) => `
-            <div class="bg-card rounded-lg p-4 border border-line space-y-2 text-xs">
-              <div class="flex items-center justify-between border-b border-line pb-2">
-                <span class="font-bold text-ink text-sm">${t('Order')} #${escapeHtml(o.orderCode)}</span>
-                ${statusBadge(o.status)}
-              </div>
-              <div class="flex justify-between"><span class="text-muted">Package</span><span class="font-bold">${escapeHtml(o.packageName)}</span></div>
-              <div class="flex justify-between"><span class="text-muted">Total Price</span><span class="font-bold text-brand">৳${Number(o.price)}.00</span></div>
-              <div class="flex justify-between"><span class="text-muted">Player ID</span><span class="font-bold">${escapeHtml(o.playerId)}</span></div>
-              <div class="flex justify-between"><span class="text-muted">Payment</span><span class="font-mono">${escapeHtml(o.paymentMethod)} ${o.trxId ? '• ' + escapeHtml(o.trxId) : ''}</span></div>
-            </div>
-          `).join('')
-        : '<div class="bg-card rounded-lg p-6 text-center text-sm text-muted">কোনো অর্ডার পাওয়া যায়নি।</div>';
+        ? state.orders.map(orderCard).join('')
+        : `<div class="bg-card border border-line p-6 text-center">
+            <img src="/img/pile-6.webp" alt="" class="w-40 mx-auto" />
+            <p class="display text-2xl mt-3">কোনো অর্ডার পাওয়া যায়নি।</p>
+            <button type="button" onclick="switchTab('home'); goTo('categories')" class="brand-gradient display text-lg px-8 h-12 mt-4">প্যাকেজ দেখুন</button>
+          </div>`;
 
       const totalSpend = state.orders.filter((o) => o.status !== 'Rejected').reduce((s, o) => s + Number(o.price || 0), 0);
       document.getElementById('statOrdersCount').textContent = state.orders.length;

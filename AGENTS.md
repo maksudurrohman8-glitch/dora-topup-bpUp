@@ -26,7 +26,10 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 |---|---|
 | Shop page: text, design, buttons, translations | `public/index.html` |
 | Colours of the shop | `tailwind.config` near the top of `public/index.html` |
-| Pictures | `public/img/`: `ff/` holds the Free Fire art: `logo.webp`, `slide-1.webp` to `slide-3.webp` (home banner on computers), the same with `-m` (phones), `id-bd.webp`, `id-indo.webp` and one order-page background per category. `pile-1.webp` to `pile-6.webp` are the diamonds on packages (our own art). `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
+| Pictures | `public/img/`: `ff/` holds the Free Fire art: `logo.webp`, `slide-1.webp` to `slide-3.webp` (home banner on computers), the same with `-m` (phones), `help.webp` (help banner), `win.webp` (order popup), `id-bd.webp`, `id-indo.webp` and one order-page background per category. `pile-1.webp` to `pile-6.webp` are the diamonds on packages (our own art). `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
+| Order cards with the three steps | `orderCard()` in `public/index.html`. Pending = step 1, Processing = step 2, Completed = all done. The page checks for changes every 15 seconds |
+| "Order placed" popup | `<dialog id="orderDone">` in `public/index.html` |
+| How to buy, help banner | `<!-- How to buy -->` and `<!-- Help -->` in `public/index.html` |
 | Home banner (three slides) | `<div id="slides">` and `showSlide()` in `public/index.html` |
 | Game store on the home page | `CATEGORIES`, `showStore()`, `itemCard()` and `packagePicture()` in `public/index.html`. Packages and prices come from the admin page. |
 | Diamond slider on the home page | `loadHook()` and `renderHook()` in `public/index.html`. It uses the real UID and Diamond packages named like `115 Diamond`, so change prices in the admin page, not here. |
