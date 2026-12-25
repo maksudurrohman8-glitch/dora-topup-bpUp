@@ -4,8 +4,6 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "../public" },
-  // Percent of each completed order that goes back to the customer's wallet. Whole number, 0 to 10. 0 = off.
-  "vars": { "REWARD_PERCENT": "1" },
   "d1_databases": [
     {
       "binding": "DB",

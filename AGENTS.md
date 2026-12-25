@@ -30,7 +30,7 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 | Order cards with the three steps | `orderCard()` in `public/index.html`. Pending = step 1, Processing = step 2, Completed = all done. The page checks for changes every 15 seconds |
 | "Order placed" popup | `<dialog id="orderDone">` in `public/index.html` |
 | How to buy, help banner | `<!-- How to buy -->` and `<!-- Help -->` in `public/index.html` |
-| Reward percent | `REWARD_PERCENT` in `cloudflare/wrangler.jsonc`: whole number, 0 to 10, 0 = off. This is the owner's money, so ask the owner first. The tests need 1 |
+| Reward percent | No code needed: the owner changes it in the admin page (রিওয়ার্ড). It starts at 0 = off, and 10 is the most. Do not change it without asking the owner |
 | Reward card and texts | `renderRewards()` and `rewardLine()` in `public/index.html` |
 | Home banner (three slides) | `<div id="slides">` and `showSlide()` in `public/index.html` |
 | Game store on the home page | `CATEGORIES`, `showStore()`, `itemCard()` and `packagePicture()` in `public/index.html`. Packages and prices come from the admin page. |
@@ -169,7 +169,7 @@ After the change, run it again. It must find nothing.
 
 ### Changing the database
 
-1. Add a file such as `migrations/0005_short_name.sql`. Only add tables or columns. Do not remove
+1. Add a file such as `migrations/0006_short_name.sql`. Only add tables or columns. Do not remove
    or rename them.
 2. Test it on this computer (section 6).
 3. When deploying, update the live database **before** the code (section 7, step 3).
@@ -303,7 +303,7 @@ every order and payment made after that time**. Only the owner can decide that.
 - An order and its wallet payment are saved together, or not at all.
 - Rejecting a wallet order refunds it once, automatically. Rejecting a bKash order does **not**
   send money back.
-- Rewards: when an order is first set to `Completed`, 1% of its price goes to the customer's wallet,
+- Rewards: when an order is first set to `Completed`, the reward percent of its price goes to the customer's wallet,
   once. If that order is later rejected, the reward is taken back (never below zero). Rewards are
   counted in paisa, and every 100 paisa becomes ৳1 in the balance. Guests earn too, but must log in
   to spend it.

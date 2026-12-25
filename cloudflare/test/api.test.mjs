@@ -1,5 +1,5 @@
 // Runs against a local server only: `npm run db:local`, `npm run dev`, then `npm test`.
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -169,7 +169,25 @@ test('admin routes need a valid token', async () => {
   assert.equal((await admin('GET', '/overview')).status, 200);
 });
 
-// Rewards need REWARD_PERCENT = 1 in wrangler.jsonc.
+const setReward = (percent) => admin('PATCH', '/reward', { percent });
+const startPercent = (await admin('GET', '/overview')).data.stats.rewardPercent;
+after(() => setReward(startPercent));
+
+test('the owner sets the reward percent, and 0 pays nothing', async () => {
+  for (const bad of [-1, 11, 1.5, '1', null, undefined]) assert.equal((await setReward(bad)).status, 400);
+  assert.equal((await call('PATCH', '/api/admin/reward', { percent: 5 })).status, 401);
+  assert.equal((await setReward(0)).status, 200);
+  const c = await newClient();
+  const late = (await order(c, bkash(newTrx()))).data;
+  await setStatus(late, 'Completed');
+  assert.equal((await setReward(1)).data.rewardPercent, 1);
+  // Turning rewards on later must not pay for an order that is already completed.
+  await setStatus(late, 'Pending');
+  await setStatus(late, 'Completed');
+  const w = await wallet(c);
+  assert.deepEqual([w.balance, w.rewardTotalPaisa, w.rewardPercent], [0, 0, 1]);
+});
+
 const setStatus = (o, status) => admin('PATCH', `/orders/${o._id}/status`, { status });
 const wallet = async (client) => (await call('GET', '/api/wallet', null, client)).data;
 

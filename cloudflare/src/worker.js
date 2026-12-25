@@ -22,11 +22,9 @@ class HttpError extends Error {
   }
 }
 
-// Money back on completed orders, from REWARD_PERCENT in wrangler.jsonc. 0 turns it off.
-function rewardPercent(env) {
-  const percent = Number(env.REWARD_PERCENT ?? 0);
-  return Number.isInteger(percent) && percent >= 0 && percent <= 10 ? percent : 0;
-}
+// Money back on completed orders. The owner sets it in the admin page, and 0 turns it off.
+const REWARD_PERCENT = "(SELECT value FROM settings WHERE key = 'reward_percent')";
+const MAX_REWARD_PERCENT = 10;
 
 // Adds taka and leftover paisa to a wallet. Every 100 paisa becomes 1 taka.
 const ADD_TO_WALLET = `ON CONFLICT (client_id) DO UPDATE SET
@@ -402,13 +400,14 @@ async function getWallet({ request, env }) {
       `SELECT ${REQUEST_COLS} FROM wallet_requests WHERE client_id = ? ORDER BY created_at DESC LIMIT 30`
     ).bind(clientId),
     env.DB.prepare(
-      "SELECT COALESCE(SUM(reward_paisa), 0) AS total FROM orders WHERE client_id = ? AND status <> 'Rejected'"
+      `SELECT COALESCE(SUM(reward_paisa), 0) AS total, ${REWARD_PERCENT} AS percent
+       FROM orders WHERE client_id = ? AND status <> 'Rejected'`
     ).bind(clientId)
   ]);
   return json({
     balance: wallet.results[0]?.balance ?? 0,
     requests: requests.results,
-    rewardPercent: rewardPercent(env),
+    rewardPercent: rewards.results[0].percent,
     rewardTotalPaisa: rewards.results[0].total
   });
 }
@@ -442,6 +441,7 @@ async function overview({ env }) {
          COALESCE(SUM(CASE WHEN status = 'Completed' THEN price END), 0) AS completedSales,
          COUNT(CASE WHEN status = 'Pending' THEN 1 END) AS pendingOrders,
          COALESCE(SUM(CASE WHEN status <> 'Rejected' THEN reward_paisa END), 0) AS rewardsPaisa,
+         ${REWARD_PERCENT} AS rewardPercent,
          (SELECT COUNT(*) FROM packages) AS totalPackages
        FROM orders`
     ),
@@ -469,10 +469,10 @@ async function setOrderStatus({ request, env, id }) {
     env.DB.prepare(
       `UPDATE orders SET status = ?1,
          refund_ref = CASE WHEN ?1 = 'Rejected' AND payment_method = 'Wallet' THEN ?2 END,
-         reward_paisa = CASE WHEN ?1 = 'Completed' AND reward_ref IS NULL THEN price * ?4 ELSE reward_paisa END,
+         reward_paisa = CASE WHEN ?1 = 'Completed' AND reward_ref IS NULL THEN price * ${REWARD_PERCENT} ELSE reward_paisa END,
          reward_ref = CASE WHEN ?1 = 'Rejected' OR (?1 = 'Completed' AND reward_ref IS NULL) THEN ?2 ELSE reward_ref END
        WHERE id = ?3 AND status <> 'Rejected'`
-    ).bind(status, ref, id, rewardPercent(env)),
+    ).bind(status, ref, id),
     env.DB.prepare(
       `UPDATE wallets SET balance = balance + (SELECT price FROM orders WHERE id = ?1)
        WHERE client_id = (SELECT client_id FROM orders WHERE id = ?1 AND refund_ref = ?2)`
@@ -495,6 +495,16 @@ async function setOrderStatus({ request, env, id }) {
   if (!saved.results.length) throw new HttpError(404, 'অর্ডার পাওয়া যায়নি।');
   if (!updated.meta.changes) throw new HttpError(409, 'Rejected অর্ডার আর পরিবর্তন করা যাবে না।');
   return json(saved.results[0]);
+}
+
+// Changes only orders completed from now on. Rewards already paid stay as they are.
+async function setRewardPercent({ request, env }) {
+  const { percent } = await readBody(request);
+  if (!Number.isInteger(percent) || percent < 0 || percent > MAX_REWARD_PERCENT) {
+    throw new HttpError(400, 'রিওয়ার্ড 0 থেকে 10 এর মধ্যে পূর্ণ সংখ্যায় দিন।');
+  }
+  await env.DB.prepare("UPDATE settings SET value = ? WHERE key = 'reward_percent'").bind(percent).run();
+  return json({ rewardPercent: percent });
 }
 
 async function reviewRequest({ request, env, id }) {
@@ -617,6 +627,7 @@ const ROUTES = [
   ['PATCH', /^\/api\/admin\/orders\/([\w-]+)\/status$/, setOrderStatus],
   ['POST', /^\/api\/admin\/wallet\/([\w-]+)\/review$/, reviewRequest],
   ['POST', /^\/api\/admin\/wallet\/add-money$/, addMoney],
+  ['PATCH', /^\/api\/admin\/reward$/, setRewardPercent],
   ['POST', /^\/api\/admin\/packages$/, addPackage],
   ['PATCH', /^\/api\/admin\/packages\/([\w-]+)$/, updatePackage],
   ['DELETE', /^\/api\/admin\/packages\/([\w-]+)$/, deletePackage]
