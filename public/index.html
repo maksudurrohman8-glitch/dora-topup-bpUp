@@ -29,20 +29,22 @@
     .brand-gradient:hover { filter: brightness(1.12); }
     .step { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
     .bkash-pink { background: #e2136e; }
-    .hero { background: linear-gradient(90deg, #0b090bd9 0, #0b090b66 45%, transparent 70%), url(/img/fire.webp) 70% 100% / cover; }
-    .hero-art { -webkit-mask-image: linear-gradient(#000 91%, transparent); mask-image: linear-gradient(#000 91%, transparent); }
-    .glow { background: radial-gradient(closest-side, var(--glow, #ff6a00a6), transparent) center 60% / 130% 130% no-repeat, #1b1415; }
+    .hero-art { -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+    @media (min-width: 768px) { .hero-art { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); } }
+    .shade { background: linear-gradient(transparent 35%, #0b090be6 88%); }
+    .float { position: absolute; filter: drop-shadow(0 6px 14px #0009); animation: float 5s ease-in-out infinite alternate; }
+    @keyframes float { to { transform: translateY(-14px) rotate(8deg); } }
     .tile { transition: transform .15s, border-color .15s, box-shadow .15s; }
     .tile:hover { border-color: #ff7a00; box-shadow: 0 0 26px -4px #ff6a0099; transform: translateY(-3px); }
     .tile:active { transform: scale(.98); }
     .tile img { transition: transform .25s; }
-    .tile:hover img { transform: scale(1.08) rotate(-2deg); }
+    .tile:hover img { transform: scale(1.06); }
     .ember { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffb03a; box-shadow: 0 0 8px 2px #ff6a00; animation: ember linear infinite; }
     @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-46px, -420px) scale(.3); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .ember { display: none; } .tile, .tile img { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .ember { display: none; } .float { animation: none; } .tile, .tile img { transition: none; } }
   </style>
 </head>
-<body class="bg-page text-ink min-h-screen pb-24 md:pb-10">
+<body class="overflow-x-clip bg-page text-ink min-h-screen pb-24 md:pb-10">
 
   <!-- Support and language -->
   <div class="bg-raise text-xs font-semibold">
@@ -80,15 +82,21 @@
 
     <!-- HOME TAB -->
     <section id="tab-home" class="space-y-8">
-      <div class="hero relative -mx-4 lg:mx-0 lg:mt-5 overflow-hidden md:flex md:items-end border-b lg:border border-line">
+      <div class="relative overflow-hidden md:flex md:items-center md:min-h-[540px]" style="margin-inline: calc(50% - 50vw)">
+        <picture>
+          <source media="(min-width: 768px)" srcset="/img/ff/hero.webp" />
+          <img src="/img/ff/hero-m.webp" alt="" class="hero-art w-full h-[330px] object-cover md:absolute md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[78%] md:object-[50%_30%]" />
+        </picture>
         <div id="embers" aria-hidden="true"></div>
-        <div class="relative z-10 px-4 pt-7 md:p-10 md:pr-0 md:w-[48%] md:self-center shrink-0">
+        <img src="/img/ff/gem-1.webp" alt="" class="float w-14 md:w-24 top-8 left-[42%] md:top-10 md:left-[56%]" />
+        <img src="/img/ff/gem-2.webp" alt="" class="float w-16 md:w-32 top-44 right-3 md:top-auto md:bottom-10 md:right-[6%]" style="animation-delay: -2s" />
+        <img src="/img/ff/gem-3.webp" alt="" class="float w-8 md:w-16 top-5 right-3 md:top-12 md:right-[12%]" style="animation-delay: -3.5s" />
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-4 -mt-20 md:mt-0">
           <span class="step inline-block bg-[#d9230f] text-white text-sm font-bold px-4 py-1">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</span>
-          <h1 class="text-[46px] md:text-7xl leading-[1.05] mt-3" style="text-shadow: 0 3px 22px #000">Free Fire <span class="block text-brand">ডায়মন্ড টপআপ</span></h1>
+          <h1 class="text-[48px] md:text-[84px] leading-[1.02] mt-3" style="text-shadow: 0 3px 24px #000">Free Fire <span class="block text-brand">ডায়মন্ড টপআপ</span></h1>
           <p class="text-base md:text-lg mt-2 max-w-[24rem]" style="text-shadow: 0 1px 8px #000">Player ID দিন, bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
-          <button type="button" onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })" class="brand-gradient display text-xl px-8 h-14 mt-5">প্যাকেজ দেখুন</button>
+          <button type="button" onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })" class="brand-gradient display text-xl px-8 h-14 mt-5 w-full sm:w-auto">প্যাকেজ দেখুন</button>
         </div>
-        <img src="/img/hero.webp" alt="" width="1000" height="820" class="hero-art relative w-full -mt-4 md:mt-4 md:w-[55%] md:-ml-[3%]" />
       </div>
 
       <div id="noticeBar" class="border-l-4 border-[#ff4d00] bg-card text-ink px-4 py-3 flex items-start gap-3 text-sm">
@@ -97,27 +105,25 @@
       </div>
 
       <!-- Game IDs for sale: each one is different, so customers ask on WhatsApp -->
-      <div id="idSale" class="bg-card border border-[#ff7a00] p-4 md:p-6 md:flex md:items-center md:gap-8">
-        <div class="md:w-[42%] shrink-0">
-          <h2 class="text-3xl md:text-4xl leading-tight text-brand">Free Fire ID বিক্রি হচ্ছে</h2>
-          <p class="text-sm md:text-base mt-1">বাংলাদেশ ও ইন্দোনেশিয়া সার্ভারের ID আছে। দাম ও বিস্তারিত জানতে WhatsApp-এ মেসেজ দিন।</p>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-3 mt-4 md:mt-0 flex-1">
-          <a href="https://wa.me/8801767952819?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20Free%20Fire%20ID%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Bangladesh%20server)%E0%A5%A4%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%93%20%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="tile bg-page border border-line rounded-lg p-3 flex items-center gap-3">
-            <svg viewBox="0 0 30 20" aria-hidden="true" class="w-11 shrink-0"><path fill="#006a4e" d="M0 0h30v20H0z"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg>
-            <span class="flex-1">
-              <span class="block display text-xl leading-tight">বাংলাদেশ সার্ভারের ID</span>
-              <span class="block text-sm font-semibold text-emerald-400"><i class="fa-brands fa-whatsapp"></i> <span>দাম জানুন</span></span>
+      <div id="idSale">
+        <h2 class="text-4xl leading-tight">Free Fire ID বিক্রি হচ্ছে</h2>
+        <p class="text-base text-muted mt-1">বাংলাদেশ ও ইন্দোনেশিয়া সার্ভারের ID আছে। দাম ও বিস্তারিত জানতে WhatsApp-এ মেসেজ দিন।</p>
+        <div class="grid sm:grid-cols-2 gap-3 md:gap-4 mt-4">
+          <a href="https://wa.me/8801767952819?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20Free%20Fire%20ID%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Bangladesh%20server)%E0%A5%A4%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%93%20%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="tile relative block h-52 md:h-64 border border-line rounded-lg overflow-hidden">
+            <img src="/img/ff/id-bd.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+            <span class="shade absolute inset-0 p-4 flex items-end gap-3">
+              <svg viewBox="0 0 30 20" aria-hidden="true" class="w-12 shrink-0"><path fill="#006a4e" d="M0 0h30v20H0z"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg>
+              <span class="flex-1 display text-2xl leading-none">বাংলাদেশ সার্ভারের ID</span>
+              <span class="step bg-emerald-600 text-white text-sm font-bold px-4 py-2 whitespace-nowrap"><i class="fa-brands fa-whatsapp"></i> <span>দাম জানুন</span></span>
             </span>
-            <i class="fa-solid fa-chevron-right text-muted"></i>
           </a>
-          <a href="https://wa.me/8801767952819?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20Free%20Fire%20ID%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Indonesia%20server)%E0%A5%A4%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%93%20%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="tile bg-page border border-line rounded-lg p-3 flex items-center gap-3">
-            <svg viewBox="0 0 30 20" aria-hidden="true" class="w-11 shrink-0"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#e70011" d="M0 0h30v10H0z"/></svg>
-            <span class="flex-1">
-              <span class="block display text-xl leading-tight">ইন্দোনেশিয়া সার্ভারের ID</span>
-              <span class="block text-sm font-semibold text-emerald-400"><i class="fa-brands fa-whatsapp"></i> <span>দাম জানুন</span></span>
+          <a href="https://wa.me/8801767952819?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20Free%20Fire%20ID%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Indonesia%20server)%E0%A5%A4%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%93%20%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="tile relative block h-52 md:h-64 border border-line rounded-lg overflow-hidden">
+            <img src="/img/ff/id-indo.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+            <span class="shade absolute inset-0 p-4 flex items-end gap-3">
+              <svg viewBox="0 0 30 20" aria-hidden="true" class="w-12 shrink-0"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#e70011" d="M0 0h30v10H0z"/></svg>
+              <span class="flex-1 display text-2xl leading-none">ইন্দোনেশিয়া সার্ভারের ID</span>
+              <span class="step bg-emerald-600 text-white text-sm font-bold px-4 py-2 whitespace-nowrap"><i class="fa-brands fa-whatsapp"></i> <span>দাম জানুন</span></span>
             </span>
-            <i class="fa-solid fa-chevron-right text-muted"></i>
           </a>
         </div>
       </div>
@@ -178,8 +184,8 @@
         <i class="fa-solid fa-arrow-left"></i> হোমে ফিরে যান
       </button>
 
-      <div class="bg-card rounded-lg p-3.5 border border-line flex items-center gap-3">
-        <div id="prodIconBox" class="glow rounded-lg w-28 shrink-0"></div>
+      <div id="prodBanner" class="bg-card rounded-lg p-3.5 border border-line flex items-center gap-3 bg-cover bg-[50%_25%] min-h-[150px]">
+        <div id="prodIconBox" class="w-28 shrink-0"></div>
         <div>
           <h2 id="prodTitle" class="text-ink text-2xl leading-tight">UID Topup [BD SERVER]</h2>
           <span class="text-[11px] bg-raise text-brand px-2 py-0.5 rounded-full font-semibold">
@@ -580,15 +586,15 @@
       .observe(document.body, { childList: true, subtree: true });
     applyLanguage();
 
-    // Each category has its own picture: public/img/<id>.webp
+    // Each category has a background, public/img/ff/<id>.webp, and an icon, public/img/<id>.webp
     const CATEGORIES = [
-      { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ', glow: '#168dffa6' },
-      { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি', glow: '#ff6a0099' },
-      { id: 'diamond', title: 'Diamond Packages', badge: 'ডায়মন্ড প্যাক', glow: '#168dffa6' },
-      { id: 'weeklylite', title: 'Weekly Lite', badge: 'উইকলি লাইট', glow: '#ffc40080' },
-      { id: 'like', title: 'Like', badge: '১০০ লাইক প্রতিদিন', glow: '#ffb00080' },
-      { id: 'indonesia', title: 'Indonesia Server', badge: 'ইন্দোনেশিয়া সার্ভার', glow: '#ff2a2a8c' },
-      { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস', glow: '#ff5a0099' }
+      { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ' },
+      { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি' },
+      { id: 'diamond', title: 'Diamond Packages', badge: 'ডায়মন্ড প্যাক' },
+      { id: 'weeklylite', title: 'Weekly Lite', badge: 'উইকলি লাইট' },
+      { id: 'like', title: 'Like', badge: '১০০ লাইক প্রতিদিন' },
+      { id: 'indonesia', title: 'Indonesia Server', badge: 'ইন্দোনেশিয়া সার্ভার' },
+      { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস' }
     ];
 
     let state = { packages: [], selectedPackage: null, payMethod: 'wallet', account: null, walletBalance: 0, walletRequests: [], orders: [] };
@@ -759,12 +765,14 @@
     function renderCategories() {
       // The first category is a wide tile.
       document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat, i) => `
-        <button type="button" onclick="openCategory('${cat.id}')" class="tile bg-card border border-line rounded-lg overflow-hidden text-left ${i ? '' : 'col-span-2'}">
-          <div class="glow h-36 md:h-44 flex items-center justify-center overflow-hidden" style="--glow: ${cat.glow}"><img src="/img/${cat.id}.webp" alt="" class="max-h-full max-w-full" /></div>
-          <div class="p-3">
-            <div class="display text-xl leading-tight">${cat.badge}</div>
-            <div class="text-xs text-muted">${cat.title}</div>
-          </div>
+        <button type="button" onclick="openCategory('${cat.id}')" class="tile relative h-52 md:h-60 border border-line rounded-lg overflow-hidden text-left ${i ? '' : 'col-span-2'}">
+          <img src="/img/ff/${cat.id}.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+          <span class="shade absolute inset-0"></span>
+          <img src="/img/${cat.id}.webp" alt="" loading="lazy" class="absolute top-2 left-2 w-16" style="filter: drop-shadow(0 3px 8px #000c)" />
+          <span class="absolute inset-x-3 bottom-3">
+            <span class="block display text-2xl leading-tight">${cat.badge}</span>
+            <span class="block text-xs text-ink/80">${cat.title}</span>
+          </span>
         </button>
       `).join('');
     }
@@ -780,6 +788,7 @@
       state.selectedPackage = null;
       const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
       document.getElementById('prodTitle').textContent = cat.title;
+      document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #0b090be6 30%, #0b090b59), url(/img/ff/${cat.id}.webp)`;
       document.getElementById('prodIconBox').innerHTML = `<img src="/img/${cat.id}.webp" alt="" />`;
       document.getElementById('orderNeedAmount').textContent = '৳ 0';
       document.getElementById('packageGrid').innerHTML = '<div class="col-span-2 text-center text-xs text-muted py-4">লোড হচ্ছে...</div>';

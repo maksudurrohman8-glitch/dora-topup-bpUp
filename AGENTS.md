@@ -26,7 +26,7 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 |---|---|
 | Shop page: text, design, buttons, translations | `public/index.html` |
 | Colours of the shop | `tailwind.config` near the top of `public/index.html` |
-| Pictures | `public/img/`: `hero.webp` and `fire.webp` (home page), `gem.webp` (logo and packages), and one per category, such as `uid.webp`. Replace a file but keep its name and size. |
+| Pictures | `public/img/`: `ff/` holds the Free Fire art: `hero.webp` (computers), `hero-m.webp` (phones), `id-bd.webp`, `id-indo.webp` and one background per category. `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
 | Admin page | `public/dsbd-secret-panel-8492.html` |
 | Orders, wallet, login and other server rules | `cloudflare/src/worker.js` |
 | Database tables | a **new** file in `cloudflare/migrations/` |
@@ -72,7 +72,7 @@ this `public/index.html` on it: its customers could no longer use their wallets.
 **Honesty**
 
 12. Recent Orders shows real orders only. Never add made-up orders, reviews or customer numbers.
-13. Do not add Free Fire characters, logos or screenshots. Garena owns them. Our pictures are original.
+13. The pictures in `public/img/ff/` belong to Garena. Do not deploy them until the owner confirms that Garena has given written permission. The `cloudflare-hosting` branch has the same shop with original art. Do not write "official" or "authorised" anywhere before the dealership is signed.
 
 **Tests**
 
