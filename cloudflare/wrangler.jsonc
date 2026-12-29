@@ -3,7 +3,14 @@
   "name": "store",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "../public" },
+  // The Worker answers these paths first, to put the owner's settings into the page.
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/p/*", "/api/*", "/media/*", "/sitemap.xml", "/robots.txt", "/dsbd-secret-panel-8492", "/admin/*"]
+  },
+  // Once a day at 2 AM Bangladesh time: automatic backup and cleanup.
+  "triggers": { "crons": ["0 20 * * *"] },
   "d1_databases": [
     {
       "binding": "DB",

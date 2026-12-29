@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://store.diamondshop.workers.dev/sitemap.xml
