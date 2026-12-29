@@ -300,6 +300,11 @@ p{max-width:28em;line-height:1.6}</style></head><body><main>
   });
 }
 
+const footerPages = (env) =>
+  env.DB.prepare('SELECT slug, title, title_en AS titleEn FROM pages WHERE published IS NOT NULL ORDER BY title LIMIT 20')
+    .all()
+    .then((r) => r.results);
+
 // Serves index.html with the owner's settings put into it.
 export async function shopPage({ request, env, url, slug }) {
   const asset = () => env.ASSETS.fetch(new Request(new URL('/', url), request));
@@ -310,7 +315,9 @@ export async function shopPage({ request, env, url, slug }) {
     const preview = wantsPreview && admin && can(admin, 'content');
     config = await getConfig(env, Object.keys(SCHEMA), preview);
     if (config.general.status !== 'open' && !admin) return closedPage(config);
-    [categories, promos] = await Promise.all([categoryRows(env, false), activePromos(env)]);
+    let published;
+    [categories, promos, published] = await Promise.all([categoryRows(env, false), activePromos(env), footerPages(env)]);
+    config.pages = published;
     if (slug) {
       const row = await env.DB.prepare(`SELECT ${PAGE_COLS} FROM pages WHERE slug = ?`).bind(slug).first();
       const blocks = row && (preview ? row.draft : row.published);
@@ -330,6 +337,7 @@ export async function shopPage({ request, env, url, slug }) {
     categories: categories.map(({ packages, active, sort, ...c }) => c),
     promos: promos.map(({ active, sort, startsAt, endsAt, ...p }) => p),
     page,
+    pages: config.pages,
     missing: Boolean(slug && !page)
   };
   const base = (seo.siteUrl || url.origin).replace(/\/$/, '');

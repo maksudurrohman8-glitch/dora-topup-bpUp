@@ -25,7 +25,11 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 | To change | Edit |
 |---|---|
 | Shop page: text, design, buttons, translations | `public/index.html` |
-| Colours of the shop | `tailwind.config` near the top of `public/index.html` |
+| Name, logo, colours, fonts, layout, mobile navigation | No code needed: admin page → ডিজাইন. The defaults are in `cloudflare/src/config.js` and the `:root` block of `public/index.html` |
+| Banners, popup, notices, marquee | No code needed: admin page → ব্যানার ও নোটিশ |
+| Home page order, extra pages | No code needed: admin page → হোমপেজ, পেজ বিল্ডার |
+| bKash number, payment on/off, support links, SEO, maintenance | No code needed: admin page |
+| How the shop draws those settings | `public/site.js` |
 | Pictures | `public/img/`: `ff/` holds the Free Fire art: `logo.webp`, `slide-1.webp` to `slide-3.webp` (home banner on computers), the same with `-m` (phones), `help.webp` (help banner), `win.webp` (order popup), `id-bd.webp`, `id-indo.webp` and one order-page background per category. `pile-1.webp` to `pile-6.webp` are the diamonds on packages (our own art). `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
 | Order cards with the three steps | `orderCard()` in `public/index.html`. Pending = step 1, Processing = step 2, Completed = all done. The page checks for changes every 15 seconds |
 | "Order placed" popup | `<dialog id="orderDone">` in `public/index.html` |
@@ -36,10 +40,12 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 | Game store on the home page | `CATEGORIES`, `showStore()`, `itemCard()` and `packagePicture()` in `public/index.html`. Packages and prices come from the admin page. |
 | Diamond slider on the home page | `loadHook()` and `renderHook()` in `public/index.html`. It uses the real UID and Diamond packages named like `115 Diamond`, so change prices in the admin page, not here. |
 | Phone order bar (price and next step) | `missingStep()`, `renderBuyBar()` and `nextStep()` in `public/index.html`. Most customers use phones, so check every change at 360px wide first. |
-| Admin page | `public/dsbd-secret-panel-8492.html` |
-| Orders, wallet, login and other server rules | `cloudflare/src/worker.js` |
+| Admin page | `public/admin/`: `core.js` (shared), `store.js` (dashboard, orders, payments, customers, products), `site.js` (website), `system.js` (admins, backups), `style.css`. No inline scripts: the security headers block them |
+| Orders, wallet, customer login and routes | `cloudflare/src/worker.js` |
+| Admin login, roles, permissions | `cloudflare/src/admin-auth.js` |
+| Other server parts | `cloudflare/src/`: `catalog.js` (products), `manage.js` (dashboard, orders, users), `content.js` (settings, pages, banners), `analytics.js`, `backup.js` |
 | Database tables | a **new** file in `cloudflare/migrations/` |
-| Tests | `cloudflare/test/api.test.mjs` |
+| Tests | `cloudflare/test/api.test.mjs` (shop, money) and `platform.test.mjs` (admin) |
 | Cloudflare settings | `cloudflare/wrangler.jsonc` (rarely needed) |
 
 **Prices and packages are not in the code.** The owner changes them in the admin page.
@@ -144,7 +150,7 @@ Run every command from here on inside the `cloudflare` folder.
 
 ### Changing text on the shop page
 
-The shop is in Bangla and English. All text is in the `TEXTS` list in `public/index.html`:
+The shop is in Bangla and English. All text is in the `TEXTS` list in `public/texts.js`:
 
 ```js
 ["হোম", "Home"],
@@ -154,22 +160,18 @@ The shop is in Bangla and English. All text is in the `TEXTS` list in `public/in
   too, **exactly** the same, or the translation stops working.
 - To add text, write it in the HTML and add a `[Bangla, English]` pair to `TEXTS`.
 - No text may appear twice in `TEXTS`, in either language.
-- If `worker.js` sends a new message to customers, add that message to `TEXTS` too.
+- The owner can also reword any text in the admin page (লেখা ও অনুবাদ).
+- If the server sends a new message to customers, add that message to `TEXTS` too.
 
 ### Changing the bKash or WhatsApp number
 
-Ask the owner to confirm the new number **twice**. A wrong number sends customers' money to a
-stranger. The number is written in many places, so find them all:
-
-```powershell
-Select-String -Path ..\public\*.html -Pattern "01767952819|8801767952819|1767-952819"
-```
-
-After the change, run it again. It must find nothing.
+The owner does this in the admin page (সেটিংস → Payment, and সাপোর্ট ও যোগাযোগ). The new bKash
+number must be typed twice there. A wrong number sends customers' money to a stranger.
+The numbers written in the code are only the defaults used before the owner saves a setting.
 
 ### Changing the database
 
-1. Add a file such as `migrations/0006_short_name.sql`. Only add tables or columns. Do not remove
+1. Add a file such as `migrations/0007_short_name.sql`. Only add tables or columns. Do not remove
    or rename them.
 2. Test it on this computer (section 6).
 3. When deploying, update the live database **before** the code (section 7, step 3).
@@ -297,6 +299,16 @@ every order and payment made after that time**. Only the owner can decide that.
 | Orders fail until 6 AM Bangladesh time | A free daily limit was reached. Tell the owner. |
 
 ## 10. How the shop works
+
+- Admin accounts: the owner signs in with the `ADMIN_USER` / `ADMIN_PASS` secrets and is always
+  Super Admin. Other admins are made in the admin page, each with a role. The server checks the
+  permission on every admin request.
+- Owner settings are kept in the database and put into the page by the Worker. Customers see a
+  design or home page change only after **Publish**.
+- Backups are made in the admin page (ব্যাকআপ). They live in the same database, so the owner should
+  also download them. A restore never changes wallet balances.
+- A daily timer (`triggers.crons` in `wrangler.jsonc`) makes the automatic backup and removes old
+  visitor details. Visitor counting keeps no IP addresses.
 
 - Customers pay by bKash and type the TrxID. The site **cannot** tell whether a TrxID is real. The
   owner checks bKash before completing an order or approving Add Money.
