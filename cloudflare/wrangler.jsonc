@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "store",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  // The Worker answers these paths first, to put the owner's settings into the page.
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/p/*", "/api/*", "/media/*", "/sitemap.xml", "/robots.txt", "/dsbd-secret-panel-8492", "/admin/*"]
+  },
+  // Once a day at 2 AM Bangladesh time: automatic backup and cleanup.
+  "triggers": { "crons": ["0 20 * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diamond-shop-bd",
+      // Not a password. Using another Cloudflare account? Run: npx wrangler d1 create diamond-shop-bd
+      "database_id": "52517c82-c058-4ebc-b4a3-b1b424c065c8",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

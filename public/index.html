@@ -2,338 +2,761 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diamond Shop BD - Instant Top Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Free Fire Diamond Top Up BD | ফ্রি ফায়ার ডায়মন্ড টপ আপ - Diamond Shop BD</title>
+  <meta name="description" content="বাংলাদেশে বিকাশ দিয়ে ফ্রি ফায়ার ডায়মন্ড, উইকলি ও মান্থলি টপ আপ করুন। Buy Free Fire diamonds in Bangladesh with bKash at Diamond Shop BD." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Diamond Shop BD" />
+  <meta property="og:locale" content="bn_BD" />
+  <meta property="og:url" content="https://store.diamondshop.workers.dev/" />
+  <meta property="og:title" content="Free Fire Diamond Top Up BD | ফ্রি ফায়ার ডায়মন্ড টপ আপ - Diamond Shop BD" />
+  <meta property="og:description" content="বাংলাদেশে বিকাশ দিয়ে ফ্রি ফায়ার ডায়মন্ড, উইকলি ও মান্থলি টপ আপ করুন। Buy Free Fire diamonds in Bangladesh with bKash at Diamond Shop BD." />
+  <meta property="og:image" content="https://store.diamondshop.workers.dev/img/icon-192.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Diamond Shop BD","alternateName":"ডায়মন্ড শপ বিডি","url":"https://store.diamondshop.workers.dev/","inLanguage":["bn","en"]},{"@type":"OnlineStore","name":"Diamond Shop BD","url":"https://store.diamondshop.workers.dev/","logo":"https://store.diamondshop.workers.dev/img/icon-192.png","description":"বাংলাদেশে বিকাশ দিয়ে ফ্রি ফায়ার ডায়মন্ড, উইকলি ও মান্থলি টপ আপ করুন। Buy Free Fire diamonds in Bangladesh with bKash at Diamond Shop BD.","telephone":"+8801767952819","areaServed":"BD"}]}</script>
+  <link rel="canonical" href="https://store.diamondshop.workers.dev/" />
+  <meta name="google-site-verification" content="p1jCQ94UyiOtJXXuL7Jc40xIhpOOk8RdfMboAqGR6EA" />
+  <meta name="theme-color" content="#08060b" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="/img/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,700..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // The colours come from CSS variables: the defaults are in <style>, the owner's choices replace them.
+    const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+    tailwind.config = { theme: { extend: { borderRadius: { lg: 'var(--radius)' }, maxWidth: { '5xl': 'var(--width)' }, fontSize: { xs: ['13px', '18px'] }, colors: {
+      page: c('page'), deep: c('header'), card: c('card'), raise: c('raise'), line: c('line'), ink: c('ink'), muted: c('muted'), brand: c('brand')
+    } } } };
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: #f4f5fa;
-      padding-bottom: 90px;
+    :root { color-scheme: dark; --c-brand: 255 194 26; --c-secondary: 52 211 153; --c-page: 12 9 16; --c-ink: 255 255 255; --c-muted: 185 174 198;
+      --c-card: 24 19 31; --c-raise: 37 29 47; --c-line: 58 47 71; --c-header: 8 6 11; --c-footer: 12 9 16; --c-button1: 255 224 74; --c-button2: 255 160 0;
+      --c-buttonText: 22 9 0; --radius: 3px; --shadow: none; --width: 1024px; --space: 24px; --font: 'Hind Siliguri'; --heading-font: 'Anek Bangla';
+      --font-size: 16px; --body-weight: 400; --heading-weight: 800; --line-height: 1.5; --banner-m: 316px; --banner-d: 460px; }
+    html { font-size: var(--font-size); }
+    body { font-family: var(--font), 'Hind Siliguri', system-ui, sans-serif; font-weight: var(--body-weight); line-height: var(--line-height); }
+    h1, h2, .display { font-family: var(--heading-font), 'Hind Siliguri', sans-serif; font-weight: var(--heading-weight); font-stretch: 82%; }
+    .bg-card { box-shadow: var(--shadow); }
+    /* Writing on top of pictures stays light in both modes */
+    #slides, .rail, #idSale a, #help, #prodBanner, #orderDone { --c-ink: 255 255 255; --c-page: 12 9 16; --c-brand: 255 194 26; --c-muted: 205 196 216; color: #fff; }
+    :root[data-mode=light] #orderDone { --c-ink: 23 18 31; --c-brand: 138 90 0; --c-muted: 93 83 107; color: #17121f; }
+    :root[data-mode=light] .bg-\[\#35122a\] { background: #fdeaf3; }
+    :root[data-mode=light] .text-\[\#ff8fc0\] { color: #b30f5c; }
+    :root[data-mode=light] .text-emerald-300 { color: #047857; }
+    :root[data-mode=light] .text-red-400, :root[data-mode=light] .text-red-300 { color: #b91c1c; }
+    :root[data-mode=light] .text-sky-300 { color: #0369a1; }
+    :root[data-mode=light] .text-amber-300 { color: #92400e; }
+    #slides { height: var(--banner-m); }
+    @media (min-width: 768px) { #slides { height: var(--banner-d); } }
+    #tab-home > * ~ * { margin-top: var(--space); }
+    footer, #siteFooter { background: rgb(var(--c-footer)); }
+    [data-buttons=rounded] .brand-gradient { clip-path: none; border-radius: var(--radius); }
+    [data-buttons=pill] .brand-gradient { clip-path: none; border-radius: 999px; }
+    [data-buttons=square] .brand-gradient { clip-path: none; border-radius: 0; }
+    .site-hidden { display: none !important; }
+    @media (max-width: 767px) { .only-desktop { display: none !important; } [data-cols-m="3"] #storeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+    @media (min-width: 768px) { .only-mobile { display: none !important; } [data-cols-d="3"] #storeGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-cols-d="5"] #storeGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } [data-cols-d="6"] #storeGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    [data-nav-style=icons] #bottomNav button > span:last-child { display: none; }
+    [data-bottom-nav=off] #bottomNav { display: none; }
+    [data-chat=off] #chatButton { display: none; }
+    [data-header=center] #headerRow { flex-direction: column; height: auto; padding-block: 8px; gap: 6px; justify-content: center; }
+    .item.sold { opacity: .5; }
+    /* The theme button takes room, so narrow phones get a smaller name beside it. */
+    #siteName { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 420px) { #headerRow.has-toggle { gap: 8px; padding-inline: 10px; } #headerRow.has-toggle #siteName { font-size: 17px; white-space: normal; text-align: left; line-height: 1.05; } #headerRow.has-toggle #siteLogo { width: 32px; } }
+    .rich h3 { font-size: 1.25rem; font-weight: 700; margin-top: .75em; } .rich p { margin-top: .5em; } .rich ul { list-style: disc; padding-left: 1.25em; margin-top: .5em; } .rich a { color: rgb(var(--c-brand)); text-decoration: underline; }
+    .marquee { overflow: hidden; white-space: nowrap; } .marquee span { display: inline-block; padding-left: 100%; animation: marquee 18s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-100%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee { white-space: normal; } .marquee span { padding-left: 0; animation: none; } }
+    input:not([type=checkbox]) { background: rgb(var(--c-page)); color: #ffffff; }
+    input::placeholder { color: #9a8fa8; }
+    input[type=checkbox] { accent-color: rgb(var(--c-brand)); }
+    /* 16px stops iPhones from zooming in when typing */
+    input:not([type=checkbox]):not([type=range]) { font-size: 16px; min-height: 48px; }
+    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .tap { min-height: 44px; display: inline-flex; align-items: center; }
+    .tap.hidden { display: none; }
+    #buyBar { display: none; }
+    @media (max-width: 767px) {
+      body[data-tab=product] #bottomNav { display: none; }
+      body[data-tab=product] #buyBar { display: flex; }
+      /* It would cover the Buy buttons. These pages have their own WhatsApp link. */
+      body[data-tab=home] #chatButton, body[data-tab=product] #chatButton { display: none; }
     }
-    .brand-gradient { background: linear-gradient(135deg, #6d28d9, #4f46e5); }
-    .bkash-pink { background-color: #e2136e; }
-    .bottom-nav-shadow { box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06); }
-    .fab-shadow { box-shadow: 0 6px 20px rgba(109, 40, 217, 0.45); }
-    .marquee { white-space: nowrap; overflow: hidden; display: flex; align-items: center; }
-    .marquee span { display: inline-block; padding-left: 100%; animation: marquee 18s linear infinite; }
-    @keyframes marquee {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(-100%, 0); }
+    :focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px; }
+    /* Main buttons: yellow with cut corners */
+    .brand-gradient { background: linear-gradient(95deg, rgb(var(--c-button1)), rgb(var(--c-button2))); color: rgb(var(--c-buttonText)) !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    .brand-gradient:hover { filter: brightness(1.12); }
+    .step { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+    /* Payment methods. --pay is the colour of the one chosen. */
+    .pay-opt { border: 2px solid rgb(var(--c-line)); background: rgb(var(--c-card)); border-radius: 8px; padding: 10px 12px; text-align: left; min-width: 0; }
+    .pay-opt.on { border-color: var(--pay); background: color-mix(in srgb, var(--pay) 20%, rgb(var(--c-card))); }
+    .pay-opt b { display: flex; align-items: center; gap: 6px; font-size: 14px; color: rgb(var(--c-ink)); }
+    .pay-opt b i { width: 10px; height: 10px; border-radius: 50%; background: var(--pay); flex: none; }
+    .pay-opt b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pay-box { border: 1px solid color-mix(in srgb, var(--pay) 60%, rgb(var(--c-line))); background: color-mix(in srgb, var(--pay) 12%, rgb(var(--c-card))); border-radius: 8px; }
+    .pay-line { border: 1px solid color-mix(in srgb, var(--pay) 60%, rgb(var(--c-line))); }
+    .pay-fill { background: var(--pay); color: #fff; }
+    .pay-num { width: 22px; height: 22px; border-radius: 50%; background: var(--pay); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; margin-right: 6px; flex: none; }
+    .pay-qr { width: 160px; max-width: 100%; margin: 0 auto; border-radius: 8px; background: #fff; padding: 6px; }
+    /* Banner */
+    .slide { position: absolute; inset: 0; display: flex; align-items: flex-end; opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s; }
+    .slide.on { opacity: 1; visibility: visible; }
+    .slide-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+    .slide.on .slide-art { animation: zoom 7s ease-out both; }
+    @keyframes zoom { from { transform: scale(1.09); } }
+    .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(var(--c-page) / 0) 30%, rgb(var(--c-page) / .8) 72%, rgb(var(--c-page))); }
+    .slide-text { position: relative; z-index: 1; padding-bottom: 14px; text-shadow: 0 1px 10px #000; }
+    .slide-title { font-size: 38px; line-height: 1; color: rgb(var(--c-brand)); max-width: 9em; margin-bottom: 5px; }
+    .dot { width: 32px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .dot i { width: 9px; height: 9px; border-radius: 9px; background: #ffffff80; transition: width .3s; }
+    .dot.on i { width: 24px; background: rgb(var(--c-brand)); }
+    /* Categories as pictures */
+    #categoryGrid { scrollbar-width: none; }
+    #categoryGrid::-webkit-scrollbar { display: none; }
+    .rail { position: relative; flex: 0 0 104px; height: 122px; border: 2px solid rgb(var(--c-line)); background-size: cover; background-position: 50% 20%; overflow: hidden; text-align: left; transition: border-color .15s, box-shadow .15s; }
+    .rail::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(var(--c-page) / 0) 35%, rgb(var(--c-page) / .93) 82%); }
+    .rail img { position: absolute; z-index: 1; top: 4px; left: 4px; width: 38px; filter: drop-shadow(0 2px 5px #000); }
+    .rail span { position: absolute; z-index: 1; left: 7px; right: 5px; bottom: 6px; font: 800 16px/1.05 'Anek Bangla', sans-serif; font-stretch: 82%; }
+    .rail.on { border-color: rgb(var(--c-brand)); box-shadow: 0 0 16px #ff8a0099; }
+    .rail.on span { color: rgb(var(--c-brand)); }
+    /* Packages */
+    .item { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-align: center; border: 2px solid var(--tier); background: radial-gradient(circle at 50% 38%, var(--glow), rgb(var(--c-card)) 74%); transition: transform .12s, box-shadow .15s; }
+    .item::before { content: ''; position: absolute; left: 50%; top: 38%; width: 340px; height: 340px; margin: -170px; background: repeating-conic-gradient(#ffffff17 0 9deg, #fff0 9deg 24deg); -webkit-mask: radial-gradient(#000, #0000 62%); mask: radial-gradient(#000, #0000 62%); }
+    .item:hover { box-shadow: 0 0 22px -2px var(--tier); }
+    .item:active { transform: scale(.96); }
+    .item.on { border-color: rgb(var(--c-brand)); box-shadow: 0 0 0 2px rgb(var(--c-brand)), 0 0 22px #ff8a00aa; }
+    .tier-2::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, #fff0, #ffffff38, #fff0); animation: shine 4.5s ease-in-out infinite; }
+    @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+    .item-top { position: relative; height: 104px; display: flex; align-items: center; justify-content: center; padding: 14px 8px 0; }
+    .item-top img { max-width: 100%; max-height: 100%; filter: drop-shadow(0 6px 10px #0009); }
+    .item-name { position: relative; flex: 1; padding: 4px 6px 8px; font-size: 14px; line-height: 1.2; font-weight: 600; }
+    .item-name b { font: 800 30px/1 'Anek Bangla', sans-serif; font-stretch: 82%; }
+    .item-price { position: relative; background: linear-gradient(95deg, rgb(var(--c-button1)), rgb(var(--c-button2))); color: rgb(var(--c-buttonText)); font: 800 22px/1 'Anek Bangla', sans-serif; font-stretch: 82%; padding: 10px 4px 7px; }
+    .item-save { position: absolute; z-index: 1; top: 0; left: 0; background: #d9230f; font-size: 13px; line-height: 1; font-weight: 700; padding: 6px 12px 5px 7px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+    .tier-0 { --tier: #2f7fe0; --glow: #1f5fb8; }
+    .tier-1 { --tier: #a24df0; --glow: #6a2bb0; }
+    .tier-2 { --tier: #f0a010; --glow: #a8620a; }
+    .rays { background: radial-gradient(circle at 78% 24%, #6a2bb0, rgb(var(--c-card)) 62%); }
+    .rays > * { position: relative; }
+    .rays::before { content: ''; position: absolute; left: 78%; top: 24%; width: 640px; height: 640px; margin: -320px; background: repeating-conic-gradient(#ffffff14 0 9deg, #fff0 9deg 24deg); -webkit-mask: radial-gradient(#000, #0000 66%); mask: radial-gradient(#000, #0000 66%); }
+    .how { display: flex; align-items: center; gap: 14px; background: rgb(var(--c-card)); border-left: 4px solid #ffa000; padding: 12px 14px; }
+    .how img { width: 74px; height: 58px; object-fit: contain; flex-shrink: 0; }
+    /* Orders */
+    .order { background: rgb(var(--c-card)); border: 1px solid rgb(var(--c-line)); border-left: 4px solid rgb(var(--c-brand)); padding: 14px; }
+    .order.good { border-left-color: #10b981; }
+    .order.bad { border-left-color: #ef4444; }
+    .order img { max-width: 100%; max-height: 100%; }
+    .track { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; font-size: 13px; line-height: 1.25; text-align: center; color: rgb(var(--c-muted)); }
+    .track li { position: relative; } .track li + li::before { z-index: 0; }
+    .track li + li::before { content: ''; position: absolute; top: 14px; right: 50%; width: 100%; height: 4px; background: rgb(var(--c-line)); }
+    .track i { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0 auto 5px; border-radius: 50%; background: rgb(var(--c-line)); color: #fff; font-style: normal; font-weight: 700; }
+    .track .done, .track .now { color: #fff; font-weight: 700; }
+    .track .done i { background: #059669; }
+    .track .done + li::before { background: #059669; }
+    .track .now i { background: rgb(var(--c-brand)); color: #160900; animation: pulse 1.6s ease-out infinite; }
+    @keyframes pulse { from { box-shadow: 0 0 0 0 rgb(var(--c-brand) / .6); } to { box-shadow: 0 0 0 14px rgb(var(--c-brand) / 0); } }
+    #orderDone::backdrop { background: #000c; }
+    #donePicture img { height: 100%; }
+    /* Smaller boxes on the order page */
+    #packageGrid .item-top { height: 78px; padding-top: 18px; }
+    #packageGrid .item-name { font-size: 13px; }
+    #packageGrid .item-name b { display: block; font-size: 23px; }
+    #packageGrid .item-price { font-size: 19px; }
+    @media (min-width: 768px) {
+      .slide { align-items: center; }
+      .slide::after { background: linear-gradient(90deg, rgb(var(--c-page) / .88), rgb(var(--c-page) / 0) 58%), linear-gradient(rgb(var(--c-page) / 0) 70%, rgb(var(--c-page))); }
+      .slide-title { font-size: 68px; margin-bottom: 10px; }
+      .slide-text { font-size: 18px; }
+      .rail { height: 150px; }
+      .item-top { height: 140px; }
     }
+    .shade { background: linear-gradient(transparent 35%, rgb(var(--c-page) / .9) 88%); }
+    .tile { transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .tile:hover { border-color: rgb(var(--c-brand)); box-shadow: 0 0 26px -4px rgb(var(--c-brand) / .47); transform: translateY(-3px); }
+    .tile:active { transform: scale(.98); }
+    .tile img { transition: transform .25s; }
+    .tile:hover img { transform: scale(1.06); }
+    .ember { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffe04a; box-shadow: 0 0 8px 2px #ffb300; animation: ember linear infinite; }
+    @keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-46px, -420px) scale(.3); opacity: 0; } }
+    /* Diamond slider on the home page */
+    #hookRange { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; touch-action: pan-y; }
+    #hookRange::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, rgb(var(--c-line)); }
+    #hookRange::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ffe04a, #ffb300) 0 / var(--fill, 0%) 100% no-repeat, rgb(var(--c-line)); }
+    #hookRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -15px; border: 3px solid #ffe04a; border-radius: 50%; background: rgb(var(--c-card)) url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookRange::-moz-range-thumb { width: 36px; height: 36px; border: 3px solid #ffe04a; border-radius: 50%; background: rgb(var(--c-card)) url(/img/ff/gem-1.webp) center / 32px no-repeat; }
+    #hookPile img { position: absolute; width: 34px; opacity: 0; transform: translateY(-60px); transition: transform .3s cubic-bezier(.3, 1.5, .6, 1), opacity .15s; }
+    #hookPile img.on { opacity: 1; transform: none; }
+    .burst { position: fixed; z-index: 60; width: 34px; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { #hookPile img { transition: none; } .ember { display: none; } .slide.on .slide-art, .tier-2::after, .track .now i { animation: none; } .slide, .item, .tile, .tile img { transition: none; } }
   </style>
 </head>
-<body class="max-w-md mx-auto bg-[#f4f5fa] min-h-screen relative shadow-xl">
+<body class="overflow-x-clip bg-page text-ink min-h-screen pb-24 md:pb-10">
 
-  <!-- Top Header -->
-  <header class="bg-white sticky top-0 z-40 px-4 py-3 flex items-center justify-between shadow-sm">
-    <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
-      <div class="w-9 h-9 rounded-lg brand-gradient text-white flex items-center justify-center font-extrabold text-lg shadow">D</div>
-      <div class="font-extrabold text-[#4f46e5] text-base tracking-tight">
-        DIAMOND SHOP <span class="text-emerald-500">BD</span>
+  <!-- Support and language -->
+  <div class="hidden md:block bg-deep border-b border-line text-xs font-semibold">
+    <div class="max-w-5xl mx-auto px-4 h-9 flex items-center justify-between">
+      <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="text-ink"><i class="fa-brands fa-whatsapp text-emerald-400"></i> <span>WhatsApp (+880 1767-952819)</span></a>
+      <div class="flex gap-1">
+        <button type="button" id="lang-bn" lang="bn" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-md">বাংলা</button>
+        <button type="button" id="lang-en" lang="en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md">English</button>
       </div>
     </div>
-    <div class="flex items-center gap-2.5">
-      <button type="button" onclick="switchTab('addmoney')" class="brand-gradient text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm">
-        <i class="fa-solid fa-wallet"></i>
-        <span id="headerWalletBalance">0৳</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-deep sticky top-0 z-40 border-b border-line">
+    <div id="headerRow" class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="switchTab('home')" class="min-h-[44px] min-w-0 flex items-center gap-2 display text-[22px] leading-none whitespace-nowrap">
+        <img id="siteLogo" src="/img/gem.webp" alt="" class="w-10 max-[345px]:hidden" /> <span id="siteName">DIAMOND SHOP <span class="text-brand">BD</span></span>
       </button>
-      <button type="button" onclick="switchTab('account')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-sm border-2 border-purple-200">
-        <i class="fa-solid fa-user"></i>
-      </button>
+      <nav class="hidden md:flex gap-6 text-sm font-semibold text-muted">
+        <button type="button" data-nav="home" onclick="switchTab('home')">Home</button>
+        <button type="button" data-nav="orders" onclick="switchTab('orders')">My Orders</button>
+        <button type="button" data-nav="addmoney" onclick="switchTab('addmoney')">Add Money</button>
+        <button type="button" data-nav="codes" onclick="switchTab('codes')">My Codes</button>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="switchTab('addmoney')" class="border border-line rounded-lg h-11 md:h-10 px-3 text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-wallet text-brand"></i> <span id="headerWalletBalance">0৳</span>
+        </button>
+        <button type="button" id="langSwitch" onclick="setLanguage(lang === 'en' ? 'bn' : 'en')" class="md:hidden border border-line rounded-lg h-11 px-3 text-sm font-bold"></button>
+        <button type="button" aria-label="Account" onclick="switchTab('account')" class="max-md:hidden border border-line rounded-lg w-10 h-10 text-brand"><i class="fa-solid fa-user"></i></button>
+      </div>
     </div>
   </header>
 
-  <main class="p-3.5 space-y-4">
+  <main class="max-w-5xl mx-auto px-4 pb-6">
 
     <!-- HOME TAB -->
-    <section id="tab-home" class="space-y-4">
-      <div id="noticeBar" class="brand-gradient text-white rounded-xl px-3 py-2 flex items-center gap-2 text-xs shadow-sm">
-        <span class="bg-white/20 px-2 py-0.5 rounded-full font-bold flex items-center gap-1 shrink-0">
-          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> NOTICE
-        </span>
-        <div class="marquee flex-1">
-          <span>ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়। শুধুমাত্র bKash (01767952819) এর মাধ্যমে পেমেন্ট করুন।</span>
+    <section id="tab-home">
+      <!-- Banner: three slides, changed by showSlide() -->
+      <div id="slides" class="relative overflow-hidden" style="margin-inline: calc(50% - 50vw)">
+        <div class="slide on">
+          <picture>
+            <source media="(min-width: 768px)" srcset="/img/ff/slide-1.webp" />
+            <img src="/img/ff/slide-1-m.webp" alt="" class="slide-art" />
+          </picture>
+          <div class="slide-text w-full max-w-5xl mx-auto px-4">
+            <img src="/img/ff/logo.webp" alt="Free Fire" width="760" height="110" class="w-[190px] md:w-[340px] h-auto mb-1.5 md:mb-3" />
+            <h1 class="slide-title">ডায়মন্ড টপআপ</h1>
+            <p class="font-bold">⚡ ২ সেকেন্ডে টপআপ সার্ভিস</p>
+            <button type="button" onclick="goTo('categories')" class="brand-gradient display text-lg md:text-2xl px-6 md:px-8 h-12 md:h-14 mt-3">প্যাকেজ দেখুন</button>
+          </div>
         </div>
-        <button type="button" onclick="document.getElementById('noticeBar').remove()" class="text-white/80 hover:text-white shrink-0">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="slide ">
+          <picture>
+            <source media="(min-width: 768px)" srcset="/img/ff/slide-2.webp" />
+            <img src="/img/ff/slide-2-m.webp" alt="" class="slide-art" />
+          </picture>
+          <div class="slide-text w-full max-w-5xl mx-auto px-4">
+            <img src="/img/weekly.webp" alt="" class="w-16 md:w-28 mb-1" />
+            <h2 class="slide-title">উইকলি ও মান্থলি মেম্বারশিপ</h2>
+            <p id="weeklyFrom" class="font-bold"></p>
+            <button type="button" onclick="showStore('weekly'); goTo('categories')" class="brand-gradient display text-lg md:text-2xl px-6 md:px-8 h-12 md:h-14 mt-3">মেম্বারশিপ কিনুন</button>
+          </div>
+        </div>
+        <div class="slide ">
+          <picture>
+            <source media="(min-width: 768px)" srcset="/img/ff/slide-3.webp" />
+            <img src="/img/ff/slide-3-m.webp" alt="" class="slide-art" />
+          </picture>
+          <div class="slide-text w-full max-w-5xl mx-auto px-4">
+            <h2 class="slide-title">Free Fire ID কিনতে চান?</h2>
+            <p class="font-bold">বাংলাদেশ ও ইন্দোনেশিয়া সার্ভার</p>
+            <button type="button" onclick="goTo('idSale')" class="brand-gradient display text-lg md:text-2xl px-6 md:px-8 h-12 md:h-14 mt-3">ID দেখুন</button>
+          </div>
+        </div>
+        <div id="embers" aria-hidden="true"></div>
+        <div class="absolute z-20 bottom-0 right-2 md:right-8 flex">
+          <button type="button" class="dot on" aria-label="1" onclick="showSlide(0, true)"><i></i></button>
+          <button type="button" class="dot " aria-label="2" onclick="showSlide(1, true)"><i></i></button>
+          <button type="button" class="dot " aria-label="3" onclick="showSlide(2, true)"><i></i></button>
+        </div>
       </div>
 
-      <div class="brand-gradient rounded-2xl p-5 text-white relative overflow-hidden shadow-md">
-        <div class="relative z-10 max-w-[78%]">
-          <span class="inline-block bg-yellow-400 text-purple-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-2">
-            ⚡ ২ সেকেন্ডে টপআপ সার্ভিস
-          </span>
-          <h1 class="text-xl font-extrabold leading-snug">কিভাবে অ্যাড মানি করে অর্ডার করবেন?</h1>
-          <p class="text-xs text-purple-100 mt-1">শুধু bKash-এ Send Money করে TrxID দিন।</p>
-          <button type="button" onclick="switchTab('addmoney')" class="mt-3 bg-white text-purple-700 font-bold text-xs px-4 py-1.5 rounded-full shadow">
-            অ্যাড মানি করুন <i class="fa-solid fa-arrow-right ml-1"></i>
-          </button>
-        </div>
-        <i class="fa-solid fa-gem text-white/15 text-8xl absolute -right-4 -bottom-4 rotate-12"></i>
+      <button type="button" id="buyAgain" class="hidden w-full bg-card border border-brand rounded-lg px-4 py-2 text-left items-center gap-3">
+        <i class="fa-solid fa-rotate-right text-brand text-xl"></i>
+        <span class="flex-1"><span class="block display text-lg leading-tight">আগের মতো আবার কিনুন</span><span id="buyAgainText" class="block text-sm text-muted"></span></span>
+        <i class="fa-solid fa-chevron-right text-muted"></i>
+      </button>
+
+      <!-- Store: categories as pictures, packages below. Filled by showStore() -->
+      <div id="categories" class="scroll-mt-20">
+        <div id="categoryGrid" class="-mx-4 md:mx-0 px-4 md:px-0 flex md:grid md:grid-cols-7 gap-2.5 overflow-x-auto py-1.5"></div>
+        <div id="storeGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4 mt-3 md:mt-5"></div>
+        <p id="storeNote" class="text-[13px] text-muted mt-2 hidden"></p>
+        <p id="payPitch" class="text-sm text-muted mt-4"></p>
       </div>
 
-      <!-- WhatsApp Support Only (No Telegram, No Admin Link) -->
-      <a href="https://wa.me/9710552793419" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-3 flex items-center justify-center gap-2.5 shadow-sm transition">
-        <i class="fa-brands fa-whatsapp text-2xl"></i>
-        <div class="leading-tight text-left">
-          <div class="text-[10px] opacity-90">CHAT SUPPORT</div>
-          <div class="text-xs font-bold">WhatsApp (+971 0552793419)</div>
+      <!-- Hook: slide to choose an amount. Filled by loadHook() -->
+      <div id="hook" class="rays relative overflow-hidden w-full md:p-6 border-2 border-brand px-4 py-4">
+        <label for="hookRange" class="relative block display text-2xl leading-tight">কত ডায়মন্ড চান? স্লাইড করুন</label>
+        <div class="flex items-end justify-between h-[66px] md:h-[84px]">
+          <div class="display leading-none whitespace-nowrap"><span id="hookCount" class="text-6xl text-brand">0</span> <span class="text-xl">Diamond</span></div>
+          <div id="hookPile" aria-hidden="true" class="relative w-[130px] h-[80px] shrink-0 origin-bottom-right max-[345px]:scale-[.65] max-[345px]:-ml-12"></div>
         </div>
-      </a>
+        <input id="hookRange" type="range" min="0" max="0" value="0" oninput="moveHook()" />
+        <p id="hookSave" class="text-sm font-semibold text-emerald-300 min-h-[20px]"></p>
+        <button type="button" id="hookBuy" onclick="buyFromHook()" class="brand-gradient display text-xl w-full h-14 mt-2"></button>
+        <button type="button" id="hookMore" onclick="stepHook()" class="block w-full text-sm font-semibold text-brand h-10 mt-1"></button>
+      </div>
 
-      <!-- TOPUP Categories -->
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <span class="w-1 h-5 bg-purple-700 rounded-full"></span>
-          <h2 class="font-extrabold text-gray-800 text-base tracking-wide">TOPUP</h2>
+      <!-- Money back on every order. Filled by renderRewards() -->
+      <div id="rewardCard" class="hidden items-center gap-4 border-2 border-emerald-500 p-4 md:p-6" style="background: linear-gradient(100deg, #064e3b, #18131f 75%)">
+        <div id="rewardPercent" class="display text-6xl md:text-7xl leading-none text-brand shrink-0"></div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-2xl md:text-3xl leading-tight">প্রতি অর্ডারে টাকা ফেরত!</h2>
+          <p id="rewardText" class="text-sm md:text-base text-ink/80"></p>
+          <p id="rewardTotal" class="font-bold text-emerald-300 mt-1"></p>
+          <button type="button" id="rewardLogin" onclick="switchTab('account')" class="tap font-bold text-brand underline">লগইন করে রিওয়ার্ড ব্যবহার করুন</button>
         </div>
-        <div class="grid grid-cols-3 gap-2.5" id="categoryGrid"></div>
+      </div>
+
+      <!-- Game IDs for sale: each one is different, so customers ask on WhatsApp -->
+      <div id="idSale" class="pt-3">
+        <h2 class="text-4xl leading-tight">Free Fire ID বিক্রি হচ্ছে</h2>
+        <p class="text-base text-muted mt-1">বাংলাদেশ ও ইন্দোনেশিয়া সার্ভারের ID আছে। দাম ও বিস্তারিত জানতে WhatsApp-এ মেসেজ দিন।</p>
+        <div class="grid grid-cols-2 gap-3 md:gap-4 mt-4">
+          <a href="https://wa.me/8801767952819?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20Free%20Fire%20ID%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Bangladesh%20server)%E0%A5%A4%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%93%20%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="tile relative block h-56 md:h-64 border border-line rounded-lg overflow-hidden">
+            <img src="/img/ff/id-bd.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+            <span class="shade absolute inset-0 p-3 sm:p-4 flex flex-col sm:flex-row justify-end items-start sm:items-end gap-2 sm:gap-3">
+              <svg viewBox="0 0 30 20" aria-hidden="true" class="w-10 sm:w-12 shrink-0"><path fill="#006a4e" d="M0 0h30v20H0z"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg>
+              <span class="sm:flex-1 display text-xl sm:text-2xl leading-none">বাংলাদেশ সার্ভারের ID</span>
+              <span class="step bg-emerald-600 text-white text-sm font-bold px-4 py-2 whitespace-nowrap"><i class="fa-brands fa-whatsapp"></i> <span>দাম জানুন</span></span>
+            </span>
+          </a>
+          <a href="https://wa.me/8801767952819?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20Free%20Fire%20ID%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(Indonesia%20server)%E0%A5%A4%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%93%20%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="tile relative block h-56 md:h-64 border border-line rounded-lg overflow-hidden">
+            <img src="/img/ff/id-indo.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+            <span class="shade absolute inset-0 p-3 sm:p-4 flex flex-col sm:flex-row justify-end items-start sm:items-end gap-2 sm:gap-3">
+              <svg viewBox="0 0 30 20" aria-hidden="true" class="w-10 sm:w-12 shrink-0"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#e70011" d="M0 0h30v10H0z"/></svg>
+              <span class="sm:flex-1 display text-xl sm:text-2xl leading-none">ইন্দোনেশিয়া সার্ভারের ID</span>
+              <span class="step bg-emerald-600 text-white text-sm font-bold px-4 py-2 whitespace-nowrap"><i class="fa-brands fa-whatsapp"></i> <span>দাম জানুন</span></span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- How to buy -->
+      <div id="howto" class="pt-3">
+        <h2 class="text-4xl leading-tight mb-3">কীভাবে কিনবেন</h2>
+        <div class="grid md:grid-cols-3 gap-2.5 md:gap-4">
+          <div class="how">
+            <img src="/img/pile-4.webp" alt="" loading="lazy" />
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">1.</span> <span>প্যাকেজ বাছুন</span></h3><p class="text-sm text-muted">যত বড় প্যাকেজ, তত বেশি ডায়মন্ড</p></div>
+          </div>
+          <div class="how">
+            <img src="/img/uid.webp" alt="" loading="lazy" />
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">2.</span> <span>Player ID দিন</span></h3><p class="text-sm text-muted">গেমের প্রোফাইল থেকে কপি করুন</p></div>
+          </div>
+          <div class="how">
+            <img src="/img/weeklylite.webp" alt="" loading="lazy" />
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">3.</span> <span id="howPay">পেমেন্ট করুন</span></h3><p class="text-sm text-muted">Send Money করে TrxID দিন, তারপর অর্ডার লাইভ দেখুন</p></div>
+          </div>
+        </div>
       </div>
 
       <!-- Recent Orders -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+      <div id="recentBox" class="hidden bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center">
+            <div class="w-9 h-9 rounded-lg bg-[#35122a] text-[#ff8fc0] flex items-center justify-center">
               <i class="fa-solid fa-bag-shopping"></i>
             </div>
             <div>
-              <h3 class="font-bold text-gray-800 text-sm leading-none">Recent Orders</h3>
-              <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-1">
+              <h3 class="display text-2xl leading-none">Recent Orders</h3>
+              <span id="recentLiveBadge" class="hidden text-[13px] text-emerald-300 font-semibold items-center gap-1 mt-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live
               </span>
             </div>
           </div>
-          <button type="button" onclick="loadOrdersAndRender()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs">
+          <button type="button" onclick="loadRecentOrders()" class="w-11 h-11 rounded-full bg-raise text-ink/80 flex items-center justify-center text-xs">
             <i class="fa-solid fa-rotate-right"></i>
           </button>
         </div>
         <div id="recentOrdersList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Contact Us -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-2.5">
-        <h3 class="font-extrabold text-gray-800 text-sm">Contact Us</h3>
-        <a href="https://wa.me/9710552793419" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-100">
-          <i class="fa-brands fa-whatsapp text-2xl text-emerald-500"></i>
-          <div>
-            <div class="text-xs font-bold text-gray-800">WhatsApp HelpLine <i class="fa-solid fa-circle-check text-blue-500 text-[10px]"></i></div>
-            <div class="text-[11px] text-gray-500">+971 0552793419 (সকাল ৮টা থেকে রাত ১২টা)</div>
-          </div>
-        </a>
-        <div class="text-center text-[11px] text-gray-400 pt-1">
-          © 2026 Diamond Shop BD • Payment: bKash Only (01767952819)
-        </div>
-      </div>
+
+      <!-- Help -->
+      <a id="help" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="tile relative flex items-end h-52 md:h-64 overflow-hidden border border-line">
+        <img src="/img/ff/help.webp" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[50%_15%]" />
+        <span class="absolute inset-0" style="background: linear-gradient(90deg, #0c0910f0 20%, #0c091000 85%)"></span>
+        <span class="relative p-4 md:p-6">
+          <span class="block display text-3xl md:text-4xl leading-none">সাহায্য লাগবে?</span>
+          <span class="block text-sm md:text-base mt-1">সকাল ৮টা থেকে রাত ১২টা</span>
+          <span class="step inline-block bg-emerald-600 text-white font-bold px-5 py-3 mt-3"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp করুন</span></span>
+        </span>
+      </a>
+      <p id="siteFooter" class="text-center text-[13px] text-muted">
+        <span id="footerPay">© 2026 Diamond Shop BD</span><br />
+        <span>Diamond Shop BD একটি স্বাধীন দোকান। Garena-এর সাথে এর কোনো সম্পর্ক নেই।</span>
+      </p>
     </section>
 
     <!-- PRODUCT ORDER TAB -->
-    <section id="tab-product" class="hidden space-y-4">
-      <button type="button" onclick="switchTab('home')" class="text-xs font-bold text-purple-700 flex items-center gap-1">
+    <section id="tab-product" class="hidden space-y-3 md:space-y-4 pt-1 md:pt-5">
+      <button type="button" onclick="switchTab('home')" class="tap text-sm font-bold text-brand gap-2">
         <i class="fa-solid fa-arrow-left"></i> হোমে ফিরে যান
       </button>
 
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-purple-100 flex items-center gap-3">
-        <div id="prodIconBox" class="w-12 h-12 rounded-xl brand-gradient text-white flex items-center justify-center text-xl shrink-0"></div>
+      <div id="prodBanner" class="bg-card rounded-lg p-3.5 border border-line flex items-center gap-3 bg-cover bg-[50%_25%] min-h-[116px]">
+        <div id="prodIconBox" class="w-20 md:w-28 shrink-0"></div>
         <div>
-          <h2 id="prodTitle" class="font-extrabold text-gray-800 text-base">UID Topup [BD SERVER]</h2>
-          <span class="text-[11px] bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full font-semibold">
+          <img src="/img/ff/logo.webp" alt="Free Fire" class="w-32 mb-2" />
+          <h2 id="prodTitle" class="text-ink text-2xl leading-tight">UID Topup [BD SERVER]</h2>
+          <span class="text-[13px] bg-raise text-brand px-2 py-0.5 rounded-full font-semibold">
             <i class="fa-solid fa-bolt text-yellow-500"></i> ২ সেকেন্ডে টপআপ
           </span>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 items-start">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">1</span>
-          <h3 class="font-bold text-gray-800 text-sm">Select Recharge</h3>
+          <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">1</span>
+          <h3 class="font-bold text-ink text-sm">Select Recharge</h3>
         </div>
-        <div id="packageGrid" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="packageGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+      <div class="space-y-4">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">2</span>
-          <h3 class="font-bold text-gray-800 text-sm">Account Info</h3>
+          <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">2</span>
+          <h3 class="font-bold text-ink text-sm">Account Info</h3>
         </div>
-        <label class="text-xs text-gray-600 font-semibold block mb-1.5">এখানে গেমের আইডি কোড দিন (Player ID)</label>
-        <input id="playerIdInput" type="text" placeholder="যেমন: 10746789199" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-600" />
-        <button type="button" onclick="checkPlayerId()" class="w-full mt-2.5 brand-gradient text-white py-2.5 rounded-xl text-xs font-bold shadow-sm">
-          আপনার গেম আইডির নাম চেক করুন
-        </button>
-        <p id="playerCheckMsg" class="text-xs mt-2 font-semibold hidden"></p>
+        <label class="text-xs text-ink/80 font-semibold block mb-1.5">এখানে গেমের আইডি কোড দিন (Player ID)</label>
+        <div class="flex gap-2">
+          <input id="playerIdInput" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" oninput="checkPlayerId()" placeholder="যেমন: 10746789199" class="flex-1 min-w-0 border border-line rounded-lg px-3.5 focus:outline-none focus:border-brand" />
+          <button type="button" onclick="pasteInto('playerIdInput')" class="border border-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
+        </div>
+        <p id="playerCheckMsg" class="text-sm mt-2 font-semibold hidden"></p>
+        <p class="text-xs text-muted mt-2">ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়।</p>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
-          <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">3</span>
-          <h3 class="font-bold text-gray-800 text-sm">Select one option (Wallet / bKash)</h3>
+          <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">3</span>
+          <h3 class="font-bold text-ink text-sm">পেমেন্ট মেথড বাছুন</h3>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button type="button" id="payOptWallet" onclick="selectPayMethod('wallet')" class="border-2 border-purple-600 bg-purple-50/60 rounded-xl p-3 text-left">
-            <div class="font-extrabold text-purple-700 text-sm"><i class="fa-solid fa-wallet mr-1"></i> ওয়ালেট</div>
-            <div class="text-[11px] text-gray-500 mt-0.5">Wallet Pay</div>
-          </button>
-          <button type="button" id="payOptBkash" onclick="selectPayMethod('bkash')" class="border-2 border-gray-200 bg-white rounded-xl p-3 text-left">
-            <div class="font-extrabold text-[#e2136e] text-sm"><i class="fa-solid fa-mobile-screen-button mr-1"></i> bKash Pay</div>
-            <div class="text-[11px] text-gray-500 mt-0.5">Send Money</div>
+        <div id="payOptions" class="grid grid-cols-2 gap-2.5 mb-3" role="group" aria-label="পেমেন্ট মেথড বাছুন">
+          <button type="button" id="payOptWallet" onclick="selectPayMethod('wallet')" class="pay-opt" style="--pay: rgb(var(--c-brand))">
+            <b><i></i><span>ওয়ালেট</span></b>
+            <span class="block text-[13px] text-muted mt-0.5">ব্যালেন্স থেকে</span>
           </button>
         </div>
 
-        <div id="bkashDirectBox" class="hidden bg-pink-50 border border-pink-200 rounded-xl p-3 mb-3 space-y-2 text-xs">
-          <div class="font-bold text-[#e2136e]">শুধু বিকাশ Send Money: 01767952819</div>
-          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-pink-200">
-            <span class="font-extrabold text-gray-800 text-sm">01767952819</span>
-            <button type="button" onclick="copyText('01767952819')" class="bg-[#e2136e] text-white px-2.5 py-1 rounded text-[11px] font-bold">Copy</button>
+        <div id="payBox" class="hidden pay-box p-3 mb-3 space-y-2.5 text-xs">
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">1</span><span id="payStep1"></span></p>
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">2</span><span id="payStep2">এই নম্বরটি কপি করে দিন</span></p>
+          <div class="pay-line flex items-center justify-between gap-2 bg-card pl-3 rounded-lg overflow-hidden">
+            <span id="payNumber" class="font-bold text-ink text-lg break-all"></span>
+            <button type="button" onclick="copyText(currentMethod().number)" class="pay-fill px-5 h-12 text-sm font-bold shrink-0">Copy</button>
           </div>
-          <input id="orderSenderNumber" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-pink-200 rounded-lg px-3 py-2 bg-white" />
-          <input id="orderTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-pink-200 rounded-lg px-3 py-2 bg-white" />
+          <img id="payQr" class="pay-qr hidden" alt="QR" />
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">3</span><span>ঠিক এই পরিমাণ টাকা পাঠান</span></p>
+          <p id="payMethodNote" class="hidden text-sm text-ink whitespace-pre-line"></p>
+          <p id="payNote" class="hidden text-sm text-ink whitespace-pre-line"></p>
+          <p id="sendHint" class="text-muted text-sm">আগে একটি প্যাকেজ সিলেক্ট করুন!</p>
+          <div id="sendAmountRow" class="pay-line hidden items-center justify-between bg-card pl-3 rounded-lg overflow-hidden">
+            <span id="sendAmount" class="font-bold text-ink text-lg"></span>
+            <button type="button" onclick="copyText(String(state.selectedPackage.price))" class="pay-fill px-5 h-12 text-sm font-bold">Copy</button>
+          </div>
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">4</span><span id="payStep4"></span></p>
+          <div class="flex gap-2">
+            <input id="orderTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TrxID" class="pay-line flex-1 min-w-0 rounded-lg px-3" />
+            <button type="button" onclick="pasteInto('orderTrxId')" class="pay-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
+          </div>
+          <p id="orderTrxNote" class="hidden text-sm font-bold" role="status"></p>
+          <p class="text-muted text-[13px]">মেসেজ থেকে শুধু TrxID পাঠানো হয়, আপনার ব্যালেন্স পাঠানো হয় না।</p>
+          <input id="orderSenderNumber" type="tel" autocomplete="tel" class="pay-line w-full rounded-lg px-3" />
         </div>
 
-        <div class="text-xs text-gray-600 space-y-1 mb-3 bg-gray-50 p-2.5 rounded-xl">
-          <div class="flex justify-between"><span>আপনার অ্যাকাউন্ট ব্যালেন্স:</span><span class="font-bold text-gray-800" id="orderWalletBal">৳ 0.00</span></div>
-          <div class="flex justify-between"><span>প্রোডাক্ট কিনতে প্রয়োজন:</span><span class="font-bold text-purple-700" id="orderNeedAmount">৳ 0</span></div>
+        <div class="text-xs text-ink/80 space-y-1 mb-3 bg-raise p-2.5 rounded-lg">
+          <div id="orderBalanceRow" class="flex justify-between"><span>আপনার অ্যাকাউন্ট ব্যালেন্স:</span><span class="font-bold text-ink" id="orderWalletBal">৳ 0.00</span></div>
+          <div class="flex justify-between"><span>প্রোডাক্ট কিনতে প্রয়োজন:</span><span class="font-bold text-brand" id="orderNeedAmount">৳ 0</span></div>
+          <div id="orderRewardRow" class="hidden justify-between text-emerald-300 font-bold"><span>অর্ডার সম্পন্ন হলে ফেরত পাবেন:</span><span id="orderReward"></span></div>
         </div>
 
-        <button type="button" onclick="placeOrder()" class="w-full brand-gradient text-white py-3 rounded-xl font-extrabold text-sm shadow-md">Buy Now</button>
+        <p id="walletLoginNote" class="hidden text-xs font-bold text-brand mb-3">ওয়ালেট দিয়ে কিনতে লগইন লাগবে। টাকা পাঠিয়ে লগইন ছাড়াই কিনতে পারবেন।</p>
+        <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="max-md:hidden disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm">Buy Now</button>
+        <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="md:hidden tap w-full justify-center gap-2 text-sm font-bold text-emerald-300"><i class="fa-brands fa-whatsapp text-lg"></i> <span>সাহায্য লাগবে? WhatsApp করুন</span></a>
+      </div>
+      </div>
       </div>
     </section>
 
+    <!-- A page made in the admin panel, /p/... Filled by site.js -->
+    <section id="tab-page" class="hidden space-y-4 pt-5 max-w-3xl mx-auto"></section>
+
     <!-- MY ORDERS TAB -->
-    <section id="tab-orders" class="hidden space-y-3">
-      <h2 class="font-extrabold text-gray-800 text-lg"><i class="fa-solid fa-list text-purple-700 mr-1"></i> My Orders</h2>
+    <section id="tab-orders" class="hidden space-y-3 pt-5 max-w-xl mx-auto">
+      <h2 class="font-bold text-ink text-lg"><i class="fa-solid fa-list text-brand mr-1"></i> My Orders</h2>
+      <div id="ordersLoginHint" class="hidden bg-raise border border-line rounded-lg px-3 py-2 text-sm text-ink">
+        <span>লগইন করলে যেকোনো ফোন থেকে আপনার অর্ডার দেখতে পারবেন।</span>
+        <button type="button" onclick="askLogin('orders')" class="tap w-full font-bold text-brand underline">লগইন</button>
+      </div>
       <div id="myOrdersList" class="space-y-3"></div>
     </section>
 
     <!-- ADD MONEY TAB -->
-    <section id="tab-addmoney" class="hidden space-y-4">
-      <div class="bkash-pink rounded-2xl p-4 text-white shadow-md">
-        <div class="text-xs opacity-90">Add Money (Only bKash)</div>
-        <div class="text-2xl font-extrabold mt-0.5">বিকাশে টাকা অ্যাড করুন</div>
+    <section id="tab-addmoney" class="hidden space-y-4 pt-5 max-w-xl mx-auto">
+      <h2 class="font-bold text-ink text-lg"><i class="fa-solid fa-wallet text-brand mr-1"></i> <span>ওয়ালেটে টাকা অ্যাড করুন</span></h2>
+
+      <div id="moneyLoginBox" class="hidden bg-card rounded-lg p-5 border border-line text-center space-y-3">
+        <p class="text-sm font-bold text-ink">ওয়ালেটে টাকা রাখতে লগইন করুন।</p>
+        <p class="text-xs text-muted">লগইন ছাড়াও টাকা পাঠিয়ে সরাসরি কিনতে পারবেন।</p>
+        <button type="button" onclick="askLogin('addmoney')" class="w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm">লগইন / অ্যাকাউন্ট খুলুন</button>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100 space-y-3">
-        <div class="flex items-center justify-between bg-pink-50 border border-pink-200 rounded-xl p-3">
-          <div>
-            <div class="text-[11px] text-pink-600 font-bold">bKash Personal Number</div>
-            <div class="text-lg font-extrabold text-gray-800">01767952819</div>
+      <div id="moneyForm" class="bg-card rounded-lg p-4 border border-line space-y-3">
+        <div id="moneyOptions" class="grid grid-cols-2 gap-2.5" role="group" aria-label="পেমেন্ট মেথড বাছুন"></div>
+        <div class="pay-box flex items-center justify-between gap-2 p-3">
+          <div class="min-w-0">
+            <div id="moneyLabel" class="text-[13px] font-bold text-ink"></div>
+            <div id="moneyNumber" class="text-lg font-bold text-ink break-all"></div>
           </div>
-          <button type="button" onclick="copyText('01767952819')" class="bkash-pink text-white px-3.5 py-2 rounded-lg text-xs font-bold">Copy</button>
+          <button type="button" onclick="copyText(currentMoneyMethod().number)" class="pay-fill px-3.5 h-11 rounded-lg text-xs font-bold shrink-0">Copy</button>
         </div>
+        <img id="moneyQr" class="pay-qr hidden" alt="QR" />
+        <p id="moneyNote" class="hidden text-sm text-ink whitespace-pre-line"></p>
 
-        <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
-        <input id="addMoneySender" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
-        <input id="addMoneyTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm" />
-        <button type="button" onclick="submitAddMoney()" class="w-full bkash-pink text-white py-3 rounded-xl font-bold text-sm shadow-md">Submit Add Money Request</button>
+        <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="addMoneySender" type="tel" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <div class="flex gap-2">
+          <input id="addMoneyTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Transaction ID (TrxID)" class="flex-1 min-w-0 border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+          <button type="button" onclick="pasteInto('addMoneyTrxId')" class="border border-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
+        </div>
+        <p id="addMoneyTrxNote" class="hidden text-sm font-bold" role="status"></p>
+        <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full pay-fill py-3 rounded-lg font-bold text-sm">রিকোয়েস্ট পাঠান</button>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
-        <h3 class="font-bold text-gray-800 text-sm mb-2">Wallet Requests</h3>
+      <div class="bg-card rounded-lg p-4 border border-line">
+        <h3 class="font-bold text-ink text-sm mb-2">Wallet Requests</h3>
         <div id="walletHistoryList" class="space-y-2 text-xs"></div>
       </div>
     </section>
 
     <!-- MY CODES TAB -->
-    <section id="tab-codes" class="hidden space-y-3">
-      <h2 class="font-extrabold text-gray-800 text-lg"><i class="fa-solid fa-ticket text-purple-700 mr-1"></i> My Codes</h2>
-      <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-100">
-        <i class="fa-solid fa-box-open text-4xl text-gray-300 mb-2"></i>
-        <p class="text-sm font-bold text-gray-700">এখনো কোনো রিডিম কোড নেই</p>
+    <section id="tab-codes" class="hidden space-y-3 pt-5 max-w-xl mx-auto">
+      <h2 class="font-bold text-ink text-lg"><i class="fa-solid fa-ticket text-brand mr-1"></i> My Codes</h2>
+      <div class="bg-card rounded-lg p-6 text-center border border-line">
+        <i class="fa-solid fa-box-open text-4xl text-line mb-2"></i>
+        <p class="text-sm font-bold text-ink">এখনো কোনো রিডিম কোড নেই</p>
       </div>
     </section>
 
     <!-- MY ACCOUNT TAB -->
-    <section id="tab-account" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center">
-        <div class="w-20 h-20 rounded-full brand-gradient text-white mx-auto flex items-center justify-center text-3xl font-extrabold">D</div>
-        <h2 class="font-extrabold text-gray-800 text-lg mt-2.5">Diamond Shop Member <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Verified</span></h2>
-        <div class="text-xs text-gray-500 mt-0.5">Support PIN: <span class="font-bold text-gray-700">384651</span></div>
-        <div class="mt-3 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 px-4 py-1.5 rounded-xl">
+    <section id="tab-account" class="hidden space-y-4 pt-5 max-w-xl mx-auto">
+      <!-- Shown to guests. The texts are set by setAuthMode(). -->
+      <form id="authCard" onsubmit="event.preventDefault(); submitAuth()" class="bg-card rounded-lg p-5 border border-line space-y-3">
+        <h2 id="authTitle" class="font-bold text-ink text-lg"></h2>
+        <p id="authHint" class="text-xs text-muted"></p>
+        <a id="authWhatsApp" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-emerald-300"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp-এ কোড চান</span></a>
+        <input id="authPhone" type="tel" autocomplete="username" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="authCode" type="text" autocomplete="one-time-code" placeholder="রিসেট কোড" class="hidden w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="authPassword" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <label class="tap gap-2 text-sm text-ink/80"><input id="authShow" type="checkbox" onchange="document.getElementById('authPassword').type = this.checked ? 'text' : 'password'" /> <span>পাসওয়ার্ড দেখান</span></label>
+        <p id="authError" role="alert" class="hidden text-xs font-bold text-red-400"></p>
+        <button id="authBtn" type="submit" class="disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm"></button>
+        <div class="flex items-center justify-between text-xs font-bold text-brand">
+          <button id="authSwitch" type="button" class="tap" onclick="setAuthMode(authMode === 'login' ? 'signup' : 'login')"></button>
+          <button id="authForgot" type="button" class="tap" onclick="setAuthMode('reset')">পাসওয়ার্ড ভুলে গেছেন?</button>
+        </div>
+      </form>
+
+      <div id="memberCard" class="hidden bg-card rounded-lg p-5 border border-line text-center">
+        <img src="/img/uid.webp" alt="" class="w-36 mx-auto" />
+        <h2 class="font-bold text-ink text-lg mt-2.5">Diamond Shop Member <span class="text-[12px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Verified</span></h2>
+        <div id="accountPhone" class="text-sm font-bold text-ink mt-0.5"></div>
+        <div class="mt-3 inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/40 px-4 py-1.5 rounded-lg">
           <i class="fa-solid fa-crown text-amber-500"></i>
-          <span class="text-xs font-extrabold text-amber-800" id="accountRankBadge">Bronze Member</span>
+          <span class="text-xs font-bold text-amber-300" id="accountRankBadge">Bronze Member</span>
         </div>
-        <div class="mt-4 bg-slate-50 rounded-xl p-3.5 text-left border border-gray-100">
-          <div class="text-xs text-gray-500">Wallet Balance</div>
-          <div class="text-2xl font-extrabold text-gray-800" id="accountWalletBalance">Tk 0</div>
-          <button type="button" onclick="switchTab('addmoney')" class="mt-2.5 w-full brand-gradient text-white py-2.5 rounded-xl text-xs font-bold">Add Money</button>
+        <div class="mt-4 bg-raise rounded-lg p-3.5 text-left border border-line">
+          <div class="text-xs text-muted">Wallet Balance</div>
+          <div class="text-2xl font-bold text-ink" id="accountWalletBalance">Tk 0</div>
+          <div id="accountReward" class="text-sm font-bold text-emerald-300 mt-1"></div>
+          <button type="button" onclick="switchTab('addmoney')" class="mt-2.5 w-full brand-gradient text-white py-2.5 rounded-lg text-xs font-bold">Add Money</button>
         </div>
+        <button type="button" onclick="logout()" class="tap mt-2 text-sm font-bold text-red-400">লগআউট</button>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-gray-100">
-          <div class="text-[10px] text-gray-400 font-bold uppercase">Orders</div>
-          <div class="text-lg font-extrabold text-gray-800" id="statOrdersCount">0</div>
+        <div class="bg-card rounded-lg p-3.5 border border-line">
+          <div class="text-[12px] text-muted font-bold uppercase">Orders</div>
+          <div class="text-lg font-bold text-ink" id="statOrdersCount">0</div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-gray-100">
-          <div class="text-[10px] text-gray-400 font-bold uppercase">Total Spend</div>
-          <div class="text-lg font-extrabold text-gray-800" id="statTotalSpend">0 Tk</div>
+        <div class="bg-card rounded-lg p-3.5 border border-line">
+          <div class="text-[12px] text-muted font-bold uppercase">Total Spend</div>
+          <div class="text-lg font-bold text-ink" id="statTotalSpend">0 Tk</div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+      <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-extrabold text-gray-800 text-base">Rank Journey</h3>
-          <span class="text-xs font-bold text-purple-700" id="rankProgressText">1/6</span>
+          <h3 class="font-bold text-ink text-base">Rank Journey</h3>
+          <span class="text-xs font-bold text-brand" id="rankProgressText">1/6</span>
         </div>
         <div id="rankJourneyList" class="space-y-2.5"></div>
       </div>
+
+      <button type="button" onclick="switchTab('codes')" class="md:hidden w-full bg-card rounded-lg px-4 h-14 border border-line flex items-center gap-3 text-sm font-bold">
+        <i class="fa-solid fa-ticket text-brand"></i> <span class="flex-1 text-left">My Codes</span> <i class="fa-solid fa-chevron-right text-muted"></i>
+      </button>
     </section>
 
   </main>
 
-  <a href="https://wa.me/9710552793419" target="_blank" rel="noopener noreferrer" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg">
+  <a id="chatButton" href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white bottom-nav-shadow z-50 px-2 pt-2 pb-3 flex items-center justify-around border-t border-gray-100">
-    <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center text-purple-700 text-[10px] font-bold gap-0.5 w-14">
-      <i class="fa-solid fa-house text-lg"></i><span>Home</span>
-    </button>
-    <button type="button" onclick="switchTab('orders')" id="nav-orders" class="flex flex-col items-center text-gray-400 text-[10px] font-semibold gap-0.5 w-14">
-      <i class="fa-solid fa-bag-shopping text-lg"></i><span>My Orders</span>
-    </button>
-    <button type="button" onclick="switchTab('addmoney')" class="flex flex-col items-center -mt-7">
-      <div class="w-12 h-12 rounded-full brand-gradient text-white flex items-center justify-center text-2xl fab-shadow border-4 border-white">
-        <i class="fa-solid fa-plus"></i>
-      </div>
-      <span class="text-[10px] font-semibold text-gray-500 mt-0.5">Add Money</span>
-    </button>
-    <button type="button" onclick="switchTab('codes')" id="nav-codes" class="flex flex-col items-center text-gray-400 text-[10px] font-semibold gap-0.5 w-14">
-      <i class="fa-solid fa-ticket text-lg"></i><span>My Codes</span>
-    </button>
-    <button type="button" onclick="switchTab('account')" id="nav-account" class="flex flex-col items-center text-gray-400 text-[10px] font-semibold gap-0.5 w-14">
-      <i class="fa-regular fa-user text-lg"></i><span>My Account</span>
-    </button>
+  <nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-deep border-t border-line grid grid-cols-5 text-[12px] leading-tight pt-1.5 pb-[calc(.5rem+env(safe-area-inset-bottom))]">
+    <button type="button" onclick="switchTab('home')" data-nav="home" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-house text-xl"></i><span>Home</span></button>
+    <button type="button" onclick="switchTab('orders')" data-nav="orders" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-bag-shopping text-xl"></i><span>My Orders</span></button>
+    <button type="button" onclick="openCategory('uid')" data-nav="product" class="flex flex-col items-center justify-end gap-1 h-12"><span class="-mt-8 w-14 h-14 rounded-full border-4 border-deep flex items-center justify-center" style="background: linear-gradient(135deg, #ffe04a, #ffb300)"><img src="/img/ff/gem-1.webp" alt="" class="w-9" /></span><span>TOPUP</span></button>
+    <button type="button" onclick="switchTab('addmoney')" data-nav="addmoney" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-wallet text-xl"></i><span>Add Money</span></button>
+    <button type="button" onclick="switchTab('account')" data-nav="account" class="flex flex-col items-center justify-end gap-1 h-12"><i class="fa-solid fa-user text-xl"></i><span>Account</span></button>
   </nav>
 
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl hidden z-50"></div>
+  <!-- Phones: always shows the price and the next step of the order -->
+  <div id="buyBar" class="fixed bottom-0 inset-x-0 z-50 bg-deep border-t border-line items-center gap-3 px-4 pt-2.5 pb-[calc(.6rem+env(safe-area-inset-bottom))]">
+    <div class="flex-1 min-w-0 leading-tight">
+      <div id="barName" class="text-sm text-muted truncate"></div>
+      <div id="barPrice" class="display text-2xl text-brand"></div>
+    </div>
+    <button type="button" id="barBtn" onclick="nextStep()" class="brand-gradient display text-lg h-12 px-6 disabled:opacity-50"></button>
+  </div>
 
+  <!-- Shown after an order is placed -->
+  <dialog id="orderDone" class="bg-card text-ink w-[min(92vw,400px)] p-0 border-2 border-brand text-center overflow-hidden">
+    <div class="relative h-44">
+      <img src="/img/ff/win.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
+      <span class="absolute inset-0" style="background: linear-gradient(#18131f00 40%, #18131f)"></span>
+    </div>
+    <div class="relative -mt-14 px-5 pb-5">
+      <div id="donePicture" class="h-24 flex justify-center"></div>
+      <h2 class="text-4xl text-brand leading-tight mt-1">অর্ডার হয়ে গেছে!</h2>
+      <p id="doneText" class="font-bold mt-1"></p>
+      <p id="doneReward" class="font-bold text-emerald-300 mt-1"></p>
+      <p class="text-sm text-muted mt-2">আমরা পেমেন্ট চেক করছি। অর্ডারের অবস্থা লাইভ দেখতে পারবেন।</p>
+      <button type="button" onclick="document.getElementById('orderDone').close()" class="brand-gradient display text-xl w-full h-14 mt-4">অর্ডার লাইভ দেখুন</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-ink text-page text-sm font-bold px-4 py-2.5 rounded-full shadow-xl hidden z-50"></div>
+
+  <script src="/texts.js"></script>
   <script>
     const CLIENT_KEY = 'dsbd_client_id';
     function getClientId() {
       let id = localStorage.getItem(CLIENT_KEY);
       if (!id) {
-        id = 'dsbd_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        id = 'dsbd_' + Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
         localStorage.setItem(CLIENT_KEY, id);
       }
       return id;
     }
 
-    const CATEGORIES = [
-      { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ', icon: 'fa-gem', color: 'from-purple-600 to-indigo-600' },
-      { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি', icon: 'fa-calendar-check', color: 'from-violet-600 to-purple-700' },
-      { id: 'diamond', title: 'Diamond Packages', badge: 'ডায়মন্ড প্যাক', icon: 'fa-cubes', color: 'from-indigo-600 to-blue-600' },
-      { id: 'weeklylite', title: 'Weekly Lite', badge: 'উইকলি লাইট', icon: 'fa-bolt', color: 'from-blue-600 to-cyan-600' },
-      { id: 'like', title: 'Like', badge: '১০০ লাইক প্রতিদিন', icon: 'fa-thumbs-up', color: 'from-fuchsia-600 to-pink-600' },
-      { id: 'indonesia', title: 'Indonesia Server', badge: 'ইন্দোনেশিয়া সার্ভার', icon: 'fa-globe', color: 'from-rose-600 to-purple-700' },
-      { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস', icon: 'fa-arrow-trend-up', color: 'from-amber-500 to-purple-700' }
-    ];
+    // ---- Language ----
+    // Every text is in texts.js. The owner's settings come from the server as window.SITE.
+    const SITE = window.SITE || { design: {}, general: {}, support: {}, payment: {}, texts: [], home: [], categories: [], promos: [], pages: [] };
+    const SHOP_NUMBER = SITE.payment.bkash || '01767952819';
+    const SUPPORT_NUMBER = SITE.support.whatsapp || '01767952819';
+    const WHATSAPP = '88' + SUPPORT_NUMBER;
 
-    let state = { packages: [], selectedPackage: null, payMethod: 'wallet', walletBalance: 0, walletRequests: [], orders: [] };
+    // Puts the owner's numbers where the page has the usual ones.
+    const localize = (text) => text
+      .replaceAll('8801767952819', WHATSAPP)
+      .replaceAll('1767-952819', SUPPORT_NUMBER.slice(1, 5) + '-' + SUPPORT_NUMBER.slice(5))
+      .replaceAll('01767952819', SHOP_NUMBER);
+    if (SHOP_NUMBER !== '01767952819' || SUPPORT_NUMBER !== '01767952819') {
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      for (let node = walk.currentNode; node; node = walk.nextNode()) {
+        if (node.nodeName === 'SCRIPT') continue;
+        if (node.nodeType === Node.TEXT_NODE) node.nodeValue = localize(node.nodeValue);
+        else for (const name of ['href', 'onclick', 'placeholder']) {
+          if (node.hasAttribute?.(name)) node.setAttribute(name, localize(node.getAttribute(name)));
+        }
+      }
+    }
+    const LANG_KEY = 'dsbd_lang';
+    let lang = localStorage.getItem(LANG_KEY) || SITE.general.language || 'bn';
+    // Bangla letters can be stored in two ways, so compare them in one normal form.
+    const textIndex = new Map();
+    const addText = (names, pair) => names.forEach((name) => textIndex.set(name.normalize('NFC'), pair));
+    TEXTS.forEach((pair) => { const own = pair.map(localize); addText(own, own); });
+    // The owner's changed texts. They are found by the text as it is written here.
+    const usualHours = 'সকাল ৮টা থেকে রাত ১২টা';
+    [{ from: usualHours, bn: SITE.support.hours, en: SITE.support.hoursEn }, ...SITE.texts].forEach(({ from, bn, en }) => {
+      if (!from || (!bn && !en)) return;
+      const old = textIndex.get(from.normalize('NFC')) || [from, from];
+      const pair = [bn || old[0], en || old[1]];
+      addText([...old, ...pair, from], pair);
+    });
+
+    // Finds a text by either language and returns it in the chosen one.
+    function t(text, values = {}) {
+      const pair = textIndex.get(text.normalize('NFC'));
+      const result = pair ? pair[lang === 'en' ? 1 : 0] : text;
+      return result.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+    }
+
+    function translate(root) {
+      if (root.nodeType === Node.TEXT_NODE) {
+        const text = root.nodeValue.trim();
+        if (text && t(text) !== text) root.nodeValue = root.nodeValue.replace(text, () => t(text));
+        return;
+      }
+      if (root.nodeType !== Node.ELEMENT_NODE || root.tagName === 'SCRIPT') return;
+      if (root.placeholder) root.placeholder = t(root.placeholder);
+      root.childNodes.forEach(translate);
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      ['bn', 'en'].forEach((code) => {
+        const btn = document.getElementById('lang-' + code);
+        btn.classList.toggle('bg-ink', code === lang);
+        btn.classList.toggle('text-page', code === lang);
+        btn.classList.toggle('text-muted', code !== lang);
+        btn.setAttribute('aria-pressed', String(code === lang));
+      });
+      const other = document.getElementById('langSwitch');
+      other.textContent = lang === 'en' ? 'বাং' : 'EN';
+      other.setAttribute('aria-label', lang === 'en' ? 'বাংলা' : 'English');
+      translate(document.body);
+    }
+
+    function setLanguage(code) {
+      lang = code;
+      localStorage.setItem(LANG_KEY, code);
+      setTimeout(() => { renderPayTexts(); renderMoneyMethod(); selectPayMethod(state.payMethod); renderRewards(); renderHook(); showStore(storeCategory); allPackages().then(renderWeeklyPrice, () => {}); renderBuyBar(); checkPlayerId(); });
+      applyLanguage();
+      // These include numbers or names inside the text, so draw them again.
+      loadOrdersAndRender();
+      loadRecentOrders();
+      if (!document.getElementById('playerCheckMsg').classList.contains('hidden')) checkPlayerId();
+    }
+
+    // Translate anything the page adds later: lists, messages and errors.
+    new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach(translate)))
+      .observe(document.body, { childList: true, subtree: true });
+    applyLanguage();
+
+    // Categories are managed in the admin page. This list is used if the settings could not be loaded.
+    const CATEGORIES = SITE.categories.length ? SITE.categories : ['uid', 'weekly', 'diamond', 'weeklylite', 'like', 'indonesia', 'levelup']
+      .map((id) => ({ id, title: id, badge: id, icon: `/img/${id}.webp`, background: `/img/ff/${id}.webp` }));
+    CATEGORIES.forEach((c) => c.badgeEn && addText([c.badge, c.badgeEn], [c.badge, c.badgeEn]));
+    const categoryIcon = (id) => CATEGORIES.find((c) => c.id === id)?.icon || '/img/gem.webp';
+
+    let state = { packages: [], selectedPackage: null, payMethod: 'wallet', account: null, walletBalance: 0, walletRequests: [], rewardPercent: 0, rewardTotal: 0, orders: [] };
 
     function escapeHtml(v) {
       return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -349,14 +772,14 @@
 
     function copyText(text) {
       navigator.clipboard?.writeText(text);
-      showToast('কপি হয়েছে: ' + text);
+      showToast(t('কপি হয়েছে: {text}', { text }));
     }
 
     function statusBadge(status) {
-      if (status === 'Completed') return '<span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ Completed</span>';
-      if (status === 'Processing') return '<span class="bg-blue-100 text-blue-700 text-[11px] font-bold px-2.5 py-1 rounded-full">Processing</span>';
-      if (status === 'Rejected') return '<span class="bg-red-100 text-red-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✕ Rejected</span>';
-      return '<span class="bg-amber-100 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">● Pending</span>';
+      if (status === 'Completed') return '<span class="bg-emerald-500/20 text-emerald-300 text-[13px] font-bold px-2.5 py-1 rounded-full">✓ Completed</span>';
+      if (status === 'Processing') return '<span class="bg-sky-500/20 text-sky-300 text-[13px] font-bold px-2.5 py-1 rounded-full">Processing</span>';
+      if (status === 'Rejected') return '<span class="bg-red-500/20 text-red-300 text-[13px] font-bold px-2.5 py-1 rounded-full">✕ Rejected</span>';
+      return '<span class="bg-amber-500/20 text-amber-300 text-[13px] font-bold px-2.5 py-1 rounded-full">● Pending</span>';
     }
 
     async function apiFetch(url, options = {}) {
@@ -365,57 +788,350 @@
         headers: { 'Content-Type': 'application/json', 'x-client-id': getClientId(), ...(options.headers || {}) }
       });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && state.account) setAccount(null); // The login has expired.
       if (!res.ok) throw new Error(data.error || 'রিকোয়েস্ট ব্যর্থ হয়েছে।');
       return data;
     }
 
+    // ---- Optional customer account ----
+    let authMode = 'login';
+    let afterLogin = 'account'; // The screen to return to after logging in.
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const [title, hint, button, other] = {
+        login: ['লগইন', 'লগইন ঐচ্ছিক। ওয়ালেট ব্যবহার করতে ও যেকোনো ফোনে অর্ডার দেখতে লগইন করুন।', 'লগইন', 'নতুন অ্যাকাউন্ট খুলুন'],
+        signup: ['অ্যাকাউন্ট খুলুন', 'এই ফোনের আগের অর্ডার ও ওয়ালেট আপনার অ্যাকাউন্টে যোগ হবে।', 'অ্যাকাউন্ট খুলুন', 'লগইনে ফিরে যান'],
+        reset: ['নতুন পাসওয়ার্ড দিন', 'আপনার অ্যাকাউন্টের নম্বর থেকে WhatsApp-এ মেসেজ দিন। আমরা একটি কোড পাঠাব।', 'পাসওয়ার্ড সেভ করুন', 'লগইনে ফিরে যান']
+      }[mode];
+      document.getElementById('authTitle').textContent = title;
+      document.getElementById('authHint').textContent = hint;
+      document.getElementById('authBtn').textContent = button;
+      document.getElementById('authSwitch').textContent = other;
+      document.getElementById('authCode').classList.toggle('hidden', mode !== 'reset');
+      document.getElementById('authWhatsApp').classList.toggle('hidden', mode !== 'reset');
+      document.getElementById('authForgot').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('authPassword').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+      document.getElementById('authError').classList.add('hidden');
+    }
+
+    function askLogin(returnTo) {
+      setAuthMode('login');
+      switchTab('account');
+      afterLogin = returnTo;
+    }
+
+    function setAccount(account) {
+      state.account = account;
+      const guest = !account;
+      document.getElementById('authCard').classList.toggle('hidden', !guest);
+      document.getElementById('memberCard').classList.toggle('hidden', guest);
+      document.getElementById('accountPhone').textContent = account ? account.phone : '';
+      document.getElementById('ordersLoginHint').classList.toggle('hidden', !guest);
+      document.getElementById('moneyLoginBox').classList.toggle('hidden', !guest);
+      document.getElementById('moneyForm').classList.toggle('hidden', guest);
+      selectPayMethod(guest ? firstMethod() : 'wallet');
+    }
+
+    // Accepts +880, spaces, dashes and Bangla digits.
+    function cleanPhone(value) {
+      return toDigits(value).replace(/[\s-]/g, '').replace(/^\+?88(?=01)/, '');
+    }
+
+    const SENDER_KEY = 'dsbd_bkash_number';
+    const DRAFT_KEY = 'dsbd_order_draft';
+    const toDigits = (value) => value.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+    const cleanPlayerId = (value) => toDigits(value).replace(/\s/g, '');
+    const isPhone = (value) => /^01[3-9]\d{8}$/.test(value);
+    const isTrxId = (value) => /^[A-Z0-9]{6,20}$/i.test(value);
+
+    // Customers may paste bKash's whole message. Only the TrxID stays in the box, so nothing else is sent.
+    // The amount and number checks are hints: the owner still checks every payment in bKash.
+    function readPayment(input, note, price, method) {
+      const raw = input.value;
+      const found = raw.match(/(?:Trx|Txn)\s*ID\s*[:\-]?\s*([A-Z0-9]{6,20})/i);
+      if (!found) {
+        // Keep the note from the last paste until the customer changes the ID.
+        if (note.dataset.id !== raw.trim()) note.classList.add('hidden');
+        return null;
+      }
+      input.value = found[1].toUpperCase();
+      const amount = raw.match(/(?:Tk|৳)\.?\s*([\d,]+(?:\.\d+)?)/i);
+      const paid = amount ? Number(amount[1].replace(/,/g, '')) : null;
+      const to = raw.match(/\bto\s+(01\d{9})/i)?.[1];
+      let problem = '';
+      if (to && method && to !== method.number) problem = t('এই মেসেজের টাকা অন্য নম্বরে গেছে: {number}', { number: to });
+      else if (price && paid !== null && paid < price) problem = t('মেসেজে টাকা ৳{paid}, কিন্তু দাম ৳{price}। মিলিয়ে নিন।', { paid, price });
+      note.textContent = problem || t('✓ TrxID পাওয়া গেছে: {id}', { id: input.value });
+      note.className = 'text-sm font-bold ' + (problem ? 'text-red-400' : 'text-emerald-300');
+      note.dataset.id = input.value;
+      return { paid };
+    }
+
+    // Leaving for the bKash app can reload this page on a phone, so keep what was chosen.
+    function saveDraft() {
+      if (currentTab !== 'product') return;
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        category: state.category,
+        packageId: state.selectedPackage?._id,
+        playerId: document.getElementById('playerIdInput').value,
+        trxId: document.getElementById('orderTrxId').value,
+        sender: document.getElementById('orderSenderNumber').value,
+        payMethod: state.payMethod
+      }));
+    }
+
+    async function restoreDraft() {
+      let draft = null;
+      try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); } catch { /* nothing saved */ }
+      // Do nothing if the customer has already moved on while the page was loading.
+      if (!draft?.packageId || currentTab !== 'home') return;
+      await openCategory(draft.category);
+      const index = state.packages.findIndex((p) => String(p._id) === String(draft.packageId));
+      if (index < 0) return;
+      selectPayMethod(state.account ? draft.payMethod : draft.payMethod === 'wallet' ? firstMethod() : draft.payMethod);
+      document.getElementById('playerIdInput').value = draft.playerId;
+      document.getElementById('orderTrxId').value = draft.trxId;
+      if (draft.sender) document.getElementById('orderSenderNumber').value = draft.sender;
+      selectPackage(draft.packageId, document.querySelectorAll('.pkg-btn')[index]);
+      checkPlayerId();
+    }
+
+    // Slow hashing happens here because the free server plan has too little CPU time for it.
+    // Changing any value below locks every customer out of their account.
+    async function derivePasskey(phone, password) {
+      const encode = (text) => new TextEncoder().encode(text);
+      const key = await crypto.subtle.importKey('raw', encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: encode('dsbd-account:' + phone), iterations: 600000 }, key, 256);
+      return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function submitAuth() {
+      const phone = cleanPhone(document.getElementById('authPhone').value);
+      const password = document.getElementById('authPassword').value;
+      const error = document.getElementById('authError');
+      const btn = document.getElementById('authBtn');
+      error.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        if (!/^01[3-9]\d{8}$/.test(phone)) throw new Error('সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।');
+        if (password.length < 8) throw new Error('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।');
+        const { account } = await apiFetch('/api/account/' + authMode, {
+          method: 'POST',
+          body: JSON.stringify({ phone, passkey: await derivePasskey(phone, password), code: document.getElementById('authCode').value.trim() })
+        });
+        document.getElementById('authCard').reset();
+        document.getElementById('authPassword').type = 'password';
+        setAuthMode('login');
+        setAccount(account);
+        await loadWallet();
+        const next = afterLogin;
+        switchTab(next);
+        showToast('আপনি লগইন করেছেন!');
+      } catch (err) {
+        error.textContent = err.message;
+        error.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function logout() {
+      try {
+        await apiFetch('/api/account/logout', { method: 'POST' });
+      } catch (err) {
+        return showToast(err.message);
+      }
+      setAccount(null);
+      document.getElementById('playerIdInput').value = '';
+      loadWallet();
+      loadOrdersAndRender();
+    }
+
+    async function loadAccount() {
+      try {
+        setAccount((await apiFetch('/api/account')).account);
+      } catch {
+        setAccount(null);
+      }
+    }
+
+    // Rewards are counted in paisa: 158 is shown as ৳1.58
+    const taka = (paisa) => '৳' + (paisa % 100 ? (paisa / 100).toFixed(2) : paisa / 100);
+    const rewardFor = (price) => Number(price) * state.rewardPercent; // in paisa
+
+    function renderRewards() {
+      const on = state.rewardPercent > 0;
+      const card = document.getElementById('rewardCard');
+      card.classList.toggle('hidden', !on);
+      card.classList.toggle('flex', on);
+      document.getElementById('rewardPercent').textContent = state.rewardPercent + '%';
+      document.getElementById('rewardText').textContent = t('অর্ডার সম্পন্ন হলে দামের {percent}% আপনার ওয়ালেটে জমা হয়। ৳1 পূর্ণ হলেই খরচ করা যায়।', { percent: state.rewardPercent });
+      const earned = state.rewardTotal ? t('এ পর্যন্ত রিওয়ার্ড: {amount}', { amount: taka(state.rewardTotal) }) : '';
+      document.getElementById('rewardTotal').textContent = earned;
+      document.getElementById('accountReward').textContent = earned;
+      document.getElementById('rewardLogin').classList.toggle('hidden', !!state.account);
+    }
+
     function updateBalanceUI() {
+      renderRewards();
+      renderBuyBar(); // shows the reward of the chosen package
       const bal = Number(state.walletBalance || 0);
       document.getElementById('headerWalletBalance').textContent = bal + '৳';
       document.getElementById('orderWalletBal').textContent = '৳ ' + bal.toFixed(2);
-      document.getElementById('accountWalletBalance').textContent = 'Tk ' + bal;
+      document.getElementById('accountWalletBalance').textContent = '৳ ' + bal;
     }
 
-    function switchTab(tab) {
-      ['home', 'product', 'orders', 'addmoney', 'codes', 'account'].forEach((t) => {
-        document.getElementById('tab-' + t).classList.add('hidden');
-        const nav = document.getElementById('nav-' + t);
-        if (nav) {
-          nav.classList.remove('text-purple-700', 'font-bold');
-          nav.classList.add('text-gray-400', 'font-semibold');
-        }
+    // The phone's Back button goes to the previous page of the shop.
+    let currentTab = 'home';
+    history.replaceState({ tab: 'home' }, '');
+    addEventListener('popstate', (e) => {
+      const page = e.state || { tab: 'home' };
+      if (page.tab === 'product') openCategory(page.category, true);
+      else switchTab(page.tab, true);
+    });
+
+    function switchTab(tab, fromBack = false, category = 'uid') {
+      if (!fromBack && tab !== currentTab) history.pushState({ tab, category }, '');
+      currentTab = tab;
+      document.body.dataset.tab = tab;
+      afterLogin = 'account';
+      ['home', 'product', 'orders', 'addmoney', 'codes', 'account', 'page'].forEach((name) => {
+        document.getElementById('tab-' + name).classList.toggle('hidden', name !== tab);
       });
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      const active = document.getElementById('nav-' + tab);
-      if (active) {
-        active.classList.remove('text-gray-400', 'font-semibold');
-        active.classList.add('text-purple-700', 'font-bold');
-      }
+      document.querySelectorAll('[data-nav]').forEach((nav) => {
+        const active = nav.dataset.nav === tab;
+        nav.classList.toggle('text-brand', active);
+        nav.classList.toggle('font-bold', active);
+        nav.classList.toggle('text-muted', !active);
+      });
+      if (tab === 'home') loadRecentOrders();
       if (tab === 'home' || tab === 'orders' || tab === 'account') loadOrdersAndRender();
       if (tab === 'addmoney') loadWallet();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderCategories() {
-      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat) => `
-        <button type="button" onclick="openCategory('${cat.id}')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-purple-100 text-center flex flex-col">
-          <div class="h-24 w-full bg-gradient-to-br ${cat.color} text-white flex flex-col items-center justify-center p-2">
-            <i class="fa-solid ${cat.icon} text-3xl mb-1"></i>
-            <span class="text-[10px] font-extrabold bg-black/25 px-1.5 py-0.5 rounded">${cat.badge}</span>
-          </div>
-          <div class="p-2 text-[11px] font-bold text-gray-800 flex-1 flex items-center justify-center">${cat.title}</div>
-        </button>
-      `).join('');
+    // True when the phone or computer is set to show less movement
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- Banner ----
+    let slide = 0, slideTimer;
+    function showSlide(n, byHand = false) {
+      const all = document.querySelectorAll('.slide');
+      slide = (n + all.length) % all.length;
+      all.forEach((el, i) => { el.classList.toggle('on', i === slide); el.inert = i !== slide; });
+      document.querySelectorAll('.dot').forEach((el, i) => el.classList.toggle('on', i === slide));
+      clearTimeout(slideTimer);
+      if (!calm && !byHand) slideTimer = setTimeout(() => showSlide(slide + 1), 5000);
     }
 
-    async function openCategory(catId) {
+    function goTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    }
+
+    function renderWeeklyPrice(all) {
+      const prices = all.filter((p) => p.category === 'weekly').map((p) => Number(p.price));
+      const line = document.getElementById('weeklyFrom'); // gone when the banners come from the settings
+      if (line) line.textContent = prices.length ? t('৳{price} থেকে শুরু', { price: Math.min(...prices) }) : '';
+    }
+
+    // Every package, loaded once for the store and the slider
+    let packageList = null;
+    let packagesLoading = null;
+    function allPackages() {
+      packagesLoading ||= apiFetch('/api/packages').catch((err) => { packagesLoading = null; throw err; });
+      return packagesLoading;
+    }
+
+    function renderCategories() {
+      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map((cat) => `
+        <button type="button" data-cat="${cat.id}" onclick="showStore('${cat.id}')" class="rail" style="background-image: url('${escapeHtml(cat.background)}')">
+          <img src="${escapeHtml(cat.icon || '/img/gem.webp')}" alt="" /><span>${escapeHtml(cat.badge)}</span>
+        </button>
+      `).join('');
+      showStore(CATEGORIES[0].id);
+    }
+
+    let storeCategory = '';
+    async function showStore(catId) {
+      storeCategory = catId;
+      document.querySelectorAll('.rail').forEach((b) => {
+        b.classList.toggle('on', b.dataset.cat === catId);
+        b.setAttribute('aria-pressed', String(b.dataset.cat === catId));
+        // Bring the chosen picture into view, without moving the page
+        const row = b.parentElement;
+        if (b.dataset.cat === catId) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+      });
+      const grid = document.getElementById('storeGrid');
+      const note = (text) => `<p class="col-span-full text-center text-sm text-muted py-10">${text}</p>`;
+      let packs;
+      try {
+        packs = (await allPackages()).filter((p) => p.category === catId);
+      } catch {
+        packs = null;
+      }
+      if (storeCategory !== catId) return; // another category was tapped meanwhile
+      if (!packs) grid.innerHTML = note('প্যাকেজ লোড হয়নি। আবার চাপুন।');
+      else if (!packs.length) grid.innerHTML = note('এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।');
+      else grid.innerHTML = packs.map((p, i) => itemCard(p, i, packs, `buyPackage('${escapeHtml(p._id)}', '${escapeHtml(catId)}')`)).join('');
+      const first = packs && packs.find(gemCount);
+      const saving = first && packs.some((p) => saved(p, packs) >= 10);
+      const line = document.getElementById('storeNote');
+      line.classList.toggle('hidden', !saving);
+      if (saving) line.textContent = t('সাশ্রয় হিসাব করা হয়েছে {gems} Diamond প্যাকের প্রতি ডায়মন্ডের দামের সাথে তুলনা করে।', { gems: gemCount(first) });
+    }
+
+    const gemCount = (p) => Number((/^(\d+) Diamond$/i.exec(p.name) || [])[1]) || 0;
+
+    // Real saving per diamond, in percent, compared with the smallest pack of the list
+    function saved(p, packs) {
+      const first = packs.find(gemCount);
+      if (!first || !gemCount(p)) return 0;
+      return Math.floor((1 - p.price / gemCount(p) / (first.price / gemCount(first))) * 100);
+    }
+
+    // Small packages are blue, middle ones purple and big ones gold, like items in a game
+    function itemCard(p, index, packs, onclick, className = '') {
+      const tier = Math.min(2, Math.floor((index * 3) / packs.length));
+      const save = saved(p, packs);
+      const badge = p.label ? escapeHtml(p.label) : save >= 10 ? t('{save}% সাশ্রয়', { save }) : p.featured ? '★' : '';
+      const was = p.regularPrice > p.price ? ` <s class="text-sm opacity-60">৳${Number(p.regularPrice)}</s>` : '';
+      return `
+        <button type="button" onclick="${onclick}" ${p.soldOut ? 'disabled' : ''} class="item tier-${tier} ${p.soldOut ? 'sold' : ''} ${className}">
+          ${badge ? `<span class="item-save">${badge}</span>` : ''}
+          <span class="item-top">${packagePicture(p)}</span>
+          <span class="item-name">${packageName(p.name)}${p.description ? `<span class="block text-[12px] font-normal text-muted">${escapeHtml(p.description)}</span>` : ''}</span>
+          <span class="item-price">${p.soldOut ? t('স্টক শেষ') : `৳${Number(p.price)}${was}`}</span>
+        </button>`;
+    }
+
+    function packageName(name) {
+      const gems = /^(\d+) Diamond$/i.exec(name);
+      return gems ? `<b>${gems[1]}</b> Diamond` : escapeHtml(name);
+    }
+
+    // More diamonds in the package, more diamonds in the picture
+    function packagePicture(p) {
+      const gems = gemCount(p);
+      const pile = [40, 80, 200, 400, 700].filter((n) => gems > n).length + 1;
+      const src = p.image || (gems ? `/img/pile-${pile}.webp` : /week|month/i.test(p.name) ? '/img/weekly.webp' : categoryIcon(p.category));
+      return `<img src="${escapeHtml(src)}" alt="" />`;
+    }
+
+    async function openCategory(catId, fromBack = false) {
       state.selectedPackage = null;
       const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+      catId = cat.id;
+      state.category = cat.id;
       document.getElementById('prodTitle').textContent = cat.title;
-      document.getElementById('prodIconBox').innerHTML = `<i class="fa-solid ${cat.icon}"></i>`;
+      document.getElementById('prodBanner').style.backgroundImage = `linear-gradient(90deg, #08060be6 30%, #08060b59), url('${cat.background}')`;
+      document.getElementById('prodIconBox').innerHTML = `<img src="${escapeHtml(cat.icon || '/img/gem.webp')}" alt="" />`;
       document.getElementById('orderNeedAmount').textContent = '৳ 0';
-      document.getElementById('packageGrid').innerHTML = '<div class="col-span-2 text-center text-xs text-gray-400 py-4">লোড হচ্ছে...</div>';
-      switchTab('product');
+      document.getElementById('packageGrid').innerHTML = '<div class="col-span-full text-center text-sm text-muted py-4">লোড হচ্ছে...</div>';
+      switchTab('product', fromBack, catId);
+      if (!state.account && state.payMethod === 'wallet') selectPayMethod(firstMethod());
+      renderBuyBar();
 
       try {
         state.packages = await apiFetch(`/api/packages?category=${encodeURIComponent(catId)}`);
@@ -425,102 +1141,252 @@
 
       const grid = document.getElementById('packageGrid');
       if (!state.packages.length) {
-        grid.innerHTML = '<div class="col-span-2 text-center text-xs text-gray-400 py-4">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>';
+        grid.innerHTML = '<div class="col-span-full text-center text-sm text-muted py-4">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>';
         return;
       }
 
-      grid.innerHTML = state.packages.map((p) => `
-        <button type="button" onclick="selectPackage('${escapeHtml(p._id)}', this)" class="pkg-btn border-2 border-gray-200 rounded-xl p-3 text-center bg-white">
-          <div class="text-xs font-extrabold text-gray-800">${escapeHtml(p.name)}</div>
-          <div class="text-xs font-bold text-purple-700 mt-1">BDT ${Number(p.price)}</div>
-        </button>
-      `).join('');
+      // Three in a row on phones when the names are short
+      const short = state.packages.every((p) => p.name.length <= 12);
+      grid.classList.toggle('grid-cols-3', short);
+      grid.classList.toggle('grid-cols-2', !short);
+      grid.innerHTML = state.packages.map((p, i) =>
+        itemCard(p, i, state.packages, `selectPackage('${escapeHtml(p._id)}', this)`, 'pkg-btn')).join('');
     }
 
     function selectPackage(id, btn) {
       state.selectedPackage = state.packages.find((p) => String(p._id) === String(id)) || null;
       document.querySelectorAll('.pkg-btn').forEach((b) => {
-        b.classList.remove('border-purple-600', 'bg-purple-50');
-        b.classList.add('border-gray-200', 'bg-white');
+        b.classList.toggle('on', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
-      if (btn) {
-        btn.classList.remove('border-gray-200', 'bg-white');
-        btn.classList.add('border-purple-600', 'bg-purple-50');
-      }
       document.getElementById('orderNeedAmount').textContent = '৳ ' + (state.selectedPackage ? Number(state.selectedPackage.price) : 0);
+      renderBuyBar();
+      saveDraft();
+      const input = document.getElementById('playerIdInput');
+      if (innerWidth < 768 && !input.value) input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function checkPlayerId() {
-      const pid = document.getElementById('playerIdInput').value.trim();
-      const msg = document.getElementById('playerCheckMsg');
-      if (pid.length < 5) {
-        msg.textContent = 'সঠিক Player ID দিন!';
-        msg.className = 'text-xs mt-2 font-semibold text-red-600';
-      } else {
-        msg.textContent = `✓ Player ID (${pid}) প্রস্তুত!`;
-        msg.className = 'text-xs mt-2 font-semibold text-emerald-600';
+    // What the customer still has to do, in order: [button text, element to go to]
+    function missingStep() {
+      const value = (id) => document.getElementById(id).value.trim();
+      if (!state.selectedPackage) return ['প্যাকেজ বাছুন', 'packageGrid'];
+      if (!/^\d{5,20}$/.test(cleanPlayerId(value('playerIdInput')))) return ['Player ID দিন', 'playerIdInput'];
+      if (state.payMethod !== 'wallet' && !isTrxId(value('orderTrxId'))) return [value('orderTrxId') ? 'TrxID দিন' : 'পেমেন্ট ধাপ দেখুন', 'orderTrxId'];
+      if (state.payMethod !== 'wallet' && !isSender(value('orderSenderNumber'), currentMethod())) return ['পেমেন্ট করুন', 'orderSenderNumber'];
+      return null;
+    }
+
+    function renderBuyBar() {
+      const pack = state.selectedPackage;
+      document.getElementById('barName').textContent = pack ? pack.name : t('কোনো প্যাকেজ বাছা হয়নি');
+      document.getElementById('barPrice').textContent = '৳' + (pack ? Number(pack.price) : 0);
+      document.getElementById('barBtn').textContent = t((missingStep() || ['কিনুন'])[0]);
+      document.getElementById('sendAmount').textContent = pack ? '৳' + Number(pack.price) : '';
+      document.getElementById('sendHint').classList.toggle('hidden', !!pack);
+      document.getElementById('sendAmountRow').classList.toggle('hidden', !pack);
+      document.getElementById('sendAmountRow').classList.toggle('flex', !!pack);
+      document.getElementById('orderBalanceRow').classList.toggle('hidden', state.payMethod !== 'wallet');
+      const reward = pack ? rewardFor(pack.price) : 0;
+      const row = document.getElementById('orderRewardRow');
+      row.classList.toggle('hidden', !reward);
+      row.classList.toggle('flex', reward > 0);
+      document.getElementById('orderReward').textContent = taka(reward);
+    }
+
+    function nextStep() {
+      const step = missingStep();
+      if (!step) return placeOrder();
+      const el = document.getElementById(step[1]);
+      if (step[1] === 'packageGrid') return el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // First show the number to pay. Open the keyboard only for typing steps.
+      const showSteps = step[0] === 'পেমেন্ট ধাপ দেখুন';
+      const box = showSteps ? document.getElementById('payBox') : el;
+      box.scrollIntoView({ behavior: 'smooth', block: showSteps ? 'start' : 'center' });
+      if (!showSteps) el.focus({ preventScroll: true });
+    }
+
+    async function pasteInto(id) {
+      const input = document.getElementById(id);
+      try {
+        // bKash messages are longer than an ID, and are cut down to the TrxID right after.
+        input.value = (await navigator.clipboard.readText()).trim().slice(0, id.endsWith('TrxId') ? 500 : 40);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      } catch {
+        input.focus();
+        showToast('ঘরটি চেপে ধরে পেস্ট করুন।');
       }
-      msg.classList.remove('hidden');
+    }
+
+    // This cannot look up the player's name, so it asks the customer to compare the ID.
+    function checkPlayerId() {
+      const pid = cleanPlayerId(document.getElementById('playerIdInput').value);
+      const msg = document.getElementById('playerCheckMsg');
+      const ok = /^\d{5,20}$/.test(pid);
+      msg.textContent = ok ? t('ডায়মন্ড যাবে এই ID-তে: {id}। মিলিয়ে নিন।', { id: pid }) : t('সঠিক Player ID দিন!');
+      msg.className = 'text-sm mt-2 font-semibold ' + (!pid ? 'hidden' : ok ? 'text-emerald-300' : 'text-red-400');
+    }
+
+    // The ways to send money that the owner has switched on. Without settings, the usual bKash.
+    const METHODS = SITE.payment.methods ||
+      [{ id: 'bkash', name: 'bKash', number: SHOP_NUMBER, action: 'send', color: '#e2136e' }];
+    const ACTION_NAMES = { send: 'Send Money', payment: 'Payment', cashout: 'Cash Out', bank: 'ব্যাংক ট্রান্সফার' };
+    const ACTION_STEPS = {
+      send: '{name} অ্যাপে “Send Money” চাপুন',
+      payment: '{name} অ্যাপে “Payment” চাপুন',
+      cashout: '{name} অ্যাপে “Cash Out” চাপুন',
+      bank: 'নিচের {name} অ্যাকাউন্টে টাকা পাঠান'
+    };
+    const NO_METHOD = { id: '', name: '', number: '', action: 'send', color: '#888888' };
+    const methodById = (id) => METHODS.find((m) => m.id === id);
+    const firstMethod = () => METHODS[0]?.id || 'wallet';
+    const currentMethod = () => methodById(state.payMethod) || NO_METHOD;
+    let moneyMethod = METHODS[0]?.id;
+    const currentMoneyMethod = () => methodById(moneyMethod) || NO_METHOD;
+    const isSender = (value, m) => (m.action === 'bank' ? /^\d{4,24}$/ : m.id === 'rocket' || m.number.length === 12 ? /^01[3-9]\d{8,9}$/ : /^01[3-9]\d{8}$/)
+      .test(cleanPhone(value));
+    const senderHint = (m) => m.action === 'bank'
+      ? t('যে অ্যাকাউন্ট থেকে পাঠিয়েছেন তার নম্বর')
+      : t('আপনার {name} নম্বর (01XXXXXXXXX)', { name: m.name });
+
+    function methodButton(m, chosen, onPick) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pay-opt method' + (chosen ? ' on' : '');
+      button.style.setProperty('--pay', m.color);
+      button.setAttribute('aria-pressed', String(chosen));
+      button.innerHTML = `<b><i></i><span>${escapeHtml(m.name)}</span></b><span class="block text-[13px] text-muted mt-0.5">${escapeHtml(t(ACTION_NAMES[m.action]))}</span>`;
+      button.onclick = onPick;
+      return button;
+    }
+
+    const setText = (id, text) => { document.getElementById(id).textContent = text; };
+    function setNote(id, text) {
+      setText(id, text || '');
+      document.getElementById(id).classList.toggle('hidden', !text);
+    }
+    function setQr(id, src) {
+      const img = document.getElementById(id);
+      if (src) img.src = src;
+      img.classList.toggle('hidden', !src);
+    }
+    const methodNote = (m) => (lang === 'en' && m.instructionsEn) || m.instructions || '';
+
+    // Every text that names the payment methods.
+    function renderPayTexts() {
+      const names = METHODS.map((m) => m.name).join(', ');
+      setText('howPay', names ? t('{names}-এ পেমেন্ট করুন', { names }) : t('পেমেন্ট করুন'));
+      setText('payPitch', names ? t('{names}-এ পেমেন্ট করুন। লগইন লাগবে না।', { names }) : '');
+      setText('footerPay', '© 2026 Diamond Shop BD' + (names ? ' • ' + t('পেমেন্ট: {names}', { names }) : ''));
+    }
+
+    function renderMoneyMethod() {
+      const m = currentMoneyMethod();
+      document.getElementById('moneyForm').style.setProperty('--pay', m.color);
+      document.getElementById('moneyOptions').replaceChildren(...METHODS.map((x) =>
+        methodButton(x, x.id === moneyMethod, () => { moneyMethod = x.id; renderMoneyMethod(); })));
+      setText('moneyLabel', `${m.name} • ${t(ACTION_NAMES[m.action])}`);
+      setText('moneyNumber', m.number);
+      setNote('moneyNote', methodNote(m));
+      setQr('moneyQr', m.qr);
+      document.getElementById('addMoneySender').placeholder = senderHint(m);
+      document.getElementById('addMoneyBtn').disabled = !m.id;
     }
 
     function selectPayMethod(method) {
+      const walletOn = SITE.payment.walletEnabled !== false;
+      if (method === 'wallet' && !walletOn) method = firstMethod();
+      if (method !== 'wallet' && !methodById(method)) method = firstMethod();
       state.payMethod = method;
-      const wBtn = document.getElementById('payOptWallet');
-      const bBtn = document.getElementById('payOptBkash');
-      const bBox = document.getElementById('bkashDirectBox');
-      if (method === 'wallet') {
-        wBtn.className = 'border-2 border-purple-600 bg-purple-50/60 rounded-xl p-3 text-left';
-        bBtn.className = 'border-2 border-gray-200 bg-white rounded-xl p-3 text-left';
-        bBox.classList.add('hidden');
-      } else {
-        bBtn.className = 'border-2 border-[#e2136e] bg-pink-50/60 rounded-xl p-3 text-left';
-        wBtn.className = 'border-2 border-gray-200 bg-white rounded-xl p-3 text-left';
-        bBox.classList.remove('hidden');
+      const m = currentMethod();
+      const wallet = document.getElementById('payOptWallet');
+      wallet.classList.toggle('on', method === 'wallet');
+      wallet.setAttribute('aria-pressed', String(method === 'wallet'));
+      const options = document.getElementById('payOptions');
+      options.querySelectorAll('.method').forEach((node) => node.remove());
+      options.append(...METHODS.map((x) => methodButton(x, x.id === method, () => { selectPayMethod(x.id); saveDraft(); })));
+      const box = document.getElementById('payBox');
+      box.classList.toggle('hidden', method === 'wallet');
+      if (m.id) {
+        box.style.setProperty('--pay', m.color);
+        setText('payStep1', t(ACTION_STEPS[m.action], { name: m.name }));
+        setText('payStep4', t('TrxID অথবা {name}-এর পুরো মেসেজ কপি করে এখানে পেস্ট করুন', { name: m.name }));
+        setText('payNumber', m.number);
+        setNote('payMethodNote', methodNote(m));
+        setQr('payQr', m.qr);
+        document.getElementById('orderSenderNumber').placeholder = senderHint(m);
       }
+      document.getElementById('walletLoginNote').classList.toggle('hidden', method !== 'wallet' || !!state.account);
+      renderBuyBar();
     }
 
     async function placeOrder() {
       if (!state.selectedPackage) return showToast('আগে একটি প্যাকেজ সিলেক্ট করুন!');
-      const playerId = document.getElementById('playerIdInput').value.trim();
-      if (playerId.length < 5) return showToast('সঠিক Player ID লিখুন!');
+      const playerId = cleanPlayerId(document.getElementById('playerIdInput').value);
+      if (!/^\d{5,20}$/.test(playerId)) return showToast('সঠিক Player ID লিখুন!');
+      if (state.payMethod === 'wallet' && !state.account) return askLogin('product');
+      const senderNumber = cleanPhone(document.getElementById('orderSenderNumber').value);
+      const trxId = document.getElementById('orderTrxId').value.trim();
+      if (state.payMethod !== 'wallet') {
+        if (!isTrxId(trxId)) return showToast('সঠিক Transaction ID দিন।');
+        if (!isSender(senderNumber, currentMethod())) return showToast(senderHint(currentMethod()));
+      }
 
       const payload = {
         packageId: state.selectedPackage._id,
         playerId,
-        paymentMethod: state.payMethod === 'bkash' ? 'bKash' : 'Wallet',
-        senderNumber: document.getElementById('orderSenderNumber').value.trim(),
-        trxId: document.getElementById('orderTrxId').value.trim()
+        paymentMethod: state.payMethod === 'wallet' ? 'Wallet' : state.payMethod,
+        senderNumber,
+        trxId
       };
 
+      const buttons = ['placeOrderBtn', 'barBtn'].map((id) => document.getElementById(id));
+      buttons.forEach((b) => { b.disabled = true; });
       try {
         await apiFetch('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
+        if (payload.paymentMethod !== 'Wallet') localStorage.setItem(SENDER_KEY, senderNumber);
+        sessionStorage.removeItem(DRAFT_KEY);
         document.getElementById('playerIdInput').value = '';
-        document.getElementById('orderSenderNumber').value = '';
         document.getElementById('orderTrxId').value = '';
+        document.getElementById('orderTrxNote').classList.add('hidden');
         await Promise.all([loadWallet(), loadOrdersAndRender()]);
-        showToast('অর্ডার সফলভাবে জমা হয়েছে!');
+        const done = state.orders[0];
         switchTab('orders');
+        document.getElementById('donePicture').innerHTML = orderPicture(done);
+        document.getElementById('doneText').textContent = `${done.packageName} • ID ${done.playerId}`;
+        document.getElementById('doneReward').textContent = rewardLine(done);
+        document.getElementById('orderDone').showModal();
+        burst(document.getElementById('donePicture'), 24);
       } catch (err) {
         showToast(err.message);
+      } finally {
+        buttons.forEach((b) => { b.disabled = false; });
       }
     }
 
     async function submitAddMoney() {
       const amount = Number(document.getElementById('addMoneyAmount').value);
-      const senderNumber = document.getElementById('addMoneySender').value.trim();
+      const senderNumber = cleanPhone(document.getElementById('addMoneySender').value);
       const trxId = document.getElementById('addMoneyTrxId').value.trim();
-      if (!amount || amount < 10) return showToast('সর্বনিম্ন ১০ টাকা দিন!');
-      if (!senderNumber || !trxId) return showToast('bKash নম্বর ও TrxID দিন!');
+      const minimum = SITE.payment.minTopUp || 10;
+      if (!amount || amount < minimum) return showToast(t('সর্বনিম্ন {amount} টাকা দিন!', { amount: minimum }));
+      if (!senderNumber || !trxId) return showToast('আপনার পেমেন্ট নম্বর ও TrxID দিন!');
+      if (!isTrxId(trxId)) return showToast('সঠিক Transaction ID দিন।');
+      if (!isSender(senderNumber, currentMoneyMethod())) return showToast(senderHint(currentMoneyMethod()));
 
+      const btn = document.getElementById('addMoneyBtn');
+      btn.disabled = true;
       try {
-        await apiFetch('/api/wallet/request', { method: 'POST', body: JSON.stringify({ amount, senderNumber, trxId }) });
+        await apiFetch('/api/wallet/request', { method: 'POST', body: JSON.stringify({ amount, senderNumber, trxId, method: moneyMethod }) });
+        localStorage.setItem(SENDER_KEY, senderNumber);
         document.getElementById('addMoneyAmount').value = '';
-        document.getElementById('addMoneySender').value = '';
+        document.getElementById('addMoneyTrxNote').classList.add('hidden');
         document.getElementById('addMoneyTrxId').value = '';
         await loadWallet();
         showToast('Add Money রিকোয়েস্ট পাঠানো হয়েছে!');
       } catch (err) {
         showToast(err.message);
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -529,23 +1395,236 @@
         const data = await apiFetch('/api/wallet');
         state.walletBalance = Number(data.balance || 0);
         state.walletRequests = Array.isArray(data.requests) ? data.requests : [];
+        state.rewardPercent = Number(data.rewardPercent || 0);
+        state.rewardTotal = Number(data.rewardTotalPaisa || 0);
       } catch {
         state.walletBalance = 0;
         state.walletRequests = [];
+        state.rewardTotal = 0;
       }
       updateBalanceUI();
       document.getElementById('walletHistoryList').innerHTML = state.walletRequests.length
         ? state.walletRequests.map((r) => `
-            <div class="flex items-center justify-between border border-gray-100 rounded-xl p-2.5">
+            <div class="flex items-center justify-between border border-line rounded-lg p-2.5">
               <div>
-                <div class="font-bold text-gray-800">৳${Number(r.amount)} • ${escapeHtml(r.senderNumber)}</div>
-                <div class="text-[10px] text-gray-500">TrxID: ${escapeHtml(r.trxId)}</div>
+                <div class="font-bold text-ink">৳${Number(r.amount)} • ${escapeHtml(r.method || '')} ${escapeHtml(r.senderNumber)}</div>
+                <div class="text-[12px] text-muted">TrxID: ${escapeHtml(r.trxId)}</div>
               </div>
               ${statusBadge(r.status)}
             </div>
           `).join('')
-        : '<div class="text-gray-400 text-center py-2">কোনো রিকোয়েস্ট নেই।</div>';
+        : '<div class="text-muted text-center py-2">কোনো রিকোয়েস্ট নেই।</div>';
     }
+
+    function timeAgo(iso) {
+      const minutes = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      const ago = (text, n) => t(text, { n: n.toLocaleString(lang === 'en' ? 'en' : 'bn-BD') });
+      if (minutes < 1) return t('এইমাত্র');
+      if (minutes < 60) return ago('{n} মিনিট আগে', minutes);
+      if (minutes < 1440) return ago('{n} ঘণ্টা আগে', Math.floor(minutes / 60));
+      return ago('{n} দিন আগে', Math.floor(minutes / 1440));
+    }
+
+    // Real orders from all customers. The server hides most of each Player ID.
+    async function loadRecentOrders() {
+      let recent = [];
+      try {
+        recent = await apiFetch('/api/recent-orders');
+      } catch {
+        // Leave the list empty if the feed cannot be loaded.
+      }
+      const badge = document.getElementById('recentLiveBadge');
+      document.getElementById('recentBox').classList.toggle('hidden', !recent.length);
+      badge.classList.toggle('hidden', !recent.length);
+      badge.classList.toggle('flex', recent.length > 0);
+      document.getElementById('recentOrdersList').innerHTML = recent.length
+        ? recent.map((o) => `
+            <div class="flex items-center justify-between border-b border-line pb-2.5 last:border-0">
+              <div>
+                <div class="text-xs font-bold text-ink">ID: ${escapeHtml(o.playerId)}</div>
+                <div class="text-[13px] text-muted">${escapeHtml(o.packageName)} - ৳${Number(o.price)} • ${timeAgo(o.createdAt)}</div>
+              </div>
+              ${statusBadge(o.status)}
+            </div>
+          `).join('')
+        : '<div class="text-xs text-muted text-center py-3">এখনো কোনো অর্ডার নেই।</div>';
+    }
+
+    async function buyPackage(id, category = 'diamond') {
+      await openCategory(category);
+      const index = state.packages.findIndex((p) => String(p._id) === String(id));
+      if (index < 0) return showToast('এই প্যাকেজটি এখন নেই। অন্য একটি বেছে নিন।');
+      selectPackage(id, document.querySelectorAll('.pkg-btn')[index]);
+      const input = document.getElementById('playerIdInput');
+      input.scrollIntoView({ block: 'center' });
+      if (!input.value) input.focus({ preventScroll: true });
+    }
+
+    // ---- Diamond slider. Every number comes from the real packages and prices. ----
+    let hook = { packs: [], index: 0, touched: false };
+
+    async function loadHook() {
+      try {
+        const all = await allPackages();
+        renderWeeklyPrice(all);
+        const lists = ['uid', 'diamond'].map((c) => all.filter((p) => p.category === c));
+        const seen = new Set();
+        hook.packs = lists.flat()
+          .map((p) => ({ ...p, price: Number(p.price), gems: Number((/^(\d+) Diamond$/i.exec(p.name) || [])[1]) }))
+          .filter((p) => p.gems && !p.soldOut && !seen.has(p.gems) && seen.add(p.gems))
+          .sort((a, b) => a.gems - b.gems);
+      } catch {
+        hook.packs = [];
+      }
+      document.getElementById('hook').classList.toggle('hidden', hook.packs.length < 2);
+      if (hook.packs.length < 2) return;
+      document.getElementById('hookPile').innerHTML = [6, 5, 3, 2].flatMap((n, row) => Array.from({ length: n }, (_, i) =>
+        `<img src="/img/ff/gem-${(i + row) % 3 + 1}.webp" alt="" style="left:${48 + (i - (n - 1) / 2) * 20}px;bottom:${row * 16}px" />`)).join('');
+      const range = document.getElementById('hookRange');
+      range.max = hook.packs.length - 1;
+      const start = Math.min(4, hook.packs.length - 1);
+      range.value = calm ? start : 0;
+      renderHook();
+      // Slide by itself once, so visitors see that it moves
+      for (let i = 1; !calm && i <= start; i++) {
+        await new Promise((r) => setTimeout(r, 420));
+        if (hook.touched) return;
+        range.value = i;
+        renderHook();
+      }
+    }
+
+    function renderHook() {
+      if (hook.packs.length < 2) return;
+      const range = document.getElementById('hookRange');
+      hook.index = Number(range.value);
+      const pack = hook.packs[hook.index], next = hook.packs[hook.index + 1], first = hook.packs[0];
+      range.style.setProperty('--fill', (hook.index / (hook.packs.length - 1)) * 100 + '%');
+      range.setAttribute('aria-valuetext', `${pack.gems} Diamond, ৳${pack.price}`);
+      document.getElementById('hookCount').textContent = pack.gems;
+      const show = Math.round(2 + 14 * Math.sqrt(pack.gems / hook.packs[hook.packs.length - 1].gems));
+      document.querySelectorAll('#hookPile img').forEach((img, i) => img.classList.toggle('on', i < show));
+      const save = Math.floor((1 - pack.price / pack.gems / (first.price / first.gems)) * 100);
+      document.getElementById('hookSave').textContent = save > 0
+        ? t('{gems} Diamond প্যাকের চেয়ে প্রতি ডায়মন্ডে {save}% কম দাম', { gems: first.gems, save })
+        : '';
+      document.getElementById('hookBuy').textContent = t('৳{price} দিয়ে কিনুন', { price: pack.price });
+      const more = document.getElementById('hookMore');
+      more.style.visibility = next ? 'visible' : 'hidden';
+      more.textContent = next ? t('আর ৳{price} দিলে আরও {gems} Diamond', { price: next.price - pack.price, gems: next.gems - pack.gems }) : '';
+    }
+
+    function moveHook() {
+      hook.touched = true;
+      if (Number(document.getElementById('hookRange').value) === hook.index) return;
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);
+      renderHook();
+    }
+
+    function stepHook() {
+      const range = document.getElementById('hookRange');
+      range.value = hook.index + 1;
+      moveHook();
+      burst(document.getElementById('hookCount'), 8);
+    }
+
+    function buyFromHook() {
+      hook.touched = true;
+      const pack = hook.packs[hook.index];
+      buyPackage(pack._id, pack.category);
+    }
+
+    // Diamonds fly out of an element
+    function burst(el, count) {
+      if (calm) return;
+      const box = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const gem = document.createElement('img');
+        gem.src = `/img/ff/gem-${i % 3 + 1}.webp`;
+        gem.alt = '';
+        gem.className = 'burst';
+        gem.style.left = box.left + box.width / 2 - 17 + 'px';
+        gem.style.top = box.top + box.height / 2 - 17 + 'px';
+        // An open popup covers everything else, so put the diamonds inside it
+        (document.querySelector('dialog[open]') || document.body).append(gem);
+        const x = (Math.random() - .5) * 340, y = -80 - Math.random() * 200;
+        gem.animate([
+          { transform: 'none', opacity: 1 },
+          { transform: `translate(${x * .7}px, ${y}px) rotate(160deg)`, opacity: 1, offset: .45 },
+          { transform: `translate(${x}px, 260px) rotate(420deg)`, opacity: 0 }
+        ], { duration: 1100 + Math.random() * 500, easing: 'ease-out' }).onfinish = () => gem.remove();
+      }
+    }
+
+    // One tap to repeat the last order
+    function renderBuyAgain() {
+      const last = state.orders.find((o) => o.packageId && o.status !== 'Rejected');
+      const btn = document.getElementById('buyAgain');
+      btn.classList.toggle('hidden', !last);
+      btn.classList.toggle('flex', !!last);
+      if (!last) return;
+      document.getElementById('buyAgainText').textContent = `${last.packageName} • ID ${last.playerId}`;
+      btn.onclick = async () => {
+        try {
+          const pack = (await apiFetch('/api/packages')).find((p) => p._id === last.packageId);
+          if (!pack) return showToast('এই প্যাকেজটি এখন নেই। অন্য একটি বেছে নিন।');
+          document.getElementById('playerIdInput').value = last.playerId;
+          await buyPackage(pack._id, pack.category);
+        } catch (err) {
+          showToast(err.message);
+        }
+      };
+    }
+
+    function orderPicture(o) {
+      const pack = (packageList || []).find((p) => p._id === o.packageId);
+      return packagePicture({ name: o.packageName, category: pack?.category, image: pack?.image });
+    }
+
+    function rewardLine(o) {
+      if (o.status === 'Rejected') return '';
+      if (o.rewardPaisa) return t('✓ {amount} রিওয়ার্ড পেয়েছেন', { amount: taka(o.rewardPaisa) });
+      const amount = o.status === 'Completed' ? 0 : rewardFor(o.price);
+      return amount ? t('সম্পন্ন হলে {amount} রিওয়ার্ড পাবেন', { amount: taka(amount) }) : '';
+    }
+
+    // One order with its three steps: payment check, sending, delivered
+    function orderCard(o) {
+      const at = { Pending: 0, Processing: 1, Completed: 3 }[o.status] ?? 0;
+      const rejected = o.status === 'Rejected';
+      const steps = ['পেমেন্ট চেক', 'ডায়মন্ড পাঠানো', 'সম্পন্ন'];
+      return `
+        <div class="order ${rejected ? 'bad' : at === 3 ? 'good' : ''}">
+          <div class="flex items-center gap-3">
+            <span class="w-20 h-16 shrink-0 flex items-center justify-center">${orderPicture(o)}</span>
+            <div class="flex-1 min-w-0">
+              <div class="display text-2xl leading-tight">${escapeHtml(o.packageName)}</div>
+              <div class="text-sm text-muted">ID ${escapeHtml(o.playerId)}</div>
+            </div>
+            <div class="display text-2xl text-brand">৳${Number(o.price)}</div>
+          </div>
+          ${rejected ? `
+            <p class="text-sm font-bold text-red-300 mt-3">${t('অর্ডারটি বাতিল হয়েছে। টাকা পাঠিয়ে থাকলে WhatsApp-এ জানান।')}</p>
+            <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Order #' + o.orderCode)}" target="_blank" rel="noopener noreferrer" class="tap font-bold text-emerald-300"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>` : `
+            <ol class="track">${steps.map((label, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><i>${i < at ? '✓' : i + 1}</i>${t(label)}</li>`).join('')}</ol>`}
+          ${rewardLine(o) ? `<p class="text-sm font-bold text-emerald-300 text-center mt-3">${rewardLine(o)}</p>` : ''}
+          <div class="text-[13px] text-muted mt-3 pt-2 border-t border-line flex flex-wrap justify-between gap-x-3">
+            <span>#${escapeHtml(o.orderCode)} • ${timeAgo(o.createdAt)}</span>
+            <span>${escapeHtml(o.paymentMethod)}${o.trxId ? ' • ' + escapeHtml(o.trxId) : ''}</span>
+          </div>
+        </div>`;
+    }
+
+    // While an order is open on the orders page, look for news every 15 seconds.
+    setInterval(async () => {
+      const open = state.orders.filter((o) => o.status === 'Pending' || o.status === 'Processing');
+      if (currentTab !== 'orders' || document.hidden || !open.length) return;
+      await Promise.all([loadWallet(), loadOrdersAndRender()]);
+      const finished = state.orders.find((o) => o.status === 'Completed' && open.some((x) => x._id === o._id));
+      if (!finished) return;
+      showToast('আপনার ডায়মন্ড পাঠানো হয়েছে!');
+      burst(document.getElementById('toast'), 20);
+    }, 15000);
 
     async function loadOrdersAndRender() {
       try {
@@ -553,42 +1632,20 @@
       } catch {
         state.orders = [];
       }
+      packageList = await allPackages().catch(() => null); // for the pictures
 
-      const recent = state.orders.slice(0, 5);
-      document.getElementById('recentOrdersList').innerHTML = recent.length
-        ? recent.map((o) => {
-            const pid = String(o.playerId || '');
-            const masked = pid.length > 4 ? pid.slice(0, 4) + '****' : pid;
-            return `
-              <div class="flex items-center justify-between border-b border-gray-50 pb-2.5 last:border-0">
-                <div>
-                  <div class="text-xs font-bold text-gray-800">ID: ${escapeHtml(masked)}</div>
-                  <div class="text-[11px] text-gray-500">${escapeHtml(o.packageName)} - ৳${Number(o.price)}</div>
-                </div>
-                ${statusBadge(o.status)}
-              </div>
-            `;
-          }).join('')
-        : '<div class="text-xs text-gray-400 text-center py-3">এখনো কোনো অর্ডার নেই।</div>';
-
+      renderBuyAgain();
       document.getElementById('myOrdersList').innerHTML = state.orders.length
-        ? state.orders.map((o) => `
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-2 text-xs">
-              <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                <span class="font-extrabold text-gray-800 text-sm">Order #${escapeHtml(o.orderCode)}</span>
-                ${statusBadge(o.status)}
-              </div>
-              <div class="flex justify-between"><span class="text-gray-500">Package</span><span class="font-bold">${escapeHtml(o.packageName)}</span></div>
-              <div class="flex justify-between"><span class="text-gray-500">Total Price</span><span class="font-bold text-purple-700">৳${Number(o.price)}.00</span></div>
-              <div class="flex justify-between"><span class="text-gray-500">Player ID</span><span class="font-bold">${escapeHtml(o.playerId)}</span></div>
-              <div class="flex justify-between"><span class="text-gray-500">Payment</span><span class="font-mono">${escapeHtml(o.paymentMethod)} ${o.trxId ? '• ' + escapeHtml(o.trxId) : ''}</span></div>
-            </div>
-          `).join('')
-        : '<div class="bg-white rounded-2xl p-6 text-center text-sm text-gray-500">কোনো অর্ডার পাওয়া যায়নি।</div>';
+        ? state.orders.map(orderCard).join('')
+        : `<div class="bg-card border border-line p-6 text-center">
+            <img src="/img/pile-6.webp" alt="" class="w-40 mx-auto" />
+            <p class="display text-2xl mt-3">কোনো অর্ডার পাওয়া যায়নি।</p>
+            <button type="button" onclick="switchTab('home'); goTo('categories')" class="brand-gradient display text-lg px-8 h-12 mt-4">প্যাকেজ দেখুন</button>
+          </div>`;
 
       const totalSpend = state.orders.filter((o) => o.status !== 'Rejected').reduce((s, o) => s + Number(o.price || 0), 0);
       document.getElementById('statOrdersCount').textContent = state.orders.length;
-      document.getElementById('statTotalSpend').textContent = totalSpend + ' Tk';
+      document.getElementById('statTotalSpend').textContent = '৳ ' + totalSpend;
 
       const ranks = [
         { name: 'Bronze', min: 0, max: 100 },
@@ -600,24 +1657,59 @@
       ];
       let idx = 0;
       ranks.forEach((r, i) => { if (totalSpend >= r.min) idx = i; });
-      document.getElementById('accountRankBadge').textContent = ranks[idx].name + ' Member';
+      document.getElementById('accountRankBadge').textContent = ranks[idx].name + ' ' + t('Member');
       document.getElementById('rankProgressText').textContent = `${idx + 1}/${ranks.length}`;
       document.getElementById('rankJourneyList').innerHTML = ranks.map((r, i) => `
-        <div class="flex items-center justify-between p-3 rounded-xl border ${i === idx ? 'border-purple-500 bg-purple-50' : 'border-gray-100 bg-white'}">
+        <div class="flex items-center justify-between p-3 rounded-lg border ${i === idx ? 'border-brand bg-raise' : 'border-line bg-card'}">
           <div>
-            <div class="text-sm font-extrabold text-gray-800">${r.name}</div>
-            <div class="text-[11px] text-gray-500">${r.min} - ${r.max === 999999 ? '∞' : r.max} Tk</div>
+            <div class="text-sm font-bold text-ink">${r.name}</div>
+            <div class="text-[13px] text-muted">${r.min} - ${r.max === 999999 ? '∞' : r.max} ৳</div>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${i === idx ? 'bg-purple-600 text-white' : i < idx ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-400'}">
+          <span class="text-[13px] font-bold px-2.5 py-1 rounded-full ${i === idx ? 'bg-brand text-page' : i < idx ? 'bg-emerald-500/20 text-emerald-300' : 'bg-raise text-muted'}">
             ${i === idx ? '✓ Current' : i < idx ? '✓ Unlocked' : '🔒 Locked'}
           </span>
         </div>
       `).join('');
     }
 
+    // A few sparks rising over the hero.
+    document.getElementById('embers').innerHTML = Array.from({ length: 14 }, (_, i) =>
+      `<i class="ember" style="left: ${20 + (i * 37) % 78}%; animation-duration: ${4 + (i * 7) % 5}s; animation-delay: -${(i * 13) % 9}s"></i>`).join('');
     renderCategories();
+    loadHook();
+    showSlide(0);
+    let touchX = 0;
+    const slides = document.getElementById('slides');
+    slides.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    slides.addEventListener('touchend', (e) => {
+      const move = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(move) > 45) showSlide(slide + (move < 0 ? 1 : -1), true);
+    }, { passive: true });
+    document.getElementById('orderTrxId').addEventListener('input', (e) =>
+      readPayment(e.target, document.getElementById('orderTrxNote'), Number(state.selectedPackage?.price || 0), currentMethod()));
+    document.getElementById('addMoneyTrxId').addEventListener('input', (e) => {
+      const amount = document.getElementById('addMoneyAmount');
+      const read = readPayment(e.target, document.getElementById('addMoneyTrxNote'), Number(amount.value), currentMoneyMethod());
+      if (read?.paid && !amount.value) amount.value = Math.floor(read.paid);
+    });
+    document.getElementById('tab-product').addEventListener('input', () => { renderBuyBar(); saveDraft(); });
+    ['orderSenderNumber', 'addMoneySender'].forEach((id) => {
+      document.getElementById(id).value = localStorage.getItem(SENDER_KEY) || '';
+    });
+    renderPayTexts();
+    renderMoneyMethod();
+    setAuthMode('login');
+    setAccount(null);
+    switchTab('home');
+    loadAccount().then(restoreDraft);
     loadWallet();
     loadOrdersAndRender();
+    loadRecentOrders();
+    setInterval(() => {
+      const homeVisible = !document.getElementById('tab-home').classList.contains('hidden');
+      if (!document.hidden && homeVisible) loadRecentOrders();
+    }, 60000);
   </script>
+  <script src="/site.js"></script>
 </body>
 </html>
