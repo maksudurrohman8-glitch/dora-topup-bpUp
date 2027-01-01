@@ -1,5 +1,6 @@
 // Every setting the owner can change, with its default and what is allowed in it.
 import { HttpError } from './lib.js';
+import { ACTIONS, withMethods } from './payments.js';
 
 export const FONTS = ['Hind Siliguri', 'Anek Bangla', 'Noto Sans Bengali', 'Noto Serif Bengali', 'Baloo Da 2', 'Galada', 'Poppins', 'Inter', 'Roboto'];
 export const TIMEZONES = ['Asia/Dhaka', 'Asia/Kolkata', 'Asia/Jakarta', 'Asia/Dubai', 'Asia/Riyadh', 'Asia/Kuala_Lumpur', 'UTC'];
@@ -119,7 +120,12 @@ export const SCHEMA = {
     addMoneyEnabled: bool(true),
     minTopUp: int(10, 10, 10000),
     instructions: str('', 800),
-    instructionsEn: str('', 800)
+    instructionsEn: str('', 800),
+    // The ways to send money. bkash and bkashEnabled above follow the bKash entry.
+    methods: list({
+      id: str('', 20), name: str('', 30), number: str('', 30), action: pick('send', ACTIONS), color: color('#e2136e'),
+      enabled: bool(false), instructions: str('', 500), instructionsEn: str('', 500), qr: image()
+    }, 10)
   },
   seo: {
     title: str('Free Fire Diamond Top Up BD | ফ্রি ফায়ার ডায়মন্ড টপ আপ - Diamond Shop BD', 120),
@@ -214,7 +220,8 @@ export async function getConfig(env, keys = Object.keys(SCHEMA), preview = false
     keys.map((key) => {
       const row = saved[key];
       const stored = parse((preview && row?.draft) || row?.value);
-      return [key, { ...defaults(key), ...stored }];
+      const value = { ...defaults(key), ...stored };
+      return [key, key === 'payment' ? withMethods(value) : value];
     })
   );
 }

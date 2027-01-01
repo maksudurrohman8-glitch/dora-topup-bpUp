@@ -345,3 +345,57 @@ test('the daily timer makes an automatic backup', async () => {
   assert.ok(list.some((b) => b.kind === 'auto' && b.verified));
   for (const b of list) await ok(admin('DELETE', `/backups/${b.id}`));
 });
+
+const nagad = (number) => [
+  { id: 'bkash', name: 'bKash', number: '01767952819', action: 'send', color: '#e2136e', enabled: true },
+  { id: 'nagad', name: 'Nagad', number, action: 'send', color: '#d9531e', enabled: true }
+];
+
+test('a new payment method needs its number typed twice, and then customers can use it', async () => {
+  await ok(resetSettings('payment'));
+  const p = await newPackage();
+  const pay = (paymentMethod, extra = {}) => ({ paymentMethod, senderNumber: '01700000000', trxId: newTrx(), ...extra });
+  assert.equal((await buy(newGuest(), p._id, pay('nagad'))).status, 503, 'Nagad starts switched off');
+  assert.equal((await buy(newGuest(), p._id, pay('paypal'))).status, 400);
+
+  const methods = nagad('01811111111');
+  assert.equal((await settings('payment', { methods })).status, 400);
+  assert.equal((await settings('payment', { methods }, { confirm: { nagad: '01899999999' } })).status, 400);
+  await ok(settings('payment', { methods }, { confirm: { nagad: '01811111111' } }));
+
+  const order = await ok(buy(newGuest(), p._id, pay('nagad')), 201);
+  assert.equal(order.paymentMethod, 'Nagad');
+  assert.equal(order.payTo, '01811111111');
+  assert.equal((await ok(buy(newGuest(), p._id, pay('bKash')), 201)).paymentMethod, 'bKash');
+  const page = (await call('GET', '/')).data;
+  assert.match(page, /"number":"01811111111"/);
+
+  // The same TrxID cannot be used again through another method.
+  const trxId = newTrx();
+  await ok(buy(newGuest(), p._id, pay('nagad', { trxId })), 201);
+  assert.equal((await buy(newGuest(), p._id, pay('bKash', { trxId }))).status, 409);
+
+  const c = await customer();
+  const top = await ok(call('POST', '/api/wallet/request', { amount: 50, method: 'nagad', senderNumber: '01700000000', trxId: newTrx() }, c.as), 201);
+  assert.equal(top.method, 'Nagad');
+  await ok(resetSettings('payment'));
+});
+
+test('a switched-off method stays off the shop page, and bad entries are refused', async () => {
+  const off = nagad('01822222222');
+  off[1].enabled = false;
+  await ok(settings('payment', { methods: off }, { confirm: { nagad: '01822222222' } }));
+  assert.doesNotMatch((await call('GET', '/')).data, /01822222222/);
+  assert.equal((await settings('payment', { methods: nagad('') })).status, 400, 'on without a number');
+  assert.equal((await settings('payment', { methods: [...nagad('01822222222'), nagad('01822222222')[1]] })).status, 400, 'same id twice');
+  await ok(resetSettings('payment'));
+});
+
+test('a bank account takes any account number as the sender', async () => {
+  const p = await newPackage();
+  const bank = { id: 'bank', name: 'City Bank', number: '1234567890123', action: 'bank', color: '#075985', enabled: true };
+  await ok(settings('payment', { methods: [bank] }, { confirm: { bank: '1234567890123' } }));
+  await ok(buy(newGuest(), p._id, { paymentMethod: 'bank', senderNumber: '998877665544', trxId: newTrx() }), 201);
+  assert.equal((await buy(newGuest(), p._id)).status, 400, 'bKash was removed from the list');
+  await ok(resetSettings('payment'));
+});

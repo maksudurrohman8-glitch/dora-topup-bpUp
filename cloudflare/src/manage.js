@@ -9,9 +9,11 @@ export const LIVE_SECONDS = 150; // a visitor counts as live this long after the
 
 const PHONE = '(SELECT phone FROM accounts WHERE accounts.id = client_id) AS phone';
 const ORDER = `id AS _id, order_code AS orderCode, client_id AS clientId, package_name AS packageName, price,
-  player_id AS playerId, payment_method AS paymentMethod, sender_number AS senderNumber, trx_id AS trxId, status,
+  player_id AS playerId, COALESCE(NULLIF(pay_name, ''), payment_method) AS paymentMethod,
+  payment_method = 'Wallet' AS fromWallet, pay_to AS payTo, sender_number AS senderNumber, trx_id AS trxId, status,
   reward_paisa AS rewardPaisa, created_at AS createdAt, ${PHONE}`;
 const REQUEST = `id AS _id, client_id AS clientId, amount, sender_number AS senderNumber, trx_id AS trxId, status,
+  COALESCE(NULLIF(pay_name, ''), CASE WHEN sender_number = 'ADMIN' THEN 'Admin' ELSE 'bKash' END) AS method, pay_to AS payTo,
   created_at AS createdAt, ${PHONE}`;
 
 export async function dashboard({ env, admin }) {
@@ -159,8 +161,8 @@ async function filteredList({ env, url }, table, cols, columns) {
 }
 
 export const listOrders = (ctx) =>
-  filteredList(ctx, 'orders', ORDER, ['order_code', 'player_id', 'trx_id', 'sender_number', 'package_name']);
-export const listPayments = (ctx) => filteredList(ctx, 'wallet_requests', REQUEST, ['trx_id', 'sender_number']);
+  filteredList(ctx, 'orders', ORDER, ['order_code', 'player_id', 'trx_id', 'sender_number', 'package_name', 'pay_name']);
+export const listPayments = (ctx) => filteredList(ctx, 'wallet_requests', REQUEST, ['trx_id', 'sender_number', 'pay_name']);
 
 export async function orderDetail({ env, id }) {
   const [order, events] = await env.DB.batch([

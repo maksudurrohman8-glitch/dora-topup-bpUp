@@ -403,26 +403,10 @@ PAGES.push({
 PAGES.push({
   id: 'settings', title: 'সেটিংস', icon: '⚙️', group: 'সিস্টেম', perm: 'settings',
   async show(view, [tab = 'general']) {
-    render(view, html`<div class="tabs">${[['general', 'Website'], ['payment', 'Payment'], ['reward', 'রিওয়ার্ড']].map(([v, l]) => html`<a class="${v === tab ? 'on' : ''}" href="#/settings/${v}">${l}</a>`)}</div><div class="stack" data-body></div>`);
+    // Payment settings have their own page now.
+    if (tab === 'payment') return location.replace('#/paymethods');
+    render(view, html`<div class="tabs">${[['general', 'Website'], ['reward', 'রিওয়ার্ড']].map(([v, l]) => html`<a class="${v === tab ? 'on' : ''}" href="#/settings/${v}">${l}</a>`)}</div><div class="stack" data-body></div>`);
     const body = $('[data-body]', view);
-    if (tab === 'payment') {
-      const { value } = await getSettings('payment');
-      return settingsForm(body, 'payment', value, [
-        { name: 'bkash', label: 'bKash নম্বর', help: 'ভুল নম্বর দিলে কাস্টমারের টাকা অন্যের কাছে যাবে' },
-        { name: 'bkashEnabled', label: 'bKash পেমেন্ট চালু', type: 'checkbox' }, { name: 'walletEnabled', label: 'ওয়ালেট পেমেন্ট চালু', type: 'checkbox' },
-        { name: 'addMoneyEnabled', label: 'Add Money চালু', type: 'checkbox' }, { name: 'minTopUp', label: 'সর্বনিম্ন Add Money (৳)', type: 'number', min: 10 },
-        { name: 'instructions', label: 'অতিরিক্ত পেমেন্ট নির্দেশনা (বাংলা)', type: 'textarea' }, { name: 'instructionsEn', label: 'Payment instructions (English)', type: 'textarea' }
-      ], {
-        before: html`<p class="small muted">সব টাকা BDT (৳), পূর্ণ সংখ্যায়। সাধারণ ধাপ ও লেখা “লেখা ও অনুবাদ”-এ বদলানো যায়।</p>`,
-        // The new number is typed a second time before it is used.
-        extra: (next) => next.bkash === value.bkash ? {} : new Promise((resolve, reject) => {
-          let answer = null;
-          dialog('bKash নম্বর নিশ্চিত করুন', html`<p>নতুন নম্বরটি আবার লিখুন। কাস্টমাররা এই নম্বরে টাকা পাঠাবে।</p>${form([{ name: 'confirm', label: 'নতুন bKash নম্বর' }])}`,
-            { submit: (b) => { answer = $('[name=confirm]', b).value.trim(); }, submitLabel: 'নিশ্চিত' })
-            .addEventListener('close', () => (answer ? resolve({ confirm: answer }) : reject(new Error('নম্বর বদলানো হয়নি।'))));
-        })
-      });
-    }
     if (tab === 'reward') {
       const { stats } = await api('/overview');
       render(body, html`<div class="card stack"><h3>🎁 রিওয়ার্ড (টাকা ফেরত): ${stats.rewardPercent ? html`<span class="good">চালু (${stats.rewardPercent}%)</span>` : html`<span class="bad">বন্ধ</span>`}</h3>

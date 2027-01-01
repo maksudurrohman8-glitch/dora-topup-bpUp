@@ -4,6 +4,8 @@ const STATUS_NAMES = { Pending: 'Pending', Processing: 'Processing', Completed: 
 const tile = (label, value, extra) =>
   html`<div class="tile"><div class="label">${label}</div><div class="value">${value}</div>${extra ? html`<div class="small muted">${extra}</div>` : ''}</div>`;
 const customer = (row) => (row.phone ? html`📱 ${row.phone}` : html`<span class="small mono wrap">Guest: ${row.clientId}</span>`);
+// The method, who sent, and which of the shop's numbers was to be paid.
+const payment = (o) => html`<b>${o.paymentMethod}</b> ${o.senderNumber}${o.payTo ? html`<br><span class="small muted">গেছে: ${o.payTo}</span>` : ''}`;
 const trx = (value) => (value ? html`<button type="button" class="btn tiny mono" data-copy="${value}" title="কপি করুন">${value} ⧉</button>` : '');
 document.addEventListener('click', (e) => {
   const value = e.target.dataset?.copy;
@@ -41,7 +43,7 @@ PAGES.push({
           tile('মোট ভিজিট', num(t.totalVisitors)), tile('মোট ইউনিক ভিজিটর', num(t.uniqueVisitors)), tile('মোট পেজ ভিউ', num(t.pageViews))] : ''}
         ${o ? [tile('মোট অর্ডার', num(o.total)), tile('Pending', num(o.pending)), tile('Processing', num(o.processing)), tile('Completed', num(o.completed)),
           tile('Cancelled / Rejected', num(o.rejected)), tile('মোট বিক্রি', money(o.sales), `আজ ${money(o.salesToday)}`), tile('রিওয়ার্ড দেওয়া হয়েছে', money(o.rewardsPaisa / 100))] : ''}
-        ${m ? [tile('Pending Payments', num(m.pendingPayments), 'bKash অর্ডার + Add Money'), tile('Completed Payments', num(m.completedPayments), 'bKash অর্ডার + Add Money'),tile('মোট ওয়ালেট ব্যালেন্স', money(m.walletBalance))] : ''}
+        ${m ? [tile('Pending Payments', num(m.pendingPayments), 'অনলাইন অর্ডার + Add Money'), tile('Completed Payments', num(m.completedPayments), 'অনলাইন অর্ডার + Add Money'),tile('মোট ওয়ালেট ব্যালেন্স', money(m.walletBalance))] : ''}
         ${d.users != null ? tile('রেজিস্টার্ড ইউজার', num(d.users)) : ''}
         ${t ? [tile('গড় পেজ লোড (৭ দিন)', t.avgLoadMs ? (t.avgLoadMs / 1000).toFixed(2) + ' s' : '—'), tile('সার্ভার এরর (৭ দিন)', num(t.errors7d))] : ''}
       </div>`);
@@ -92,7 +94,7 @@ async function orderDialog(id, reload) {
     <div class="fields">
       <div><b>কাস্টমার</b><br>${customer(o)}</div><div><b>প্যাকেজ</b><br>${o.packageName} · ${money(o.price)}</div>
       <div><b>Player ID</b><br><button type="button" class="btn tiny mono" data-copy="${o.playerId}">${o.playerId} ⧉</button></div>
-      <div><b>পেমেন্ট</b><br>${o.paymentMethod} ${o.senderNumber} ${trx(o.trxId)}</div>
+      <div><b>পেমেন্ট</b><br>${payment(o)} ${trx(o.trxId)}</div>
       <div><b>স্ট্যাটাস</b><br>${pill(o.status, STATUS_NAMES[o.status])}</div><div><b>তারিখ</b><br>${when(o.createdAt)}</div>
     </div>
     <h3>ইতিহাস ও নোট</h3>
@@ -110,7 +112,7 @@ async function orderDialog(id, reload) {
 async function changeStatus(order, status) {
   if (status === 'Rejected' && !(await confirmBox('Reject করলে অর্ডারটি আর পরিবর্তন করা যাবে না। Wallet অর্ডারের টাকা ওয়ালেটে ফেরত যাবে। Reject করবেন?', 'Reject'))) return;
   let releaseTrx = false;
-  if (status === 'Rejected' && order.paymentMethod === 'bKash') {
+  if (status === 'Rejected' && !order.fromWallet) {
     // Keeping the TrxID locked is the safe answer, so it is chosen unless the box is ticked.
     releaseTrx = await new Promise((resolve) => {
       let value = false;
@@ -163,7 +165,7 @@ PAGES.push({
           html`<b>#${o.orderCode}</b><br>${customer(o)}<br><span class="small muted">${when(o.createdAt)}</span>`,
           html`${o.packageName}<br><b>${money(o.price)}</b>${o.rewardPaisa ? html`<br><span class="small good">রিওয়ার্ড ${money(o.rewardPaisa / 100)}${o.status === 'Rejected' ? ' (ফেরত)' : ''}</span>` : ''}`,
           html`<button type="button" class="btn tiny mono" data-copy="${o.playerId}">${o.playerId} ⧉</button>`,
-          html`${o.paymentMethod} ${o.senderNumber}<br>${trx(o.trxId)}`,
+          html`${payment(o)}<br>${trx(o.trxId)}`,
           can('orders') && o.status !== 'Rejected'
             ? html`<select data-status="${o._id}" aria-label="স্ট্যাটাস">${STATUSES.map((s) => html`<option ${s === o.status ? new Html('selected') : ''}>${s}</option>`)}</select>`
             : pill(o.status),
@@ -189,8 +191,8 @@ PAGES.push({
       if (e.target.dataset.export !== undefined) {
         const all = await exportAll('/orders', list.query());
         downloadCsv(`orders-${new Date().toISOString().slice(0, 10)}.csv`,
-          ['Order', 'Date', 'Customer', 'Package', 'Price', 'Player ID', 'Method', 'Sender', 'TrxID', 'Status'],
-          all.map((o) => [o.orderCode, o.createdAt, o.phone || o.clientId, o.packageName, o.price, o.playerId, o.paymentMethod, o.senderNumber, o.trxId, o.status]));
+          ['Order', 'Date', 'Customer', 'Package', 'Price', 'Player ID', 'Method', 'Sent to', 'Sender', 'TrxID', 'Status'],
+          all.map((o) => [o.orderCode, o.createdAt, o.phone || o.clientId, o.packageName, o.price, o.playerId, o.paymentMethod, o.payTo, o.senderNumber, o.trxId, o.status]));
       }
     });
     every(20000, () => list.load(true));
@@ -199,18 +201,18 @@ PAGES.push({
 
 // ---- Payments ----
 PAGES.push({
-  id: 'payments', title: 'পেমেন্ট', icon: '💳', group: 'দোকান', perm: 'payments',
+  id: 'payments', title: 'Add Money রিকোয়েস্ট', icon: '💳', group: 'দোকান', perm: 'payments',
   show(view) {
     render(view, html`${can('wallet') ? html`<div class="card stack" data-add><h3>ম্যানুয়াল Add Money</h3>
         <div class="filters"><label>মোবাইল অথবা Client ID<input name="clientId"></label><label>টাকা<input name="amount" type="number" min="1"></label><label>নোট<input name="note"></label><button class="btn primary" data-add-money>টাকা যোগ করুন</button></div></div>` : ''}
-      <p class="small muted">সাইট TrxID আসল কি না জানতে পারে না। Approve করার আগে অবশ্যই bKash-এ মিলিয়ে নিন।</p><div data-body></div>`);
+      <p class="small muted">সাইট TrxID আসল কি না জানতে পারে না। Approve করার আগে অবশ্যই যে অ্যাপে টাকা এসেছে সেখানে মিলিয়ে নিন।</p><div data-body></div>`);
     const list = listView($('[data-body]', view), {
       path: '/payments',
       filters: [{ name: 'q', label: 'খুঁজুন', placeholder: 'TrxID, নম্বর, ফোন' }, ...dateFilters,
         { name: 'status', label: 'স্ট্যাটাস', type: 'select', options: [['', 'সব'], ['Pending', 'Pending'], ['Completed', 'Approved'], ['Rejected', 'Rejected']] }],
       actions: html`<button type="button" class="btn" data-export>⬇ Report CSV</button>`,
-      draw: (data) => html`<div class="small muted">রিপোর্ট: ${num(data.total)} টি · ${money(data.amount)}</div>${table(['কাস্টমার', 'টাকা', 'Sender', 'TrxID', 'সময়', 'অ্যাকশন'], data.rows.map((r) => [
-        customer(r), html`<b class="good">${money(r.amount)}</b>`, r.senderNumber, trx(r.trxId), when(r.createdAt),
+      draw: (data) => html`<div class="small muted">রিপোর্ট: ${num(data.total)} টি · ${money(data.amount)}</div>${table(['কাস্টমার', 'টাকা', 'পেমেন্ট', 'TrxID', 'সময়', 'অ্যাকশন'], data.rows.map((r) => [
+        customer(r), html`<b class="good">${money(r.amount)}</b>`, html`${r.method} ${r.senderNumber}${r.payTo ? html`<br><span class="small muted">গেছে: ${r.payTo}</span>` : ''}`, trx(r.trxId), when(r.createdAt),
         r.status === 'Pending'
           ? html`<span class="row"><button class="btn tiny ok" data-review="approve" data-id="${r._id}">Approve</button><button class="btn tiny danger" data-review="reject" data-id="${r._id}">Reject</button></span>`
           : pill(r.status)
@@ -220,7 +222,7 @@ PAGES.push({
       const { review, id } = e.target.dataset;
       if (review) {
         e.target.disabled = true;
-        if (await confirmBox(review === 'approve' ? 'bKash-এ টাকা পেয়েছেন? Approve করলে ওয়ালেটে টাকা যোগ হবে।' : 'রিকোয়েস্টটি Reject করবেন?', review === 'approve' ? 'Approve' : 'Reject', review !== 'approve')) {
+        if (await confirmBox(review === 'approve' ? 'টাকা হাতে পেয়েছেন? Approve করলে ওয়ালেটে টাকা যোগ হবে।' : 'রিকোয়েস্টটি Reject করবেন?', review === 'approve' ? 'Approve' : 'Reject', review !== 'approve')) {
           await api(`/wallet/${id}/review`, { method: 'POST', body: { action: review } });
           toast('হয়েছে।');
         }
@@ -239,11 +241,133 @@ PAGES.push({
       }
       if (e.target.dataset.export !== undefined) {
         const all = await exportAll('/payments', list.query());
-        downloadCsv(`payments-${new Date().toISOString().slice(0, 10)}.csv`, ['Date', 'Customer', 'Amount', 'Sender', 'TrxID', 'Status'],
-          all.map((r) => [r.createdAt, r.phone || r.clientId, r.amount, r.senderNumber, r.trxId, r.status]));
+        downloadCsv(`payments-${new Date().toISOString().slice(0, 10)}.csv`, ['Date', 'Customer', 'Amount', 'Method', 'Sent to', 'Sender', 'TrxID', 'Status'],
+          all.map((r) => [r.createdAt, r.phone || r.clientId, r.amount, r.method, r.payTo, r.senderNumber, r.trxId, r.status]));
       }
     });
     every(20000, () => list.load(true));
+  }
+});
+
+// ---- Payment methods ----
+const ACTION_NAMES = { send: 'Send Money', payment: 'Payment (Merchant)', cashout: 'Cash Out (Agent)', bank: 'ব্যাংক ট্রান্সফার' };
+const NEW_METHODS = {
+  nagad: { name: 'Nagad', color: '#d9531e' },
+  rocket: { name: 'Rocket', color: '#8c3494' },
+  upay: { name: 'Upay', color: '#0b5394' },
+  bank: { name: 'Bank', color: '#075985', action: 'bank' },
+  custom: { name: '', color: '#6d28d9' }
+};
+
+function methodDialog(current, save) {
+  const fields = [
+    { name: 'name', label: 'নাম (কাস্টমার দেখবে)', required: true },
+    { name: 'action', label: 'কীভাবে টাকা পাঠাবে', type: 'select', options: Object.entries(ACTION_NAMES) },
+    { name: 'number', label: current.action === 'bank' ? 'অ্যাকাউন্ট নম্বর' : 'নম্বর (01XXXXXXXXX)', placeholder: '01XXXXXXXXX' },
+    { name: 'confirm', label: 'নম্বর আবার লিখুন', help: 'নম্বর বদলালে বা নতুন দিলে লাগবে' },
+    { name: 'color', label: 'রং', type: 'color' },
+    { name: 'enabled', label: 'দোকানে চালু', type: 'checkbox' },
+    { name: 'instructions', label: 'অতিরিক্ত নির্দেশনা (বাংলা)', type: 'textarea', rows: 2 },
+    { name: 'instructionsEn', label: 'Extra instructions (English)', type: 'textarea', rows: 2 },
+    { name: 'qr', label: 'QR কোডের ছবি (ঐচ্ছিক)', type: 'image' }
+  ];
+  dialog(current.name || 'নতুন পেমেন্ট মেথড', html`<p class="small warn">ভুল নম্বর দিলে কাস্টমারের টাকা অন্যের কাছে যাবে। নম্বরটি ভালো করে মিলিয়ে নিন।</p>${form(fields, current)}`, {
+    submit: async (b) => {
+      const { confirm, ...next } = readForm(b, fields);
+      next.number = next.number.trim();
+      if (next.number !== current.number && next.number && confirm.trim() !== next.number) throw new Error('নম্বর দুইবার একই লিখুন।');
+      await save({ ...current, ...next }, confirm.trim());
+    }
+  });
+}
+
+PAGES.push({
+  id: 'paymethods', title: 'পেমেন্ট মেথড', icon: '💰', group: 'দোকান', perm: 'settings',
+  async show(view) {
+    let { value } = await getSettings('payment');
+    const store = async (change, confirm) => {
+      await putSettings('payment', { value: change, confirm });
+      ({ value } = await getSettings('payment'));
+      toast('সেভ হয়েছে। দোকানে এখনই দেখা যাবে।');
+      draw();
+    };
+    const saveMethod = (method, confirm) => {
+      const methods = value.methods.some((m) => m.id === method.id)
+        ? value.methods.map((m) => (m.id === method.id ? method : m))
+        : [...value.methods, method];
+      return store({ methods }, { [method.id]: confirm });
+    };
+    const options = [
+      { name: 'walletEnabled', label: 'ওয়ালেট দিয়ে কেনা চালু', type: 'checkbox' },
+      { name: 'addMoneyEnabled', label: 'Add Money চালু', type: 'checkbox' },
+      { name: 'minTopUp', label: 'সর্বনিম্ন Add Money (৳)', type: 'number', min: 10 },
+      { name: 'instructions', label: 'সব মেথডের সাধারণ নির্দেশনা (বাংলা)', type: 'textarea', rows: 2 },
+      { name: 'instructionsEn', label: 'Instructions for every method (English)', type: 'textarea', rows: 2 }
+    ];
+    function draw() {
+      const live = value.methods.filter((m) => m.enabled).length;
+      const missing = Object.entries(NEW_METHODS).filter(([id]) => id === 'custom' || id === 'bank' || !value.methods.some((m) => m.id === id));
+      render(view, html`<p class="muted">কাস্টমার যেসব উপায়ে টাকা পাঠাতে পারবে। ${num(live)} টি চালু আছে।</p>
+        <div class="grid methods">${value.methods.map((m, i) => html`<div class="card method ${m.enabled ? '' : 'is-off'}" data-id="${m.id}">
+          <div class="row between nowrap">
+            <div class="row nowrap grow"><span class="swatch" data-color="${m.color}">${m.name.slice(0, 1)}</span>
+              <div class="grow"><b>${m.name}</b><div class="small muted">${ACTION_NAMES[m.action]}</div></div></div>
+            <input type="checkbox" class="switch" data-toggle ${m.enabled ? new Html('checked') : ''} aria-label="${m.name} চালু">
+          </div>
+          <div class="method-number mono">${m.number || html`<span class="muted small">নম্বর দেওয়া হয়নি</span>`}</div>
+          <div class="row nowrap"><button type="button" class="btn grow" data-edit>${m.number ? 'এডিট' : 'নম্বর দিন'}</button>
+            <button type="button" class="btn" data-move="-1" aria-label="উপরে" ${i === 0 ? new Html('disabled') : ''}>↑</button>
+            <button type="button" class="btn" data-move="1" aria-label="নিচে" ${i === value.methods.length - 1 ? new Html('disabled') : ''}>↓</button>
+            <button type="button" class="btn danger" data-remove aria-label="মুছুন">✕</button></div>
+        </div>`)}</div>
+        <div class="card stack"><h3>+ নতুন মেথড যোগ করুন</h3><div class="row">${missing.map(([id, m]) => html`<button type="button" class="btn" data-new="${id}">${m.name || 'অন্য কিছু'}</button>`)}</div></div>
+        <form class="card stack" data-options><h3>ওয়ালেট ও Add Money</h3>${form(options, value)}<div class="row"><button class="btn primary">সেভ করুন</button></div></form>
+        <p class="small muted">সব টাকা BDT (৳), পূর্ণ সংখ্যায়। সাইট TrxID আসল কি না জানতে পারে না, তাই অর্ডার Completed বা Add Money Approve করার আগে টাকা এসেছে কি না দেখে নিন।</p>`);
+      // Colours are set from code because the page's security rules are strict about inline HTML.
+      $$('[data-color]', view).forEach((node) => { node.style.background = node.dataset.color; });
+      $('[data-options]', view).onsubmit = async (e) => {
+        e.preventDefault();
+        await store(readForm(e.target, options));
+      };
+    }
+    draw();
+    view.addEventListener('click', async (e) => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      const id = button.closest('[data-id]')?.dataset.id;
+      const method = value.methods.find((m) => m.id === id);
+      if (button.dataset.new) {
+        const preset = button.dataset.new;
+        const unique = preset === 'custom' || preset === 'bank' ? preset.slice(0, 4) + Math.random().toString(36).slice(2, 8) : preset;
+        methodDialog({ id: unique, number: '', action: 'send', enabled: true, instructions: '', instructionsEn: '', qr: '', ...NEW_METHODS[preset] }, saveMethod);
+      } else if (!method) return;
+      else if (button.dataset.edit !== undefined) methodDialog(method, saveMethod);
+      else if (button.dataset.move) {
+        const methods = [...value.methods];
+        const from = methods.indexOf(method);
+        methods.splice(from + Number(button.dataset.move), 0, methods.splice(from, 1)[0]);
+        await store({ methods });
+      } else if (button.dataset.remove !== undefined) {
+        if (value.methods.length === 1) return toast('অন্তত একটি মেথড রাখুন। বন্ধ করতে চাইলে সুইচ বন্ধ করুন।', true);
+        if (!(await confirmBox(`${method.name} মুছবেন? পুরোনো অর্ডারে এর নাম থেকে যাবে।`, 'মুছুন'))) return;
+        await store({ methods: value.methods.filter((m) => m !== method) });
+      }
+    });
+    view.addEventListener('change', async (e) => {
+      if (e.target.dataset.toggle === undefined) return;
+      const method = value.methods.find((m) => m.id === e.target.closest('[data-id]').dataset.id);
+      const enabled = e.target.checked;
+      if (enabled && !method.number) {
+        e.target.checked = false;
+        return methodDialog({ ...method, enabled: true }, saveMethod);
+      }
+      try {
+        await store({ methods: value.methods.map((m) => (m === method ? { ...m, enabled } : m)) });
+      } catch (err) {
+        e.target.checked = !enabled;
+        toast(err.message, true);
+      }
+    });
   }
 });
 

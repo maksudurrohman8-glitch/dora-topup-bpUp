@@ -9,15 +9,18 @@ import * as manage from './manage.js';
 import * as analytics from './analytics.js';
 import * as content from './content.js';
 import * as backup from './backup.js';
+import { findMethod } from './payments.js';
 
 const SESSION_SECONDS = 30 * 24 * 60 * 60;
 const RESET_CODE_SECONDS = 60 * 60;
 const ORDER_STATUSES = ['Pending', 'Processing', 'Completed', 'Rejected'];
 
 const ORDER_COLS = `id AS _id, order_code AS orderCode, client_id AS clientId, package_id AS packageId,
-  package_name AS packageName, price, player_id AS playerId, payment_method AS paymentMethod,
+  package_name AS packageName, price, player_id AS playerId,
+  COALESCE(NULLIF(pay_name, ''), payment_method) AS paymentMethod, pay_to AS payTo,
   sender_number AS senderNumber, trx_id AS trxId, status, reward_paisa AS rewardPaisa, created_at AS createdAt`;
 const REQUEST_COLS = `id AS _id, client_id AS clientId, amount, sender_number AS senderNumber,
+  COALESCE(NULLIF(pay_name, ''), CASE WHEN sender_number = 'ADMIN' THEN 'Admin' ELSE 'bKash' END) AS method, pay_to AS payTo,
   trx_id AS trxId, status, created_at AS createdAt`;
 // Phone number of the customer, or null for a guest.
 const PHONE_COL = '(SELECT phone FROM accounts WHERE accounts.id = client_id) AS phone';
@@ -45,12 +48,16 @@ function parseClientId(value) {
 const toDigits = (value) =>
   String(value ?? '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\s/g, '');
 
-function parsePayment(body) {
-  const sender = toDigits(body.senderNumber).replace(/-/g, '').replace(/^\+?88(?=01)/, '');
+function parsePayment(body, method) {
+  let sender = toDigits(body.senderNumber).replace(/-/g, '').replace(/^\+?88(?=01)/, '');
   const trxId = String(body.trxId ?? '').trim().toUpperCase();
-  if (!sender || !trxId) throw new HttpError(400, 'bKash নম্বর এবং Transaction ID দিন।');
-  if (!/^[A-Z0-9]{6,20}$/.test(trxId)) throw new HttpError(400, 'সঠিক bKash Transaction ID দিন।');
-  if (!/^01[3-9]\d{8}$/.test(sender)) throw new HttpError(400, 'সঠিক bKash নম্বর দিন (01XXXXXXXXX)।');
+  if (!sender || !trxId) throw new HttpError(400, 'যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি এবং Transaction ID দিন।');
+  if (!/^[A-Z0-9]{6,20}$/.test(trxId)) throw new HttpError(400, 'সঠিক Transaction ID দিন।');
+  // Rocket numbers have one digit more than a mobile number.
+  const digits = method.id === 'rocket' || method.number.length === 12 ? /^01[3-9]\d{8,9}$/ : /^01[3-9]\d{8}$/;
+  if (method.action === 'bank') {
+    if (!/^\d{4,24}$/.test(sender)) throw new HttpError(400, 'যে অ্যাকাউন্ট থেকে টাকা পাঠিয়েছেন তার নম্বর দিন।');
+  } else if (!digits.test(sender)) throw new HttpError(400, 'সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।');
   return { sender, trxId };
 }
 
@@ -244,7 +251,7 @@ async function recentOrders({ env }) {
 async function requireOpen(env, paymentSwitch) {
   const { general, payment } = await getConfig(env, ['general', 'payment']);
   if (general.status !== 'open' || !general.orders) throw new HttpError(503, 'এখন অর্ডার নেওয়া বন্ধ আছে।');
-  if (!payment[paymentSwitch]) throw new HttpError(503, 'এই পেমেন্ট পদ্ধতি এখন বন্ধ আছে।');
+  if (paymentSwitch && !payment[paymentSwitch]) throw new HttpError(503, 'এই পেমেন্ট পদ্ধতি এখন বন্ধ আছে।');
   return payment;
 }
 
@@ -252,13 +259,15 @@ async function createOrder({ request, env }) {
   const body = await readBody(request);
   const playerId = toDigits(body.playerId);
   if (!/^\d{5,20}$/.test(playerId)) throw new HttpError(400, 'সঠিক Player ID দিন।');
-  if (!['bKash', 'Wallet'].includes(body.paymentMethod)) throw new HttpError(400, 'সঠিক পেমেন্ট মেথড দিন।');
+  if (typeof body.paymentMethod !== 'string') throw new HttpError(400, 'সঠিক পেমেন্ট মেথড দিন।');
 
-  const method = body.paymentMethod;
-  await requireOpen(env, method === 'Wallet' ? 'walletEnabled' : 'bkashEnabled');
-  // Guests can buy with bKash. The wallet needs an account.
+  // 'bKash' in the payment_method column means money sent by hand, through any of the owner's methods.
+  const method = body.paymentMethod === 'Wallet' ? 'Wallet' : 'bKash';
+  const settings = await requireOpen(env, method === 'Wallet' ? 'walletEnabled' : null);
+  const used = method === 'Wallet' ? null : findMethod(settings, body.paymentMethod);
+  // Guests can buy by sending money. The wallet needs an account.
   const clientId = method === 'Wallet' ? await requireAccount(request, env) : await getOwnerId(request, env);
-  const payment = method === 'bKash' ? parsePayment(body) : { sender: '', trxId: '' };
+  const payment = used ? parsePayment(body, used) : { sender: '', trxId: '' };
   const pkg = await env.DB.prepare(
     `SELECT id, name, ${catalog.PRICE} AS price, stock FROM packages WHERE id = ? AND ${catalog.ON_SALE}`
   )
@@ -275,11 +284,12 @@ async function createOrder({ request, env }) {
     const code = String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000));
     const insertOrder = env.DB.prepare(
       `INSERT INTO orders (id, order_code, client_id, package_id, package_name, price, player_id,
-         payment_method, sender_number, trx_id)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10
+         payment_method, sender_number, trx_id, pay_method, pay_name, pay_to)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
        WHERE (?8 = 'bKash' OR EXISTS (SELECT 1 FROM wallets WHERE client_id = ?3 AND balance >= ?6))
          AND EXISTS (SELECT 1 FROM packages WHERE id = ?4 AND (stock IS NULL OR stock > 0))`
-    ).bind(id, code, clientId, pkg.id, pkg.name, pkg.price, playerId, method, payment.sender, payment.trxId);
+    ).bind(id, code, clientId, pkg.id, pkg.name, pkg.price, playerId, method, payment.sender, payment.trxId,
+      used?.id ?? '', used?.name ?? '', used?.number ?? '');
     const takePayment =
       method === 'bKash'
         ? env.DB.prepare(
@@ -336,18 +346,21 @@ async function getWallet({ request, env }) {
 
 async function requestMoney({ request, env }) {
   const clientId = await requireAccount(request, env);
-  const { minTopUp } = await requireOpen(env, 'addMoneyEnabled');
+  const settings = await requireOpen(env, 'addMoneyEnabled');
+  const { minTopUp } = settings;
   const body = await readBody(request);
+  const used = findMethod(settings, body.method);
   const amount = parseAmount(body.amount, minTopUp, 'সর্বনিম্ন ১০ টাকা, পূর্ণ সংখ্যায় দিন।');
   await limitAttempts(env, `topup:${clientId}`, 20);
-  const { sender, trxId } = parsePayment(body);
+  const { sender, trxId } = parsePayment(body, used);
   const id = crypto.randomUUID();
   try {
     const [, , saved] = await env.DB.batch([
       env.DB.prepare("INSERT INTO used_trx (trx_id, used_for, ref_id) VALUES (?, 'wallet', ?)").bind(trxId, id),
       env.DB.prepare(
-        'INSERT INTO wallet_requests (id, client_id, amount, sender_number, trx_id) VALUES (?, ?, ?, ?, ?)'
-      ).bind(id, clientId, amount, sender, trxId),
+        `INSERT INTO wallet_requests (id, client_id, amount, sender_number, trx_id, pay_method, pay_name, pay_to)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(id, clientId, amount, sender, trxId, used.id, used.name, used.number),
       env.DB.prepare(`SELECT ${REQUEST_COLS} FROM wallet_requests WHERE id = ?`).bind(id)
     ]);
     return json(saved.results[0], 201);

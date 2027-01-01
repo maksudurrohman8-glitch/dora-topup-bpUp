@@ -28,7 +28,8 @@ Pushing to GitHub does **not** update the live shop. Only `npm run deploy` does.
 | Name, logo, colours, fonts, layout, mobile navigation | No code needed: admin page → ডিজাইন. The defaults are in `cloudflare/src/config.js` and the `:root` block of `public/index.html` |
 | Banners, popup, notices, marquee | No code needed: admin page → ব্যানার ও নোটিশ |
 | Home page order, extra pages | No code needed: admin page → হোমপেজ, পেজ বিল্ডার |
-| bKash number, payment on/off, support links, SEO, maintenance | No code needed: admin page |
+| Payment methods (bKash, Nagad, Rocket, bank), numbers, wallet on/off | No code needed: admin page → পেমেন্ট মেথড. The rules are in `cloudflare/src/payments.js` |
+| Support links, SEO, maintenance | No code needed: admin page |
 | How the shop draws those settings | `public/site.js` |
 | Pictures | `public/img/`: `ff/` holds the Free Fire art: `logo.webp`, `slide-1.webp` to `slide-3.webp` (home banner on computers), the same with `-m` (phones), `help.webp` (help banner), `win.webp` (order popup), `id-bd.webp`, `id-indo.webp` and one order-page background per category. `pile-1.webp` to `pile-6.webp` are the diamonds on packages (our own art). `gem.webp` is the logo, and `uid.webp` and the others are the small category icons. Replace a file but keep its name and size. |
 | Order cards with the three steps | `orderCard()` in `public/index.html`. Pending = step 1, Processing = step 2, Completed = all done. The page checks for changes every 15 seconds |
@@ -163,15 +164,18 @@ The shop is in Bangla and English. All text is in the `TEXTS` list in `public/te
 - The owner can also reword any text in the admin page (লেখা ও অনুবাদ).
 - If the server sends a new message to customers, add that message to `TEXTS` too.
 
-### Changing the bKash or WhatsApp number
+### Changing a payment or WhatsApp number
 
-The owner does this in the admin page (সেটিংস → Payment, and সাপোর্ট ও যোগাযোগ). The new bKash
-number must be typed twice there. A wrong number sends customers' money to a stranger.
+The owner does this in the admin page (পেমেন্ট মেথড, and সাপোর্ট ও যোগাযোগ). Every new payment
+number must be typed twice. A wrong number sends customers' money to a stranger.
 The numbers written in the code are only the defaults used before the owner saves a setting.
+
+In the database, `payment_method` is `Wallet` or `bKash`, where `bKash` means any money sent by
+hand. `pay_method`, `pay_name` and `pay_to` say which method and number the customer used.
 
 ### Changing the database
 
-1. Add a file such as `migrations/0007_short_name.sql`. Only add tables or columns. Do not remove
+1. Add a file such as `migrations/0008_short_name.sql`. Only add tables or columns. Do not remove
    or rename them.
 2. Test it on this computer (section 6).
 3. When deploying, update the live database **before** the code (section 7, step 3).

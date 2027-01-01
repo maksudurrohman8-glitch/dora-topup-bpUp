@@ -187,7 +187,7 @@ document.addEventListener('click', async (e) => {
 const table = (heads, rows, empty = 'কিছু নেই।') =>
   rows.length
     ? html`<div class="table-wrap"><table><thead><tr>${heads.map((h) => html`<th>${h}</th>`)}</tr></thead>
-        <tbody>${rows.map((cells) => html`<tr>${cells.map((c) => html`<td>${c}</td>`)}</tr>`)}</tbody></table></div>`
+        <tbody>${rows.map((cells) => html`<tr>${cells.map((c, i) => html`<td data-label="${heads[i]}"><div>${c}</div></td>`)}</tr>`)}</tbody></table></div>`
     : html`<div class="empty">${empty}</div>`;
 
 const pager = (page, size, total) => (total > size
@@ -200,7 +200,8 @@ const pager = (page, size, total) => (total > size
 function listView(root, { path, filters = [], draw, actions, size = 25 }) {
   render(root, html`<div class="card stack"><div class="filters">${filters.map((f) => html`<label>${f.label}${f.type === 'select'
       ? html`<select name="${f.name}">${f.options.map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select>`
-      : html`<input name="${f.name}" type="${f.type || 'search'}" placeholder="${f.placeholder}">`}</label>`)}${actions || ''}</div>
+      : html`<input name="${f.name}" type="${f.type || 'search'}" placeholder="${f.placeholder}">`}</label>`)}${actions || ''}
+      ${filters.length > 1 ? html`<button type="button" class="btn filter-toggle" aria-expanded="false">⚙ ফিল্টার</button>` : ''}</div>
     <div data-list><p class="loading">লোড হচ্ছে...</p></div></div>`);
   let page = 1, timer, latest = 0;
   const query = () => {
@@ -224,6 +225,9 @@ function listView(root, { path, filters = [], draw, actions, size = 25 }) {
       if (!quiet) render(list, html`<div class="error">${err.message}</div>`);
     }
   }
+  $('.filter-toggle', root)?.addEventListener('click', (e) => {
+    e.target.setAttribute('aria-expanded', String($('.filters', root).classList.toggle('open')));
+  });
   $('.filters', root).addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => { page = 1; load(); }, 300);
@@ -286,6 +290,32 @@ function ranking(rows, empty = 'এখনো তথ্য নেই।') {
     : html`<div class="empty">${empty}</div>`;
 }
 
+// ---- Icons ----
+const ICONS = {
+  dashboard: 'M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z',
+  analytics: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  orders: 'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4',
+  payments: 'M3 6h18v12H3zM3 10h18M7 15h4',
+  paymethods: 'M12 2v20M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  products: 'M6 3h12l4 6-10 12L2 9zM2 9h20M9 3 8 9l4 12 4-12-1-6',
+  design: 'M12 3a9 9 0 1 0 0 18c1.7 0 2-1.2 1.4-2.3-.7-1.3.1-2.7 1.6-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01',
+  home: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10',
+  pages: 'M6 2h8l6 6v14H6zM14 2v6h6M9 13h6M9 17h6',
+  promos: 'M3 11v2a2 2 0 0 0 2 2h2l5 5V4L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',
+  seo: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+  support: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1zM17 19c0 2-2 3-5 3',
+  texts: 'M4 6V4h16v2M12 4v16M9 20h6',
+  media: 'M3 4h18v16H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 16l-5-5L5 20',
+  settings: 'M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0M16 4v4M8 10v4M18 16v4',
+  security: 'M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5zM9 12l2 2 4-4',
+  backups: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  menu: 'M4 6h16M4 12h16M4 18h16'
+};
+const icon = (name) => new Html(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name] || ICONS.menu}"/></svg>`);
+// The pages in the bar at the bottom of a phone. The rest are behind "আরও".
+const TABBAR = { dashboard: 'হোম', orders: 'অর্ডার', payments: 'Add Money', paymethods: 'পেমেন্ট' };
+
 // ---- Shell and routing ----
 let timers = [];
 const every = (ms, fn) => timers.push(setInterval(() => { if (!document.hidden) fn(); }, ms));
@@ -322,14 +352,17 @@ function shell() {
       ${allowed().map((p) => {
         const heading = p.group !== group ? html`<div class="group">${p.group}</div>` : '';
         group = p.group;
-        return html`${heading}<a class="nav" href="#/${p.id}" data-id="${p.id}"><span>${p.icon}</span>${p.title}</a>`;
+        return html`${heading}<a class="nav" href="#/${p.id}" data-id="${p.id}">${icon(p.id)}<span>${p.title}</span></a>`;
       })}</nav>
     <div class="scrim"></div>
     <div style="min-width:0">
       <header class="top"><span class="row"><button class="btn menu-btn" data-menu aria-label="মেনু">☰</button><h1 id="title"></h1></span>
         <span class="row"><span class="small muted who">${me.name || me.username} · ${me.role}</span><a class="btn tiny" href="/" target="_blank" rel="noopener">দোকান ↗</a><button class="btn tiny danger" data-logout>Logout</button></span></header>
       <main id="view"></main>
-    </div></div>`);
+    </div>
+    <nav class="tabbar">${allowed().filter((p) => TABBAR[p.id]).map((p) => html`<a href="#/${p.id}" data-id="${p.id}">${icon(p.id)}<span>${TABBAR[p.id]}</span><b class="badge hidden" data-badge="${p.id}"></b></a>`)}
+      <button type="button" data-more>${icon('menu')}<span>আরও</span></button></nav></div>`);
+  $('[data-more]').onclick = () => $('.shell').classList.toggle('open');
   $('[data-menu]').onclick = () => $('.shell').classList.toggle('open');
   $('.scrim').onclick = () => $('.shell').classList.remove('open');
   $('[data-logout]').onclick = async () => {
@@ -347,7 +380,8 @@ function route() {
   const [, id, ...rest] = location.hash.split('/');
   const page = allowed().find((p) => p.id === id) || allowed()[0];
   $('.shell').classList.remove('open');
-  $$('.side a.nav').forEach((a) => a.classList.toggle('on', a.dataset.id === page.id));
+  $$('.side a.nav, .tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.id === page.id));
+  scrollTo(0, 0);
   $('#title').textContent = page.title;
   const view = document.createElement('main');
   view.id = 'view';
@@ -381,6 +415,10 @@ function watchOrders() {
     if (seenPending && ids.some((i) => !seenPending.has(i))) beep();
     seenPending = new Set(ids);
     const count = orders.total + payments.total;
+    for (const [id, n] of [['orders', orders.total], ['payments', payments.total]]) {
+      const badge = $(`[data-badge="${id}"]`);
+      if (badge) { badge.textContent = n > 99 ? '99+' : n; badge.classList.toggle('hidden', !n); }
+    }
     document.title = (count ? `(${count}) ` : '') + 'Private Admin - Diamond Shop BD';
   };
   check().catch(() => {});

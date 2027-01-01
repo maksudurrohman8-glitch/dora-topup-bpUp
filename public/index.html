@@ -91,7 +91,17 @@
     .brand-gradient { background: linear-gradient(95deg, rgb(var(--c-button1)), rgb(var(--c-button2))); color: rgb(var(--c-buttonText)) !important; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
     .brand-gradient:hover { filter: brightness(1.12); }
     .step { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
-    .bkash-pink { background: #e2136e; }
+    /* Payment methods. --pay is the colour of the one chosen. */
+    .pay-opt { border: 2px solid rgb(var(--c-line)); background: rgb(var(--c-card)); border-radius: 8px; padding: 10px 12px; text-align: left; min-width: 0; }
+    .pay-opt.on { border-color: var(--pay); background: color-mix(in srgb, var(--pay) 20%, rgb(var(--c-card))); }
+    .pay-opt b { display: flex; align-items: center; gap: 6px; font-size: 14px; color: rgb(var(--c-ink)); }
+    .pay-opt b i { width: 10px; height: 10px; border-radius: 50%; background: var(--pay); flex: none; }
+    .pay-opt b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pay-box { border: 1px solid color-mix(in srgb, var(--pay) 60%, rgb(var(--c-line))); background: color-mix(in srgb, var(--pay) 12%, rgb(var(--c-card))); border-radius: 8px; }
+    .pay-line { border: 1px solid color-mix(in srgb, var(--pay) 60%, rgb(var(--c-line))); }
+    .pay-fill { background: var(--pay); color: #fff; }
+    .pay-num { width: 22px; height: 22px; border-radius: 50%; background: var(--pay); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; margin-right: 6px; flex: none; }
+    .pay-qr { width: 160px; max-width: 100%; margin: 0 auto; border-radius: 8px; background: #fff; padding: 6px; }
     /* Banner */
     .slide { position: absolute; inset: 0; display: flex; align-items: flex-end; opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s; }
     .slide.on { opacity: 1; visibility: visible; }
@@ -279,7 +289,7 @@
         <div id="categoryGrid" class="-mx-4 md:mx-0 px-4 md:px-0 flex md:grid md:grid-cols-7 gap-2.5 overflow-x-auto py-1.5"></div>
         <div id="storeGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4 mt-3 md:mt-5"></div>
         <p id="storeNote" class="text-[13px] text-muted mt-2 hidden"></p>
-        <p class="text-sm text-muted mt-4">bKash-এ পেমেন্ট করুন। লগইন লাগবে না।</p>
+        <p id="payPitch" class="text-sm text-muted mt-4"></p>
       </div>
 
       <!-- Hook: slide to choose an amount. Filled by loadHook() -->
@@ -344,7 +354,7 @@
           </div>
           <div class="how">
             <img src="/img/weeklylite.webp" alt="" loading="lazy" />
-            <div><h3 class="display text-xl leading-tight"><span class="text-brand">3.</span> <span>bKash-এ পেমেন্ট করুন</span></h3><p class="text-sm text-muted">Send Money করে TrxID দিন, তারপর অর্ডার লাইভ দেখুন</p></div>
+            <div><h3 class="display text-xl leading-tight"><span class="text-brand">3.</span> <span id="howPay">পেমেন্ট করুন</span></h3><p class="text-sm text-muted">Send Money করে TrxID দিন, তারপর অর্ডার লাইভ দেখুন</p></div>
           </div>
         </div>
       </div>
@@ -382,7 +392,7 @@
         </span>
       </a>
       <p id="siteFooter" class="text-center text-[13px] text-muted">
-        <span>© 2026 Diamond Shop BD • Payment: bKash Only (01767952819)</span><br />
+        <span id="footerPay">© 2026 Diamond Shop BD</span><br />
         <span>Diamond Shop BD একটি স্বাধীন দোকান। Garena-এর সাথে এর কোনো সম্পর্ক নেই।</span>
       </p>
     </section>
@@ -425,48 +435,46 @@
           <button type="button" onclick="pasteInto('playerIdInput')" class="border border-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
         </div>
         <p id="playerCheckMsg" class="text-sm mt-2 font-semibold hidden"></p>
-        <p class="text-xs text-muted mt-2">ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়। শুধুমাত্র bKash (01767952819) এর মাধ্যমে পেমেন্ট করুন।</p>
+        <p class="text-xs text-muted mt-2">ভুল Player ID দিয়ে অর্ডার করলে কর্তৃপক্ষ দায়ী নয়।</p>
       </div>
 
       <div class="bg-card rounded-lg p-4 border border-line">
         <div class="flex items-center gap-2 mb-3">
           <span class="step w-8 h-6 bg-brand text-page text-sm font-bold flex items-center justify-center">3</span>
-          <h3 class="font-bold text-ink text-sm">Select one option (Wallet / bKash)</h3>
+          <h3 class="font-bold text-ink text-sm">পেমেন্ট মেথড বাছুন</h3>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button type="button" id="payOptWallet" onclick="selectPayMethod('wallet')" class="border-2 border-brand bg-raise rounded-lg p-3 text-left">
-            <div class="font-bold text-brand text-sm"><i class="fa-solid fa-wallet mr-1"></i> ওয়ালেট</div>
-            <div class="text-[13px] text-muted mt-0.5">Wallet Pay</div>
-          </button>
-          <button type="button" id="payOptBkash" onclick="selectPayMethod('bkash')" class="border-2 border-line bg-card rounded-lg p-3 text-left">
-            <div class="font-bold text-[#ff8fc0] text-sm"><i class="fa-solid fa-mobile-screen-button mr-1"></i> bKash Pay</div>
-            <div class="text-[13px] text-muted mt-0.5">Send Money</div>
+        <div id="payOptions" class="grid grid-cols-2 gap-2.5 mb-3" role="group" aria-label="পেমেন্ট মেথড বাছুন">
+          <button type="button" id="payOptWallet" onclick="selectPayMethod('wallet')" class="pay-opt" style="--pay: rgb(var(--c-brand))">
+            <b><i></i><span>ওয়ালেট</span></b>
+            <span class="block text-[13px] text-muted mt-0.5">ব্যালেন্স থেকে</span>
           </button>
         </div>
 
-        <div id="bkashDirectBox" class="hidden bg-[#35122a] border border-[#7d2653] rounded-lg p-3 mb-3 space-y-2 text-xs">
-          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">1.</span> <span>bKash অ্যাপে “Send Money” চাপুন, অথবা *247# ডায়াল করুন</span></p>
-          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">2.</span> <span>এই নম্বরটি কপি করে দিন</span></p>
-          <div class="flex items-center justify-between bg-card pl-3 rounded-lg border border-[#7d2653]">
-            <span class="font-bold text-ink text-lg">01767952819</span>
-            <button type="button" onclick="copyText('01767952819')" class="bg-[#e2136e] text-white px-5 h-12 rounded-r-lg text-sm font-bold">Copy</button>
+        <div id="payBox" class="hidden pay-box p-3 mb-3 space-y-2.5 text-xs">
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">1</span><span id="payStep1"></span></p>
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">2</span><span id="payStep2">এই নম্বরটি কপি করে দিন</span></p>
+          <div class="pay-line flex items-center justify-between gap-2 bg-card pl-3 rounded-lg overflow-hidden">
+            <span id="payNumber" class="font-bold text-ink text-lg break-all"></span>
+            <button type="button" onclick="copyText(currentMethod().number)" class="pay-fill px-5 h-12 text-sm font-bold shrink-0">Copy</button>
           </div>
-          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">3.</span> <span>ঠিক এই পরিমাণ টাকা পাঠান</span></p>
+          <img id="payQr" class="pay-qr hidden" alt="QR" />
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">3</span><span>ঠিক এই পরিমাণ টাকা পাঠান</span></p>
+          <p id="payMethodNote" class="hidden text-sm text-ink whitespace-pre-line"></p>
           <p id="payNote" class="hidden text-sm text-ink whitespace-pre-line"></p>
           <p id="sendHint" class="text-muted text-sm">আগে একটি প্যাকেজ সিলেক্ট করুন!</p>
-          <div id="sendAmountRow" class="hidden items-center justify-between bg-card pl-3 rounded-lg border border-[#7d2653]">
+          <div id="sendAmountRow" class="pay-line hidden items-center justify-between bg-card pl-3 rounded-lg overflow-hidden">
             <span id="sendAmount" class="font-bold text-ink text-lg"></span>
-            <button type="button" onclick="copyText(String(state.selectedPackage.price))" class="bg-[#e2136e] text-white px-5 h-12 rounded-r-lg text-sm font-bold">Copy</button>
+            <button type="button" onclick="copyText(String(state.selectedPackage.price))" class="pay-fill px-5 h-12 text-sm font-bold">Copy</button>
           </div>
-          <p class="font-bold text-ink text-sm"><span class="text-[#ff8fc0]">4.</span> <span>TrxID অথবা bKash-এর পুরো মেসেজ কপি করে এখানে পেস্ট করুন</span></p>
+          <p class="font-bold text-ink text-sm flex items-start"><span class="pay-num">4</span><span id="payStep4"></span></p>
           <div class="flex gap-2">
-            <input id="orderTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TrxID" class="flex-1 min-w-0 border border-[#7d2653] rounded-lg px-3" />
-            <button type="button" onclick="pasteInto('orderTrxId')" class="border border-[#7d2653] rounded-lg px-4 text-sm font-bold">পেস্ট</button>
+            <input id="orderTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TrxID" class="pay-line flex-1 min-w-0 rounded-lg px-3" />
+            <button type="button" onclick="pasteInto('orderTrxId')" class="pay-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
           </div>
           <p id="orderTrxNote" class="hidden text-sm font-bold" role="status"></p>
           <p class="text-muted text-[13px]">মেসেজ থেকে শুধু TrxID পাঠানো হয়, আপনার ব্যালেন্স পাঠানো হয় না।</p>
-          <input id="orderSenderNumber" type="tel" autocomplete="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-[#7d2653] rounded-lg px-3" />
+          <input id="orderSenderNumber" type="tel" autocomplete="tel" class="pay-line w-full rounded-lg px-3" />
         </div>
 
         <div class="text-xs text-ink/80 space-y-1 mb-3 bg-raise p-2.5 rounded-lg">
@@ -475,7 +483,7 @@
           <div id="orderRewardRow" class="hidden justify-between text-emerald-300 font-bold"><span>অর্ডার সম্পন্ন হলে ফেরত পাবেন:</span><span id="orderReward"></span></div>
         </div>
 
-        <p id="walletLoginNote" class="hidden text-xs font-bold text-brand mb-3">ওয়ালেট দিয়ে কিনতে লগইন লাগবে। bKash দিয়ে লগইন ছাড়াই কিনতে পারবেন।</p>
+        <p id="walletLoginNote" class="hidden text-xs font-bold text-brand mb-3">ওয়ালেট দিয়ে কিনতে লগইন লাগবে। টাকা পাঠিয়ে লগইন ছাড়াই কিনতে পারবেন।</p>
         <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="max-md:hidden disabled:opacity-50 w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm">Buy Now</button>
         <a href="https://wa.me/8801767952819" target="_blank" rel="noopener noreferrer" class="md:hidden tap w-full justify-center gap-2 text-sm font-bold text-emerald-300"><i class="fa-brands fa-whatsapp text-lg"></i> <span>সাহায্য লাগবে? WhatsApp করুন</span></a>
       </div>
@@ -498,34 +506,34 @@
 
     <!-- ADD MONEY TAB -->
     <section id="tab-addmoney" class="hidden space-y-4 pt-5 max-w-xl mx-auto">
-      <div class="bkash-pink rounded-lg p-4 text-white">
-        <div class="text-xs opacity-90">Add Money (Only bKash)</div>
-        <div class="text-2xl font-bold mt-0.5">বিকাশে টাকা অ্যাড করুন</div>
-      </div>
+      <h2 class="font-bold text-ink text-lg"><i class="fa-solid fa-wallet text-brand mr-1"></i> <span>ওয়ালেটে টাকা অ্যাড করুন</span></h2>
 
       <div id="moneyLoginBox" class="hidden bg-card rounded-lg p-5 border border-line text-center space-y-3">
         <p class="text-sm font-bold text-ink">ওয়ালেটে টাকা রাখতে লগইন করুন।</p>
-        <p class="text-xs text-muted">লগইন ছাড়াও bKash দিয়ে সরাসরি কিনতে পারবেন।</p>
+        <p class="text-xs text-muted">লগইন ছাড়াও টাকা পাঠিয়ে সরাসরি কিনতে পারবেন।</p>
         <button type="button" onclick="askLogin('addmoney')" class="w-full brand-gradient text-white py-3 rounded-lg font-bold text-sm">লগইন / অ্যাকাউন্ট খুলুন</button>
       </div>
 
       <div id="moneyForm" class="bg-card rounded-lg p-4 border border-line space-y-3">
-        <div class="flex items-center justify-between bg-[#35122a] border border-[#7d2653] rounded-lg p-3">
-          <div>
-            <div class="text-[13px] text-[#ff8fc0] font-bold">bKash Personal Number</div>
-            <div class="text-lg font-bold text-ink">01767952819</div>
+        <div id="moneyOptions" class="grid grid-cols-2 gap-2.5" role="group" aria-label="পেমেন্ট মেথড বাছুন"></div>
+        <div class="pay-box flex items-center justify-between gap-2 p-3">
+          <div class="min-w-0">
+            <div id="moneyLabel" class="text-[13px] font-bold text-ink"></div>
+            <div id="moneyNumber" class="text-lg font-bold text-ink break-all"></div>
           </div>
-          <button type="button" onclick="copyText('01767952819')" class="bkash-pink text-white px-3.5 py-2 rounded-lg text-xs font-bold">Copy</button>
+          <button type="button" onclick="copyText(currentMoneyMethod().number)" class="pay-fill px-3.5 h-11 rounded-lg text-xs font-bold shrink-0">Copy</button>
         </div>
+        <img id="moneyQr" class="pay-qr hidden" alt="QR" />
+        <p id="moneyNote" class="hidden text-sm text-ink whitespace-pre-line"></p>
 
         <input id="addMoneyAmount" type="number" min="10" placeholder="টাকার পরিমাণ (যেমন: 500)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
-        <input id="addMoneySender" type="tel" placeholder="আপনার bKash নম্বর (01XXXXXXXXX)" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+        <input id="addMoneySender" type="tel" class="w-full border border-line rounded-lg px-3.5 py-2.5 text-sm" />
         <div class="flex gap-2">
-          <input id="addMoneyTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="bKash Transaction ID (TrxID)" class="flex-1 min-w-0 border border-line rounded-lg px-3.5 py-2.5 text-sm" />
+          <input id="addMoneyTrxId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Transaction ID (TrxID)" class="flex-1 min-w-0 border border-line rounded-lg px-3.5 py-2.5 text-sm" />
           <button type="button" onclick="pasteInto('addMoneyTrxId')" class="border border-line rounded-lg px-4 text-sm font-bold">পেস্ট</button>
         </div>
         <p id="addMoneyTrxNote" class="hidden text-sm font-bold" role="status"></p>
-        <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full bkash-pink text-white py-3 rounded-lg font-bold text-sm">Submit Add Money Request</button>
+        <button type="button" id="addMoneyBtn" onclick="submitAddMoney()" class="disabled:opacity-50 w-full pay-fill py-3 rounded-lg font-bold text-sm">রিকোয়েস্ট পাঠান</button>
       </div>
 
       <div class="bg-card rounded-lg p-4 border border-line">
@@ -729,7 +737,7 @@
     function setLanguage(code) {
       lang = code;
       localStorage.setItem(LANG_KEY, code);
-      setTimeout(() => { renderRewards(); renderHook(); showStore(storeCategory); allPackages().then(renderWeeklyPrice, () => {}); renderBuyBar(); checkPlayerId(); });
+      setTimeout(() => { renderPayTexts(); renderMoneyMethod(); selectPayMethod(state.payMethod); renderRewards(); renderHook(); showStore(storeCategory); allPackages().then(renderWeeklyPrice, () => {}); renderBuyBar(); checkPlayerId(); });
       applyLanguage();
       // These include numbers or names inside the text, so draw them again.
       loadOrdersAndRender();
@@ -822,7 +830,7 @@
       document.getElementById('ordersLoginHint').classList.toggle('hidden', !guest);
       document.getElementById('moneyLoginBox').classList.toggle('hidden', !guest);
       document.getElementById('moneyForm').classList.toggle('hidden', guest);
-      selectPayMethod(guest ? 'bkash' : 'wallet');
+      selectPayMethod(guest ? firstMethod() : 'wallet');
     }
 
     // Accepts +880, spaces, dashes and Bangla digits.
@@ -839,9 +847,9 @@
 
     // Customers may paste bKash's whole message. Only the TrxID stays in the box, so nothing else is sent.
     // The amount and number checks are hints: the owner still checks every payment in bKash.
-    function readPayment(input, note, price) {
+    function readPayment(input, note, price, method) {
       const raw = input.value;
-      const found = raw.match(/Trx\s*ID\s*[:\-]?\s*([A-Z0-9]{6,20})/i);
+      const found = raw.match(/(?:Trx|Txn)\s*ID\s*[:\-]?\s*([A-Z0-9]{6,20})/i);
       if (!found) {
         // Keep the note from the last paste until the customer changes the ID.
         if (note.dataset.id !== raw.trim()) note.classList.add('hidden');
@@ -852,7 +860,7 @@
       const paid = amount ? Number(amount[1].replace(/,/g, '')) : null;
       const to = raw.match(/\bto\s+(01\d{9})/i)?.[1];
       let problem = '';
-      if (to && to !== SHOP_NUMBER) problem = t('এই মেসেজের টাকা অন্য নম্বরে গেছে: {number}', { number: to });
+      if (to && method && to !== method.number) problem = t('এই মেসেজের টাকা অন্য নম্বরে গেছে: {number}', { number: to });
       else if (price && paid !== null && paid < price) problem = t('মেসেজে টাকা ৳{paid}, কিন্তু দাম ৳{price}। মিলিয়ে নিন।', { paid, price });
       note.textContent = problem || t('✓ TrxID পাওয়া গেছে: {id}', { id: input.value });
       note.className = 'text-sm font-bold ' + (problem ? 'text-red-400' : 'text-emerald-300');
@@ -881,7 +889,7 @@
       await openCategory(draft.category);
       const index = state.packages.findIndex((p) => String(p._id) === String(draft.packageId));
       if (index < 0) return;
-      selectPayMethod(state.account ? draft.payMethod : 'bkash');
+      selectPayMethod(state.account ? draft.payMethod : draft.payMethod === 'wallet' ? firstMethod() : draft.payMethod);
       document.getElementById('playerIdInput').value = draft.playerId;
       document.getElementById('orderTrxId').value = draft.trxId;
       if (draft.sender) document.getElementById('orderSenderNumber').value = draft.sender;
@@ -1024,7 +1032,8 @@
 
     function renderWeeklyPrice(all) {
       const prices = all.filter((p) => p.category === 'weekly').map((p) => Number(p.price));
-      document.getElementById('weeklyFrom').textContent = prices.length ? t('৳{price} থেকে শুরু', { price: Math.min(...prices) }) : '';
+      const line = document.getElementById('weeklyFrom'); // gone when the banners come from the settings
+      if (line) line.textContent = prices.length ? t('৳{price} থেকে শুরু', { price: Math.min(...prices) }) : '';
     }
 
     // Every package, loaded once for the store and the slider
@@ -1121,7 +1130,7 @@
       document.getElementById('orderNeedAmount').textContent = '৳ 0';
       document.getElementById('packageGrid').innerHTML = '<div class="col-span-full text-center text-sm text-muted py-4">লোড হচ্ছে...</div>';
       switchTab('product', fromBack, catId);
-      if (!state.account) selectPayMethod('bkash');
+      if (!state.account && state.payMethod === 'wallet') selectPayMethod(firstMethod());
       renderBuyBar();
 
       try {
@@ -1162,8 +1171,8 @@
       const value = (id) => document.getElementById(id).value.trim();
       if (!state.selectedPackage) return ['প্যাকেজ বাছুন', 'packageGrid'];
       if (!/^\d{5,20}$/.test(cleanPlayerId(value('playerIdInput')))) return ['Player ID দিন', 'playerIdInput'];
-      if (state.payMethod === 'bkash' && !isTrxId(value('orderTrxId'))) return [value('orderTrxId') ? 'TrxID দিন' : 'পেমেন্ট ধাপ দেখুন', 'orderTrxId'];
-      if (state.payMethod === 'bkash' && !isPhone(cleanPhone(value('orderSenderNumber')))) return ['পেমেন্ট করুন', 'orderSenderNumber'];
+      if (state.payMethod !== 'wallet' && !isTrxId(value('orderTrxId'))) return [value('orderTrxId') ? 'TrxID দিন' : 'পেমেন্ট ধাপ দেখুন', 'orderTrxId'];
+      if (state.payMethod !== 'wallet' && !isSender(value('orderSenderNumber'), currentMethod())) return ['পেমেন্ট করুন', 'orderSenderNumber'];
       return null;
     }
 
@@ -1191,7 +1200,7 @@
       if (step[1] === 'packageGrid') return el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       // First show the number to pay. Open the keyboard only for typing steps.
       const showSteps = step[0] === 'পেমেন্ট ধাপ দেখুন';
-      const box = showSteps ? document.getElementById('bkashDirectBox') : el;
+      const box = showSteps ? document.getElementById('payBox') : el;
       box.scrollIntoView({ behavior: 'smooth', block: showSteps ? 'start' : 'center' });
       if (!showSteps) el.focus({ preventScroll: true });
     }
@@ -1217,21 +1226,94 @@
       msg.className = 'text-sm mt-2 font-semibold ' + (!pid ? 'hidden' : ok ? 'text-emerald-300' : 'text-red-400');
     }
 
+    // The ways to send money that the owner has switched on. Without settings, the usual bKash.
+    const METHODS = SITE.payment.methods ||
+      [{ id: 'bkash', name: 'bKash', number: SHOP_NUMBER, action: 'send', color: '#e2136e' }];
+    const ACTION_NAMES = { send: 'Send Money', payment: 'Payment', cashout: 'Cash Out', bank: 'ব্যাংক ট্রান্সফার' };
+    const ACTION_STEPS = {
+      send: '{name} অ্যাপে “Send Money” চাপুন',
+      payment: '{name} অ্যাপে “Payment” চাপুন',
+      cashout: '{name} অ্যাপে “Cash Out” চাপুন',
+      bank: 'নিচের {name} অ্যাকাউন্টে টাকা পাঠান'
+    };
+    const NO_METHOD = { id: '', name: '', number: '', action: 'send', color: '#888888' };
+    const methodById = (id) => METHODS.find((m) => m.id === id);
+    const firstMethod = () => METHODS[0]?.id || 'wallet';
+    const currentMethod = () => methodById(state.payMethod) || NO_METHOD;
+    let moneyMethod = METHODS[0]?.id;
+    const currentMoneyMethod = () => methodById(moneyMethod) || NO_METHOD;
+    const isSender = (value, m) => (m.action === 'bank' ? /^\d{4,24}$/ : m.id === 'rocket' || m.number.length === 12 ? /^01[3-9]\d{8,9}$/ : /^01[3-9]\d{8}$/)
+      .test(cleanPhone(value));
+    const senderHint = (m) => m.action === 'bank'
+      ? t('যে অ্যাকাউন্ট থেকে পাঠিয়েছেন তার নম্বর')
+      : t('আপনার {name} নম্বর (01XXXXXXXXX)', { name: m.name });
+
+    function methodButton(m, chosen, onPick) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pay-opt method' + (chosen ? ' on' : '');
+      button.style.setProperty('--pay', m.color);
+      button.setAttribute('aria-pressed', String(chosen));
+      button.innerHTML = `<b><i></i><span>${escapeHtml(m.name)}</span></b><span class="block text-[13px] text-muted mt-0.5">${escapeHtml(t(ACTION_NAMES[m.action]))}</span>`;
+      button.onclick = onPick;
+      return button;
+    }
+
+    const setText = (id, text) => { document.getElementById(id).textContent = text; };
+    function setNote(id, text) {
+      setText(id, text || '');
+      document.getElementById(id).classList.toggle('hidden', !text);
+    }
+    function setQr(id, src) {
+      const img = document.getElementById(id);
+      if (src) img.src = src;
+      img.classList.toggle('hidden', !src);
+    }
+    const methodNote = (m) => (lang === 'en' && m.instructionsEn) || m.instructions || '';
+
+    // Every text that names the payment methods.
+    function renderPayTexts() {
+      const names = METHODS.map((m) => m.name).join(', ');
+      setText('howPay', names ? t('{names}-এ পেমেন্ট করুন', { names }) : t('পেমেন্ট করুন'));
+      setText('payPitch', names ? t('{names}-এ পেমেন্ট করুন। লগইন লাগবে না।', { names }) : '');
+      setText('footerPay', '© 2026 Diamond Shop BD' + (names ? ' • ' + t('পেমেন্ট: {names}', { names }) : ''));
+    }
+
+    function renderMoneyMethod() {
+      const m = currentMoneyMethod();
+      document.getElementById('moneyForm').style.setProperty('--pay', m.color);
+      document.getElementById('moneyOptions').replaceChildren(...METHODS.map((x) =>
+        methodButton(x, x.id === moneyMethod, () => { moneyMethod = x.id; renderMoneyMethod(); })));
+      setText('moneyLabel', `${m.name} • ${t(ACTION_NAMES[m.action])}`);
+      setText('moneyNumber', m.number);
+      setNote('moneyNote', methodNote(m));
+      setQr('moneyQr', m.qr);
+      document.getElementById('addMoneySender').placeholder = senderHint(m);
+      document.getElementById('addMoneyBtn').disabled = !m.id;
+    }
+
     function selectPayMethod(method) {
-      if (method === 'wallet' && SITE.payment.walletEnabled === false) method = 'bkash';
-      if (method === 'bkash' && SITE.payment.bkashEnabled === false) method = 'wallet';
+      const walletOn = SITE.payment.walletEnabled !== false;
+      if (method === 'wallet' && !walletOn) method = firstMethod();
+      if (method !== 'wallet' && !methodById(method)) method = firstMethod();
       state.payMethod = method;
-      const wBtn = document.getElementById('payOptWallet');
-      const bBtn = document.getElementById('payOptBkash');
-      const bBox = document.getElementById('bkashDirectBox');
-      if (method === 'wallet') {
-        wBtn.className = 'border-2 border-brand bg-raise rounded-lg p-3 text-left';
-        bBtn.className = 'border-2 border-line bg-card rounded-lg p-3 text-left';
-        bBox.classList.add('hidden');
-      } else {
-        bBtn.className = 'border-2 border-[#e2136e] bg-[#35122a] rounded-lg p-3 text-left';
-        wBtn.className = 'border-2 border-line bg-card rounded-lg p-3 text-left';
-        bBox.classList.remove('hidden');
+      const m = currentMethod();
+      const wallet = document.getElementById('payOptWallet');
+      wallet.classList.toggle('on', method === 'wallet');
+      wallet.setAttribute('aria-pressed', String(method === 'wallet'));
+      const options = document.getElementById('payOptions');
+      options.querySelectorAll('.method').forEach((node) => node.remove());
+      options.append(...METHODS.map((x) => methodButton(x, x.id === method, () => { selectPayMethod(x.id); saveDraft(); })));
+      const box = document.getElementById('payBox');
+      box.classList.toggle('hidden', method === 'wallet');
+      if (m.id) {
+        box.style.setProperty('--pay', m.color);
+        setText('payStep1', t(ACTION_STEPS[m.action], { name: m.name }));
+        setText('payStep4', t('TrxID অথবা {name}-এর পুরো মেসেজ কপি করে এখানে পেস্ট করুন', { name: m.name }));
+        setText('payNumber', m.number);
+        setNote('payMethodNote', methodNote(m));
+        setQr('payQr', m.qr);
+        document.getElementById('orderSenderNumber').placeholder = senderHint(m);
       }
       document.getElementById('walletLoginNote').classList.toggle('hidden', method !== 'wallet' || !!state.account);
       renderBuyBar();
@@ -1244,15 +1326,15 @@
       if (state.payMethod === 'wallet' && !state.account) return askLogin('product');
       const senderNumber = cleanPhone(document.getElementById('orderSenderNumber').value);
       const trxId = document.getElementById('orderTrxId').value.trim();
-      if (state.payMethod === 'bkash') {
-        if (!isTrxId(trxId)) return showToast('সঠিক bKash Transaction ID দিন।');
-        if (!isPhone(senderNumber)) return showToast('সঠিক bKash নম্বর দিন (01XXXXXXXXX)।');
+      if (state.payMethod !== 'wallet') {
+        if (!isTrxId(trxId)) return showToast('সঠিক Transaction ID দিন।');
+        if (!isSender(senderNumber, currentMethod())) return showToast(senderHint(currentMethod()));
       }
 
       const payload = {
         packageId: state.selectedPackage._id,
         playerId,
-        paymentMethod: state.payMethod === 'bkash' ? 'bKash' : 'Wallet',
+        paymentMethod: state.payMethod === 'wallet' ? 'Wallet' : state.payMethod,
         senderNumber,
         trxId
       };
@@ -1261,7 +1343,7 @@
       buttons.forEach((b) => { b.disabled = true; });
       try {
         await apiFetch('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
-        if (payload.paymentMethod === 'bKash') localStorage.setItem(SENDER_KEY, senderNumber);
+        if (payload.paymentMethod !== 'Wallet') localStorage.setItem(SENDER_KEY, senderNumber);
         sessionStorage.removeItem(DRAFT_KEY);
         document.getElementById('playerIdInput').value = '';
         document.getElementById('orderTrxId').value = '';
@@ -1287,14 +1369,14 @@
       const trxId = document.getElementById('addMoneyTrxId').value.trim();
       const minimum = SITE.payment.minTopUp || 10;
       if (!amount || amount < minimum) return showToast(t('সর্বনিম্ন {amount} টাকা দিন!', { amount: minimum }));
-      if (!senderNumber || !trxId) return showToast('bKash নম্বর ও TrxID দিন!');
-      if (!isTrxId(trxId)) return showToast('সঠিক bKash Transaction ID দিন।');
-      if (!isPhone(senderNumber)) return showToast('সঠিক bKash নম্বর দিন (01XXXXXXXXX)।');
+      if (!senderNumber || !trxId) return showToast('আপনার পেমেন্ট নম্বর ও TrxID দিন!');
+      if (!isTrxId(trxId)) return showToast('সঠিক Transaction ID দিন।');
+      if (!isSender(senderNumber, currentMoneyMethod())) return showToast(senderHint(currentMoneyMethod()));
 
       const btn = document.getElementById('addMoneyBtn');
       btn.disabled = true;
       try {
-        await apiFetch('/api/wallet/request', { method: 'POST', body: JSON.stringify({ amount, senderNumber, trxId }) });
+        await apiFetch('/api/wallet/request', { method: 'POST', body: JSON.stringify({ amount, senderNumber, trxId, method: moneyMethod }) });
         localStorage.setItem(SENDER_KEY, senderNumber);
         document.getElementById('addMoneyAmount').value = '';
         document.getElementById('addMoneyTrxNote').classList.add('hidden');
@@ -1325,7 +1407,7 @@
         ? state.walletRequests.map((r) => `
             <div class="flex items-center justify-between border border-line rounded-lg p-2.5">
               <div>
-                <div class="font-bold text-ink">৳${Number(r.amount)} • ${escapeHtml(r.senderNumber)}</div>
+                <div class="font-bold text-ink">৳${Number(r.amount)} • ${escapeHtml(r.method || '')} ${escapeHtml(r.senderNumber)}</div>
                 <div class="text-[12px] text-muted">TrxID: ${escapeHtml(r.trxId)}</div>
               </div>
               ${statusBadge(r.status)}
@@ -1604,16 +1686,18 @@
       if (Math.abs(move) > 45) showSlide(slide + (move < 0 ? 1 : -1), true);
     }, { passive: true });
     document.getElementById('orderTrxId').addEventListener('input', (e) =>
-      readPayment(e.target, document.getElementById('orderTrxNote'), Number(state.selectedPackage?.price || 0)));
+      readPayment(e.target, document.getElementById('orderTrxNote'), Number(state.selectedPackage?.price || 0), currentMethod()));
     document.getElementById('addMoneyTrxId').addEventListener('input', (e) => {
       const amount = document.getElementById('addMoneyAmount');
-      const read = readPayment(e.target, document.getElementById('addMoneyTrxNote'), Number(amount.value));
+      const read = readPayment(e.target, document.getElementById('addMoneyTrxNote'), Number(amount.value), currentMoneyMethod());
       if (read?.paid && !amount.value) amount.value = Math.floor(read.paid);
     });
     document.getElementById('tab-product').addEventListener('input', () => { renderBuyBar(); saveDraft(); });
     ['orderSenderNumber', 'addMoneySender'].forEach((id) => {
       document.getElementById(id).value = localStorage.getItem(SENDER_KEY) || '';
     });
+    renderPayTexts();
+    renderMoneyMethod();
     setAuthMode('login');
     setAccount(null);
     switchTab('home');

@@ -268,7 +268,6 @@
   // ---- Payment settings ----
   function applyPayment() {
     $('payOptWallet').classList.toggle('site-hidden', payment.walletEnabled === false);
-    $('payOptBkash').classList.toggle('site-hidden', payment.bkashEnabled === false);
     $('moneyForm').classList.toggle('site-hidden', payment.addMoneyEnabled === false);
     const note = pick(payment, 'instructions');
     $('payNote').textContent = note;
@@ -295,6 +294,8 @@
   function renderNotices() {
     const unseen = notices.filter((n) => !n.seen).length;
     bell.classList.toggle('hidden', !notices.length);
+    // With an extra button the shop name needs to wrap on narrow phones.
+    $('headerRow').classList.toggle('has-toggle', Boolean(design.modeToggle || notices.length));
     bell.setAttribute('aria-label', t('নোটিফিকেশন'));
     bell.lastElementChild.textContent = unseen;
     bell.lastElementChild.classList.toggle('hidden', !unseen);

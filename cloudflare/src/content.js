@@ -3,6 +3,7 @@ import { HttpError, json, text, readBody, isDuplicate, parseAmount } from './lib
 import { SCHEMA, DRAFTED, BLOCK, FONTS, TIMEZONES, BUILTIN_SECTIONS, clean, cleanSection, defaults, getConfig } from './config.js';
 import { findAdmin, can, need } from './admin-auth.js';
 import { categoryRows } from './catalog.js';
+import { withMethods, mergePayment, checkConfirmed, publicPayment } from './payments.js';
 
 // ---- Settings ----
 
@@ -18,11 +19,12 @@ function groupOf(key, admin) {
 export async function readSettings({ env, admin, id }) {
   const key = groupOf(id, admin);
   const row = await env.DB.prepare('SELECT value, draft, updated_at, updated_by FROM site_config WHERE key = ?').bind(key).first();
-  const read = (value) => (value ? { ...defaults(key), ...JSON.parse(value) } : null);
+  const shape = (value) => (key === 'payment' ? withMethods(value) : value);
+  const read = (value) => (value ? shape({ ...defaults(key), ...JSON.parse(value) }) : null);
   return json({
-    value: read(row?.value) || defaults(key),
+    value: read(row?.value) || shape(defaults(key)),
     draft: read(row?.draft),
-    defaults: defaults(key),
+    defaults: shape(defaults(key)),
     updatedAt: row?.updated_at || null,
     updatedBy: row?.updated_by || null,
     options: key === 'design' ? { fonts: FONTS } : key === 'general' ? { timezones: TIMEZONES } : key === 'home' ? { builtins: BUILTIN_SECTIONS } : {}
@@ -50,12 +52,10 @@ export async function saveSettings({ request, env, admin, id, log }) {
   }
   const value = cleanSection(key, body.value);
   const current = (await getConfig(env, [key]))[key];
-  const next = JSON.stringify({ ...current, ...value });
+  const merged = key === 'payment' ? mergePayment(current, value) : { ...current, ...value };
+  if (key === 'payment') checkConfirmed(current, merged, body.confirm);
+  const next = JSON.stringify(merged);
   if (next.length > 300000) throw new HttpError(400, 'তথ্য অনেক বড়।');
-  // A wrong number sends customers' money to a stranger, so it is typed twice.
-  if (key === 'payment' && value.bkash && value.bkash !== current.bkash && body.confirm !== value.bkash) {
-    throw new HttpError(400, 'নতুন bKash নম্বরটি আবার লিখে নিশ্চিত করুন।');
-  }
   if (action === 'draft') {
     await upsert(env, key, 'draft', next, admin).run();
   } else {
@@ -333,7 +333,7 @@ export async function shopPage({ request, env, url, slug }) {
   const { design, general, support, payment, seo, home, texts, preview } = config;
   const site = {
     design: { ...design, customCss: undefined },
-    general, support, payment, texts: texts.overrides, home: home.sections, preview,
+    general, support, payment: publicPayment(payment), texts: texts.overrides, home: home.sections, preview,
     categories: categories.map(({ packages, active, sort, ...c }) => c),
     promos: promos.map(({ active, sort, startsAt, endsAt, ...p }) => p),
     page,
